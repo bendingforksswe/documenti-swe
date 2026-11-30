@@ -3,11 +3,18 @@
     "project": "FossDot",
     "subtitle": "Capitolato C3: Fossdot -- Smart Speaker Open Source",
     "group": "Gruppo 15",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "doc_type": "Documento esterno",
     "course": "Ingegneria del Software 2026/27 · Università di Padova"
   },
   "changelog": [
+    {
+      "version": "0.3.0",
+      "date": "2026-11-30",
+      "author": "Lorenzo Milanese",
+      "verifier": "",
+      "description": "Aggiunti i termini dell'Analisi dei requisiti v0.3.0 e delle Norme di progetto"
+    },
     {
       "version": "0.2.0",
       "date": "2026-11-14",
@@ -41,14 +48,29 @@
       "definition": "Insieme di specifiche e protocolli che consentono a due componenti software di comunicare e scambiare dati."
     },
     {
+      "term": "Attore",
+      "type": "term",
+      "definition": "Entità esterna al sistema, persona o altro sistema, che interagisce con esso per raggiungere un obiettivo; nei casi d'uso rappresenta un ruolo, non una persona specifica."
+    },
+    {
       "term": "Back-end",
       "type": "term",
       "definition": "La parte del sistema eseguita su server incaricata dell'elaborazione logica, dell'accesso ai dati e del coordinamento dei servizi."
     },
     {
+      "term": "Barge-in",
+      "type": "term",
+      "definition": "Possibilità di interrompere con la voce l'assistente mentre sta riproducendo una risposta, facendolo smettere di parlare per ascoltare la nuova richiesta."
+    },
+    {
       "term": "Beamforming",
       "type": "term",
       "definition": "Tecnica di elaborazione del segnale acustico applicata all'array di microfoni per filtrare il rumore d'ambiente e focalizzare l'ascolto verso la sorgente della voce."
+    },
+    {
+      "term": "Board",
+      "type": "term",
+      "definition": "Vista a colonne del GitHub Project in cui ogni colonna corrisponde a uno stato dell'attività e ogni issue è rappresentata da una scheda."
     },
     {
       "term": "BOM",
@@ -57,9 +79,69 @@
       "definition": "Distinta base che elenca in modo analitico tutte le parti fisiche, elettroniche e meccaniche necessarie alla realizzazione del dispositivo smart speaker."
     },
     {
+      "term": "Branch",
+      "type": "term",
+      "definition": "Ramo di sviluppo indipendente di un repository Git, in cui si lavora a una modifica senza toccare il ramo principale finché il branch non viene unito a esso."
+    },
+    {
+      "term": "Callback",
+      "type": "term",
+      "definition": "Meccanismo con cui un servizio esterno, al termine di un'operazione, richiama un indirizzo o una funzione del sistema per restituirgli il risultato."
+    },
+    {
+      "term": "Capitolato d'appalto",
+      "type": "term",
+      "definition": "Documento con cui la proponente descrive il prodotto richiesto, i requisiti attesi e i vincoli del progetto; per il gruppo è il capitolato C3, Fossdot."
+    },
+    {
+      "term": "Captive portal",
+      "type": "term",
+      "definition": "Pagina web mostrata automaticamente a chi si collega a una rete Wi-Fi prima di accedere alla rete; in Fossdot è la soluzione ipotizzata per inserire nel dispositivo le credenziali della rete domestica durante l'onboarding."
+    },
+    {
+      "term": "Caso d'uso",
+      "type": "term",
+      "definition": "Descrizione di una sequenza di interazioni tra uno o più attori e il sistema che porta a un risultato utile per l'attore; riporta precondizioni, postcondizioni e scenari."
+    },
+    {
+      "term": "Commit",
+      "type": "term",
+      "definition": "Registrazione di un insieme di modifiche nella storia di un repository Git, accompagnata da un messaggio che le descrive."
+    },
+    {
+      "term": "Conventional Commits",
+      "type": "term",
+      "definition": "Convenzione per la scrittura dei messaggi di commit nel formato <tipo>(<ambito>): <descrizione>, in cui l'ambito è facoltativo; il gruppo la adotta nelle Norme di progetto."
+    },
+    {
+      "term": "Diagramma dei casi d'uso",
+      "type": "term",
+      "definition": "Diagramma UML che rappresenta graficamente gli attori, i casi d'uso del sistema e le relazioni tra di essi (associazioni, inclusioni, estensioni e generalizzazioni)."
+    },
+    {
+      "term": "Docker",
+      "type": "term",
+      "definition": "Piattaforma che esegue le applicazioni in container, ambienti isolati che contengono tutto il necessario al loro funzionamento e ne semplificano l'installazione."
+    },
+    {
+      "term": "Drop-in",
+      "type": "term",
+      "definition": "Funzionalità che avvia una chiamata audio verso un altro dispositivo della stessa casa, che si apre senza che il destinatario debba rispondere."
+    },
+    {
       "term": "Embedded",
       "type": "term",
       "definition": "Sistema elettronico programmabile a microprocessore o microcontrollore progettato per svolgere compiti dedicati a risorse limitate."
+    },
+    {
+      "term": "End-to-end",
+      "type": "term",
+      "definition": "Riferito all'intero percorso di un'operazione, dal suo inizio alla sua conclusione; ad esempio, una richiesta vocale dall'acquisizione dell'audio alla riproduzione della risposta."
+    },
+    {
+      "term": "Endpoint",
+      "type": "term",
+      "definition": "Indirizzo di rete (URL) esposto da un servizio a cui un client invia le proprie richieste, ad esempio quello di un provider AI."
     },
     {
       "term": "Esecuzione in locale",
@@ -67,10 +149,61 @@
       "definition": "Elaborazione di modelli e dati eseguita interamente sull'hardware locale senza trasmettere informazioni a server remoti."
     },
     {
+      "term": "ESP32-S3",
+      "type": "term",
+      "definition": "Microcontrollore prodotto da Espressif con Wi-Fi e Bluetooth LE integrati, adatto ad applicazioni audio e di intelligenza artificiale; è il microcontrollore del dispositivo Fossdot."
+    },
+    {
+      "term": "Firmware",
+      "type": "term",
+      "definition": "Software memorizzato nella memoria non volatile di un dispositivo elettronico che ne controlla direttamente l'hardware e che può essere aggiornato; in Fossdot è il programma eseguito dal microcontrollore dello smart speaker."
+    },
+    {
+      "term": "GDPR",
+      "type": "abbr",
+      "expansion": "General Data Protection Regulation",
+      "definition": "Regolamento dell'Unione Europea (UE 2016/679) sulla protezione dei dati personali, che stabilisce come questi devono essere raccolti, trattati, conservati ed eliminati."
+    },
+    {
+      "term": "Git",
+      "type": "term",
+      "definition": "Sistema di controllo di versione distribuito che registra la storia delle modifiche ai file di un progetto e permette a più persone di lavorare in parallelo."
+    },
+    {
+      "term": "GitHub",
+      "type": "term",
+      "definition": "Piattaforma web che ospita repository Git e offre strumenti di collaborazione come issue, pull request, project e automazioni; il gruppo la usa per documenti e codice."
+    },
+    {
+      "term": "GitHub Actions",
+      "type": "term",
+      "definition": "Servizio di automazione di GitHub che esegue operazioni al verificarsi di eventi nel repository; il gruppo lo usa per compilare e pubblicare i documenti sul sito."
+    },
+    {
+      "term": "GitHub Issue",
+      "type": "term",
+      "definition": "Elemento di GitHub che descrive un'attività da svolgere, con un assegnatario e una milestone; ogni attività del gruppo corrisponde a una issue, il cui stato è tracciato sulla board del GitHub Project."
+    },
+    {
+      "term": "GitHub Pages",
+      "type": "term",
+      "definition": "Servizio di GitHub che pubblica un sito web statico a partire da un repository; ospita il sito del gruppo con i documenti del progetto."
+    },
+    {
+      "term": "GitHub Project",
+      "type": "term",
+      "definition": "Strumento di GitHub per pianificare e seguire le attività; il gruppo lo usa per tracciare lo stato delle issue sulla board."
+    },
+    {
       "term": "HAL",
       "type": "abbr",
       "expansion": "Hardware Abstraction Layer",
       "definition": "Strato software che espone interfacce uniformi alle applicazioni mascherando i dettagli fisici dell'hardware sottostante."
+    },
+    {
+      "term": "Hash",
+      "type": "term",
+      "definition": "Valore di lunghezza fissa ottenuto applicando a un dato una funzione di hash crittografica, da cui non è possibile risalire al dato originale; si usa per conservare le password in modo sicuro."
     },
     {
       "term": "Inspection",
@@ -101,15 +234,46 @@
       "definition": "Circuito integrato a basso consumo contenente CPU, memoria e periferiche di I/O, impiegato per l'esecuzione diretta del firmware di controllo."
     },
     {
+      "term": "Merge",
+      "type": "term",
+      "definition": "Operazione che unisce le modifiche di un branch in un altro, ad esempio quelle di una pull request approvata nel ramo main."
+    },
+    {
       "term": "Mic Array",
       "type": "term",
       "definition": "Insieme geometrico di due o più microfoni coordinati per la rilevazione direzionale del suono a distanza e la soppressione dell'eco acustico."
+    },
+    {
+      "term": "Milestone",
+      "type": "term",
+      "definition": "Traguardo di GitHub che raggruppa le issue da completare entro una scadenza; il gruppo la usa per le revisioni di avanzamento, ad esempio la RTB."
+    },
+    {
+      "term": "Multi-step",
+      "type": "term",
+      "definition": "Riferito a un'attività che richiede più passaggi successivi per essere completata, ad esempio quella svolta da un agent che combina più strumenti."
     },
     {
       "term": "MVP",
       "type": "abbr",
       "expansion": "Minimum Viable Product",
       "definition": "Versione preliminare del prodotto dotata di funzionalità minime ma sufficienti per validare un'idea di prodotto nelle prime fasi di sviluppo e guidare le iterazioni successive."
+    },
+    {
+      "term": "OAuth",
+      "type": "abbr",
+      "expansion": "Open Authorization",
+      "definition": "Protocollo standard di autorizzazione che permette a un'applicazione di ottenere un accesso limitato a un account o servizio esterno per conto dell'utente, senza conoscerne la password."
+    },
+    {
+      "term": "Ollama",
+      "type": "term",
+      "definition": "Strumento open source che permette di scaricare ed eseguire modelli LLM in locale, esponendoli tramite API."
+    },
+    {
+      "term": "Onboarding",
+      "type": "term",
+      "definition": "Procedura con cui un nuovo dispositivo viene aggiunto e configurato nel sistema; ad esempio, in Fossdot è la prima configurazione che collega lo smart speaker alla rete domestica, al server e alla casa del proprietario."
     },
     {
       "term": "Open source",
@@ -129,6 +293,12 @@
       "definition": "Fase del progetto didattico, in cui si valuta la maturità della baseline architetturale del prodotto software e la sua realizzazione, includendo il design definitivo contenuto nel documento Specifica Tecnica. Sarà presente anche un avanzamento sostanziale del prodotto, che sarà valutato dal proponente come MVP, basandosi sulla sua qualità e adeguatezza."
     },
     {
+      "term": "PCM",
+      "type": "abbr",
+      "expansion": "Pulse-Code Modulation",
+      "definition": "Formato di rappresentazione digitale dell'audio non compresso, in cui il segnale viene campionato a intervalli regolari e ogni campione è codificato con un numero fisso di bit."
+    },
+    {
       "term": "PDCA",
       "type": "abbr",
       "expansion": "Plan Do Check Act",
@@ -140,16 +310,96 @@
       "definition": "Catena di elaborazione sequenziale in cui l'output di uno stadio costituisce direttamente l'input di quello successivo."
     },
     {
-      "term": "POC",
+      "term": "PoC",
       "type": "abbr",
       "expansion": "Proof of Concept",
       "definition": "Realizzazione di un prodotto per determinare la fattibilità o confermare la validità di alcuni principi o concetti fondamentali. Deve essere coerente con gli obiettivi del capitolato."
+    },
+    {
+      "term": "Port forwarding",
+      "type": "term",
+      "definition": "Regola configurata sul router che inoltra il traffico ricevuto dall'esterno su una certa porta verso un dispositivo della rete locale."
+    },
+    {
+      "term": "Proponente",
+      "type": "term",
+      "definition": "Azienda che propone il capitolato d'appalto e con cui il gruppo concorda i requisiti del prodotto; per il progetto Fossdot è Uranion EMEA LTD."
+    },
+    {
+      "term": "Provider",
+      "type": "term",
+      "definition": "Fornitore di un servizio; in Fossdot indica in particolare il servizio, remoto o in rete locale, che mette a disposizione il modello LLM usato dall'assistente."
+    },
+    {
+      "term": "Pull Request",
+      "type": "term",
+      "definition": "Richiesta su GitHub di unire le modifiche di un branch nel ramo principale, che permette al Verificatore di revisionarle prima del merge."
+    },
+    {
+      "term": "Push",
+      "type": "term",
+      "definition": "Operazione che invia i commit locali al repository remoto su GitHub."
+    },
+    {
+      "term": "Push-to-talk",
+      "type": "term",
+      "definition": "Modalità di attivazione in cui l'utente preme un pulsante del dispositivo per iniziare a parlare, in alternativa alla pronuncia della wake word."
+    },
+    {
+      "term": "Redirect",
+      "type": "term",
+      "definition": "Reindirizzamento automatico del browser da un indirizzo web a un altro, usato ad esempio nei flussi di autorizzazione verso servizi esterni."
+    },
+    {
+      "term": "Repository",
+      "type": "term",
+      "definition": "Archivio che contiene i file di un progetto e la storia completa delle loro modifiche, gestito con Git."
+    },
+    {
+      "term": "Requisito di qualità",
+      "type": "term",
+      "definition": "Requisito che descrive una caratteristica qualitativa del sistema, come sicurezza, affidabilità, usabilità o manutenibilità."
+    },
+    {
+      "term": "Requisito di vincolo",
+      "type": "term",
+      "definition": "Requisito che impone un limite alle scelte di realizzazione del sistema, ad esempio su hardware, tecnologie, protocolli o normative da rispettare."
+    },
+    {
+      "term": "Requisito funzionale",
+      "type": "term",
+      "definition": "Requisito che descrive un comportamento o una funzionalità che il sistema deve offrire, cioè cosa il sistema deve fare."
+    },
+    {
+      "term": "Requisito prestazionale",
+      "type": "term",
+      "definition": "Requisito che fissa un limite misurabile alle prestazioni del sistema, come tempi di risposta, durate o soglie temporali."
+    },
+    {
+      "term": "reSpeaker XVF3800",
+      "type": "term",
+      "definition": "Scheda audio con quattro microfoni, processore audio XMOS XVF3800 e anello di 12 LED, usata come base hardware del dispositivo Fossdot."
+    },
+    {
+      "term": "Responsive",
+      "type": "term",
+      "definition": "Riferito a un'interfaccia web che adatta automaticamente il proprio layout alle dimensioni dello schermo, da smartphone a desktop."
+    },
+    {
+      "term": "Rollback",
+      "type": "term",
+      "definition": "Ripristino di una versione precedente e funzionante, ad esempio del firmware quando l'installazione di un aggiornamento fallisce."
     },
     {
       "term": "RTB",
       "type": "abbr",
       "expansion": "Requirements and Technology Baseline",
       "definition": "Fase del progetto didattico, in cui vengono fissati i requisiti da soddisfare, concordati con la proponente, e motivate le tecnologie, framework e librerie selezionate per la realizzazione del prodotto. Il tutto verrà dimostrato da un Proof of Concept."
+    },
+    {
+      "term": "Rust",
+      "type": "term",
+      "definition": "Linguaggio di programmazione compilato che garantisce la sicurezza della memoria senza garbage collector; è il linguaggio preferito dal capitolato per il firmware."
     },
     {
       "term": "SBC",
@@ -183,6 +433,17 @@
       "definition": "Dispositivo hardware dotato di microfoni, altoparlante e connettività di rete per l'interazione vocale automatizzata con l'utente."
     },
     {
+      "term": "SSID",
+      "type": "abbr",
+      "expansion": "Service Set Identifier",
+      "definition": "Nome che identifica una rete Wi-Fi."
+    },
+    {
+      "term": "Streaming",
+      "type": "term",
+      "definition": "Trasmissione continua di dati, come l'audio, man mano che vengono prodotti, senza attendere che siano completi."
+    },
+    {
       "term": "STT",
       "type": "abbr",
       "expansion": "Speech-To-Text",
@@ -194,16 +455,43 @@
       "definition": "L'atto di modificare o sistemare un qualcosa per adattarlo ad uno scopo particolare."
     },
     {
+      "term": "Timeout",
+      "type": "term",
+      "definition": "Tempo massimo di attesa oltre il quale un'operazione che non ha ricevuto risposta viene considerata fallita e interrotta."
+    },
+    {
+      "term": "TLS",
+      "type": "abbr",
+      "expansion": "Transport Layer Security",
+      "definition": "Protocollo crittografico che protegge le comunicazioni in rete garantendone riservatezza, integrità e autenticazione."
+    },
+    {
+      "term": "Token",
+      "type": "term",
+      "definition": "Stringa generata dal sistema che identifica e autentica un utente, una sessione o un dispositivo, evitando di reinviare le credenziali a ogni richiesta; in Fossdot il token del dispositivo è salvato nella sua memoria flash e ha una scadenza."
+    },
+    {
       "term": "TTS",
       "type": "abbr",
       "expansion": "Text-To-Speech",
       "definition": "Tecnologia che converte il testo scritto in voce sintetizzata."
     },
     {
+      "term": "UML",
+      "type": "abbr",
+      "expansion": "Unified Modeling Language",
+      "definition": "Linguaggio grafico standard per la modellazione di sistemi software, usato per rappresentarne struttura e comportamento tramite diagrammi."
+    },
+    {
       "term": "VAD",
       "type": "abbr",
       "expansion": "Voice Activity Detection",
       "definition": "Insieme di algoritmi atti a rilevare la presenza o l'assenza di voce umana nel flusso audio, evitando l'invio e l'elaborazione di pacchetti durante le pause di silenzio."
+    },
+    {
+      "term": "Vendor lock-in",
+      "type": "term",
+      "definition": "Situazione in cui il cliente dipende da un unico fornitore per prodotti o servizi e non può passare a un altro senza costi o difficoltà significativi."
     },
     {
       "term": "Wake word",
@@ -219,6 +507,26 @@
       "term": "Way of working",
       "type": "term",
       "definition": "Rappresenta l'insieme di pratiche, regole e convenzioni adottate dal gruppo per completare gli obiettivi del progetto in modo professionale."
+    },
+    {
+      "term": "Web app",
+      "type": "term",
+      "definition": "Applicazione eseguita nel browser; in Fossdot è l'interfaccia per gestire account, case, stanze, dispositivi, provider AI, skill e server MCP."
+    },
+    {
+      "term": "WebSocket",
+      "type": "term",
+      "definition": "Protocollo di comunicazione che mantiene aperta una connessione bidirezionale tra client e server, permettendo lo scambio continuo di messaggi; in Fossdot collega il dispositivo al server di bridging."
+    },
+    {
+      "term": "XIAO ESP32-S3",
+      "type": "term",
+      "definition": "Scheda di sviluppo di dimensioni ridotte basata sul microcontrollore ESP32-S3, montata sulla scheda reSpeaker XVF3800."
+    },
+    {
+      "term": "XMOS",
+      "type": "term",
+      "definition": "Azienda che produce i processori audio usati nella scheda reSpeaker XVF3800, che elaborano il segnale dei microfoni prima di inviarlo al microcontrollore."
     }
   ]
 }
