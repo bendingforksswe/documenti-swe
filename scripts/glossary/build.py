@@ -466,17 +466,13 @@ TEX_TEMPLATE = r"""\documentclass[12pt,a4paper]{article}
 \begin{titlepage}
 \centering
 \vspace*{4mm}
-\IfFileExists{logo-bending-forks-trasparente.png}{%
-  \includegraphics[width=105mm]{logo-bending-forks-trasparente.png}\\[4mm]%
-}{%
-  \vspace*{10mm}{\Huge\bfseries\color{bfblue} BENDING FORKS}\\[10mm]%
-}
+\includegraphics[width=105mm]{logo-bending-forks-trasparente.png}\\[4mm]
 \underline{bending.forks.swe@gmail.com}
 
 \vspace{32mm}
 {\fontsize{24}{28}\selectfont\bfseries Glossario\par}
 \vspace{4mm}
-{\large\color{bfblue}\textbf{Capitolato C3: Fossdot -- Smart Speaker Open Source}\par}
+{\large\color{bfblue}\textbf{Capitolato C3: FossDot -- Smart Speaker Open Source}\par}
 
 \vfill
 \begin{tabular}[t]{r|l}
