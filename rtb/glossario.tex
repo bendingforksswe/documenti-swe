@@ -84,17 +84,13 @@
 \begin{titlepage}
 \centering
 \vspace*{4mm}
-\IfFileExists{logo-bending-forks-trasparente.png}{%
-  \includegraphics[width=105mm]{logo-bending-forks-trasparente.png}\\[4mm]%
-}{%
-  \vspace*{10mm}{\Huge\bfseries\color{bfblue} BENDING FORKS}\\[10mm]%
-}
+\includegraphics[width=105mm]{logo-bending-forks-trasparente.png}\\[4mm]
 \underline{bending.forks.swe@gmail.com}
 
 \vspace{32mm}
 {\fontsize{24}{28}\selectfont\bfseries Glossario\par}
 \vspace{4mm}
-{\large\color{bfblue}\textbf{Capitolato C3: Fossdot -- Smart Speaker Open Source}\par}
+{\large\color{bfblue}\textbf{Capitolato C3: FossDot -- Smart Speaker Open Source}\par}
 
 \vfill
 \begin{tabular}[t]{r|l}
@@ -137,7 +133,7 @@ Il presente documento raccoglie e formalizza la definizione dei termini tecnici,
 \textcolor{white}{\textbf{Autore}} & 
 \textcolor{white}{\textbf{Verificatore}} & 
 \textcolor{white}{\textbf{Descrizione}} \\
-0.3.0 & 2026-11-30 & Lorenzo Milanese &  & Aggiunti i termini dell'Analisi dei requisiti v0.3.0 e delle Norme di progetto \\ \arrayrulecolor{bfline}\hline
+0.3.0 & 2026-11-30 & Lorenzo Milanese & Nicholas Salmaso & Aggiunti i termini dell'Analisi dei requisiti v0.3.0 e delle Norme di progetto \\ \arrayrulecolor{bfline}\hline
 0.2.0 & 2026-11-14 & Nicholas Salmaso & Matteo Wu & Sistemata struttura del documento e aggiunte nuove definizioni \\ \arrayrulecolor{bfline}\hline
 0.1.0 & 2026-11-10 & Nicholas Salmaso & Matteo Wu & Creazione e prima stesura con inserimento delle definizioni preliminari \\ \arrayrulecolor{bfline}\hline
 \end{tabularx}
@@ -182,9 +178,9 @@ Come previsto dalle \emph{Norme di progetto}, la prima occorrenza di un termine 
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-callback}{}}\glossterm{Callback}{Meccanismo con cui un servizio esterno, al termine di un'operazione, richiama un indirizzo o una funzione del sistema per restituirgli il risultato.}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-capitolato-d-appalto}{}}\glossterm{Capitolato d'appalto}{Documento con cui la \hyperlink{term-proponente}{\emph{proponente}} descrive il prodotto richiesto, i requisiti attesi e i vincoli del progetto; per il gruppo è il capitolato C3, Fossdot.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-capitolato-d-appalto}{}}\glossterm{Capitolato d'appalto}{Documento con cui la \hyperlink{term-proponente}{\emph{proponente}} descrive il prodotto richiesto, i requisiti attesi e i vincoli del progetto; per il gruppo è il capitolato C3, FossDot.}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-captive-portal}{}}\glossterm{Captive portal}{Pagina web mostrata automaticamente a chi si collega a una rete Wi-Fi prima di accedere alla rete; in Fossdot è la soluzione ipotizzata per inserire nel dispositivo le credenziali della rete domestica durante l'\hyperlink{term-onboarding}{\emph{onboarding}}.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-captive-portal}{}}\glossterm{Captive portal}{Pagina web mostrata automaticamente a chi si collega a una rete Wi-Fi prima di accedere alla rete; in FossDot è la soluzione ipotizzata per inserire nel dispositivo le credenziali della rete domestica durante l'\hyperlink{term-onboarding}{\emph{onboarding}}.}
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-caso-d-uso}{}}\glossterm{Caso d'uso}{Descrizione di una sequenza di interazioni tra uno o più attori e il sistema che porta a un risultato utile per l'\hyperlink{term-attore}{\emph{attore}}; riporta precondizioni, postcondizioni e scenari.}
 
@@ -210,11 +206,11 @@ Come previsto dalle \emph{Norme di progetto}, la prima occorrenza di un termine 
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-esecuzione-in-locale}{}}\glossterm{Esecuzione in locale}{Elaborazione di modelli e dati eseguita interamente sull'hardware locale senza trasmettere informazioni a server remoti.}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-esp32-s3}{}}\glossterm{ESP32-S3}{Microcontrollore prodotto da Espressif con Wi-Fi e Bluetooth LE integrati, adatto ad applicazioni audio e di intelligenza artificiale; è il microcontrollore del dispositivo Fossdot.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-esp32-s3}{}}\glossterm{ESP32-S3}{Microcontrollore prodotto da Espressif con Wi-Fi e Bluetooth LE integrati, adatto ad applicazioni audio e di intelligenza artificiale; è il microcontrollore del dispositivo FossDot.}
 
 \glossarysection{F}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-firmware}{}}\glossterm{Firmware}{Software memorizzato nella memoria non volatile di un dispositivo elettronico che ne controlla direttamente l'hardware e che può essere aggiornato; in Fossdot è il programma eseguito dal microcontrollore dello \hyperlink{term-smart-speaker}{\emph{smart speaker}}.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-firmware}{}}\glossterm{Firmware}{Software memorizzato nella memoria non volatile di un dispositivo elettronico che ne controlla direttamente l'hardware e che può essere aggiornato; in FossDot è il programma eseguito dal microcontrollore dello \hyperlink{term-smart-speaker}{\emph{smart speaker}}.}
 
 \glossarysection{G}
 
@@ -270,7 +266,7 @@ Come previsto dalle \emph{Norme di progetto}, la prima occorrenza di un termine 
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-ollama}{}}\glossterm{Ollama}{Strumento \hyperlink{term-open-source}{\emph{open source}} che permette di scaricare ed eseguire modelli \hyperlink{term-llm}{\emph{LLM}} in locale, esponendoli tramite \hyperlink{term-api}{\emph{API}}.}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-onboarding}{}}\glossterm{Onboarding}{Procedura con cui un nuovo dispositivo viene aggiunto e configurato nel sistema; ad esempio, in Fossdot è la prima configurazione che collega lo \hyperlink{term-smart-speaker}{\emph{smart speaker}} alla rete domestica, al server e alla casa del proprietario.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-onboarding}{}}\glossterm{Onboarding}{Procedura con cui un nuovo dispositivo viene aggiunto e configurato nel sistema; ad esempio, in FossDot è la prima configurazione che collega lo \hyperlink{term-smart-speaker}{\emph{smart speaker}} alla rete domestica, al server e alla casa del proprietario.}
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-open-source}{}}\glossterm{Open source}{Modello di distribuzione del software con codice sorgente pubblico liberamente ispezionabile, modificabile e riutilizzabile secondo i termini di una specifica licenza.}
 
@@ -286,13 +282,13 @@ Come previsto dalle \emph{Norme di progetto}, la prima occorrenza di un termine 
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-pipeline}{}}\glossterm{Pipeline}{Catena di elaborazione sequenziale in cui l'output di uno stadio costituisce direttamente l'input di quello successivo.}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-poc}{}}\glossterm{PoC (Proof of Concept)}{Realizzazione di un prodotto per determinare la fattibilità o confermare la validità di alcuni principi o concetti fondamentali. Deve essere coerente con gli obiettivi del capitolato.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-poc}{}}\glossterm{PoC (Proof of Concept)}{Realizzazione di un prodotto per determinare la fattibilità o confermare la validità di alcuni principi o concetti fondamentali. Deve essere coerente con gli obiettivi del \hyperlink{term-capitolato-d-appalto}{\emph{capitolato d'appalto}}.}
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-port-forwarding}{}}\glossterm{Port forwarding}{Regola configurata sul router che inoltra il traffico ricevuto dall'esterno su una certa porta verso un dispositivo della rete locale.}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-proponente}{}}\glossterm{Proponente}{Azienda che propone il \hyperlink{term-capitolato-d-appalto}{\emph{capitolato d'appalto}} e con cui il gruppo concorda i requisiti del prodotto; per il progetto Fossdot è Uranion EMEA LTD.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-proponente}{}}\glossterm{Proponente}{Azienda che propone il \hyperlink{term-capitolato-d-appalto}{\emph{capitolato d'appalto}} e con cui il gruppo concorda i requisiti del prodotto; per il progetto FossDot è Uranion EMEA LTD.}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-provider}{}}\glossterm{Provider}{Fornitore di un servizio; in Fossdot indica in particolare il servizio, remoto o in rete locale, che mette a disposizione il modello \hyperlink{term-llm}{\emph{LLM}} usato dall'assistente.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-provider}{}}\glossterm{Provider}{Fornitore di un servizio; in FossDot indica in particolare il servizio, remoto o in rete locale, che mette a disposizione il modello \hyperlink{term-llm}{\emph{LLM}} usato dall'assistente.}
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-pull-request}{}}\glossterm{Pull Request}{Richiesta su \hyperlink{term-github}{\emph{GitHub}} di unire le modifiche di un \hyperlink{term-branch}{\emph{branch}} nel ramo principale, che permette al Verificatore di revisionarle prima del \hyperlink{term-merge}{\emph{merge}}.}
 
@@ -314,7 +310,7 @@ Come previsto dalle \emph{Norme di progetto}, la prima occorrenza di un termine 
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-requisito-prestazionale}{}}\glossterm{Requisito prestazionale}{Requisito che fissa un limite misurabile alle prestazioni del sistema, come tempi di risposta, durate o soglie temporali.}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-respeaker-xvf3800}{}}\glossterm{reSpeaker XVF3800}{Scheda audio con quattro microfoni, processore audio \hyperlink{term-xmos}{\emph{XMOS}} XVF3800 e anello di 12 LED, usata come base hardware del dispositivo Fossdot.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-respeaker-xvf3800}{}}\glossterm{reSpeaker XVF3800}{Scheda audio con quattro microfoni, processore audio \hyperlink{term-xmos}{\emph{XMOS}} XVF3800 e anello di 12 LED, usata come base hardware del dispositivo FossDot.}
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-responsive}{}}\glossterm{Responsive}{Riferito a un'interfaccia web che adatta automaticamente il proprio layout alle dimensioni dello schermo, da smartphone a desktop.}
 
@@ -322,7 +318,7 @@ Come previsto dalle \emph{Norme di progetto}, la prima occorrenza di un termine 
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-rtb}{}}\glossterm{RTB (Requirements and Technology Baseline)}{Fase del progetto didattico, in cui vengono fissati i requisiti da soddisfare, concordati con la \hyperlink{term-proponente}{\emph{proponente}}, e motivate le tecnologie, framework e librerie selezionate per la realizzazione del prodotto. Il tutto verrà dimostrato da un \hyperlink{term-poc}{\emph{Proof of Concept}}.}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-rust}{}}\glossterm{Rust}{Linguaggio di programmazione compilato che garantisce la sicurezza della memoria senza garbage collector; è il linguaggio preferito dal capitolato per il \hyperlink{term-firmware}{\emph{firmware}}.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-rust}{}}\glossterm{Rust}{Linguaggio di programmazione compilato che garantisce la sicurezza della memoria senza garbage collector; è il linguaggio preferito dal \hyperlink{term-capitolato-d-appalto}{\emph{capitolato d'appalto}} per il \hyperlink{term-firmware}{\emph{firmware}}.}
 
 \glossarysection{S}
 
@@ -352,7 +348,7 @@ Come previsto dalle \emph{Norme di progetto}, la prima occorrenza di un termine 
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-tls}{}}\glossterm{TLS (Transport Layer Security)}{Protocollo crittografico che protegge le comunicazioni in rete garantendone riservatezza, integrità e autenticazione.}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-token}{}}\glossterm{Token}{Stringa generata dal sistema che identifica e autentica un utente, una sessione o un dispositivo, evitando di reinviare le credenziali a ogni richiesta; in Fossdot il token del dispositivo è salvato nella sua memoria flash e ha una scadenza.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-token}{}}\glossterm{Token}{Stringa generata dal sistema che identifica e autentica un utente, una sessione o un dispositivo, evitando di reinviare le credenziali a ogni richiesta; in FossDot il token del dispositivo è salvato nella sua memoria flash e ha una scadenza.}
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-tts}{}}\glossterm{TTS (Text-To-Speech)}{Tecnologia che converte il testo scritto in voce sintetizzata.}
 
@@ -374,9 +370,9 @@ Come previsto dalle \emph{Norme di progetto}, la prima occorrenza di un termine 
 
 \raisebox{55pt}[0pt][0pt]{\hypertarget{term-way-of-working}{}}\glossterm{Way of working}{Rappresenta l'insieme di pratiche, regole e convenzioni adottate dal gruppo per completare gli obiettivi del progetto in modo professionale.}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-web-app}{}}\glossterm{Web app}{Applicazione eseguita nel browser; in Fossdot è l'interfaccia per gestire account, case, stanze, dispositivi, \hyperlink{term-provider}{\emph{provider}} AI, \hyperlink{term-skill}{\emph{skill}} e server \hyperlink{term-mcp}{\emph{MCP}}.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-web-app}{}}\glossterm{Web app}{Applicazione eseguita nel browser; in FossDot è l'interfaccia per gestire account, case, stanze, dispositivi, \hyperlink{term-provider}{\emph{provider}} AI, \hyperlink{term-skill}{\emph{skill}} e server \hyperlink{term-mcp}{\emph{MCP}}.}
 
-\raisebox{55pt}[0pt][0pt]{\hypertarget{term-websocket}{}}\glossterm{WebSocket}{Protocollo di comunicazione che mantiene aperta una connessione bidirezionale tra client e server, permettendo lo scambio continuo di messaggi; in Fossdot collega il dispositivo al server di bridging.}
+\raisebox{55pt}[0pt][0pt]{\hypertarget{term-websocket}{}}\glossterm{WebSocket}{Protocollo di comunicazione che mantiene aperta una connessione bidirezionale tra client e server, permettendo lo scambio continuo di messaggi; in FossDot collega il dispositivo al server di bridging.}
 
 \glossarysection{X}
 

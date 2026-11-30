@@ -1,7 +1,7 @@
 {
   "meta": {
     "project": "FossDot",
-    "subtitle": "Capitolato C3: Fossdot -- Smart Speaker Open Source",
+    "subtitle": "Capitolato C3: FossDot -- Smart Speaker Open Source",
     "group": "Gruppo 15",
     "version": "0.3.0",
     "doc_type": "Documento esterno",
@@ -12,7 +12,7 @@
       "version": "0.3.0",
       "date": "2026-11-30",
       "author": "Lorenzo Milanese",
-      "verifier": "",
+      "verifier": "Nicholas Salmaso",
       "description": "Aggiunti i termini dell'Analisi dei requisiti v0.3.0 e delle Norme di progetto"
     },
     {
@@ -91,12 +91,12 @@
     {
       "term": "Capitolato d'appalto",
       "type": "term",
-      "definition": "Documento con cui la proponente descrive il prodotto richiesto, i requisiti attesi e i vincoli del progetto; per il gruppo è il capitolato C3, Fossdot."
+      "definition": "Documento con cui la proponente descrive il prodotto richiesto, i requisiti attesi e i vincoli del progetto; per il gruppo è il capitolato C3, FossDot."
     },
     {
       "term": "Captive portal",
       "type": "term",
-      "definition": "Pagina web mostrata automaticamente a chi si collega a una rete Wi-Fi prima di accedere alla rete; in Fossdot è la soluzione ipotizzata per inserire nel dispositivo le credenziali della rete domestica durante l'onboarding."
+      "definition": "Pagina web mostrata automaticamente a chi si collega a una rete Wi-Fi prima di accedere alla rete; in FossDot è la soluzione ipotizzata per inserire nel dispositivo le credenziali della rete domestica durante l'onboarding."
     },
     {
       "term": "Caso d'uso",
@@ -151,12 +151,12 @@
     {
       "term": "ESP32-S3",
       "type": "term",
-      "definition": "Microcontrollore prodotto da Espressif con Wi-Fi e Bluetooth LE integrati, adatto ad applicazioni audio e di intelligenza artificiale; è il microcontrollore del dispositivo Fossdot."
+      "definition": "Microcontrollore prodotto da Espressif con Wi-Fi e Bluetooth LE integrati, adatto ad applicazioni audio e di intelligenza artificiale; è il microcontrollore del dispositivo FossDot."
     },
     {
       "term": "Firmware",
       "type": "term",
-      "definition": "Software memorizzato nella memoria non volatile di un dispositivo elettronico che ne controlla direttamente l'hardware e che può essere aggiornato; in Fossdot è il programma eseguito dal microcontrollore dello smart speaker."
+      "definition": "Software memorizzato nella memoria non volatile di un dispositivo elettronico che ne controlla direttamente l'hardware e che può essere aggiornato; in FossDot è il programma eseguito dal microcontrollore dello smart speaker."
     },
     {
       "term": "GDPR",
@@ -273,7 +273,7 @@
     {
       "term": "Onboarding",
       "type": "term",
-      "definition": "Procedura con cui un nuovo dispositivo viene aggiunto e configurato nel sistema; ad esempio, in Fossdot è la prima configurazione che collega lo smart speaker alla rete domestica, al server e alla casa del proprietario."
+      "definition": "Procedura con cui un nuovo dispositivo viene aggiunto e configurato nel sistema; ad esempio, in FossDot è la prima configurazione che collega lo smart speaker alla rete domestica, al server e alla casa del proprietario."
     },
     {
       "term": "Open source",
@@ -313,7 +313,7 @@
       "term": "PoC",
       "type": "abbr",
       "expansion": "Proof of Concept",
-      "definition": "Realizzazione di un prodotto per determinare la fattibilità o confermare la validità di alcuni principi o concetti fondamentali. Deve essere coerente con gli obiettivi del capitolato."
+      "definition": "Realizzazione di un prodotto per determinare la fattibilità o confermare la validità di alcuni principi o concetti fondamentali. Deve essere coerente con gli obiettivi del capitolato d'appalto."
     },
     {
       "term": "Port forwarding",
@@ -323,12 +323,12 @@
     {
       "term": "Proponente",
       "type": "term",
-      "definition": "Azienda che propone il capitolato d'appalto e con cui il gruppo concorda i requisiti del prodotto; per il progetto Fossdot è Uranion EMEA LTD."
+      "definition": "Azienda che propone il capitolato d'appalto e con cui il gruppo concorda i requisiti del prodotto; per il progetto FossDot è Uranion EMEA LTD."
     },
     {
       "term": "Provider",
       "type": "term",
-      "definition": "Fornitore di un servizio; in Fossdot indica in particolare il servizio, remoto o in rete locale, che mette a disposizione il modello LLM usato dall'assistente."
+      "definition": "Fornitore di un servizio; in FossDot indica in particolare il servizio, remoto o in rete locale, che mette a disposizione il modello LLM usato dall'assistente."
     },
     {
       "term": "Pull Request",
@@ -378,7 +378,7 @@
     {
       "term": "reSpeaker XVF3800",
       "type": "term",
-      "definition": "Scheda audio con quattro microfoni, processore audio XMOS XVF3800 e anello di 12 LED, usata come base hardware del dispositivo Fossdot."
+      "definition": "Scheda audio con quattro microfoni, processore audio XMOS XVF3800 e anello di 12 LED, usata come base hardware del dispositivo FossDot."
     },
     {
       "term": "Responsive",
@@ -399,7 +399,7 @@
     {
       "term": "Rust",
       "type": "term",
-      "definition": "Linguaggio di programmazione compilato che garantisce la sicurezza della memoria senza garbage collector; è il linguaggio preferito dal capitolato per il firmware."
+      "definition": "Linguaggio di programmazione compilato che garantisce la sicurezza della memoria senza garbage collector; è il linguaggio preferito dal capitolato d'appalto per il firmware."
     },
     {
       "term": "SBC",
@@ -468,7 +468,7 @@
     {
       "term": "Token",
       "type": "term",
-      "definition": "Stringa generata dal sistema che identifica e autentica un utente, una sessione o un dispositivo, evitando di reinviare le credenziali a ogni richiesta; in Fossdot il token del dispositivo è salvato nella sua memoria flash e ha una scadenza."
+      "definition": "Stringa generata dal sistema che identifica e autentica un utente, una sessione o un dispositivo, evitando di reinviare le credenziali a ogni richiesta; in FossDot il token del dispositivo è salvato nella sua memoria flash e ha una scadenza."
     },
     {
       "term": "TTS",
@@ -511,12 +511,12 @@
     {
       "term": "Web app",
       "type": "term",
-      "definition": "Applicazione eseguita nel browser; in Fossdot è l'interfaccia per gestire account, case, stanze, dispositivi, provider AI, skill e server MCP."
+      "definition": "Applicazione eseguita nel browser; in FossDot è l'interfaccia per gestire account, case, stanze, dispositivi, provider AI, skill e server MCP."
     },
     {
       "term": "WebSocket",
       "type": "term",
-      "definition": "Protocollo di comunicazione che mantiene aperta una connessione bidirezionale tra client e server, permettendo lo scambio continuo di messaggi; in Fossdot collega il dispositivo al server di bridging."
+      "definition": "Protocollo di comunicazione che mantiene aperta una connessione bidirezionale tra client e server, permettendo lo scambio continuo di messaggi; in FossDot collega il dispositivo al server di bridging."
     },
     {
       "term": "XIAO ESP32-S3",
