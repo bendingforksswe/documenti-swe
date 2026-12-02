@@ -115,11 +115,11 @@ Mitigazione & #7 \rl
 \vspace{32mm}
 {\fontsize{24}{28}\selectfont\bfseries Piano di progetto\par}
 \vspace{4mm}
-{\large\color{bfblue}\textbf{Capitolato C3: Fossdot -- Smart Speaker Open Source}\par}
+{\large\color{bfblue}\textbf{Capitolato C3: FossDot -- Smart Speaker Open Source}\par}
 
 \vfill
 \begin{tabular}[t]{r|l}
-\textbf{Versione} & 0.1.0 \\
+\textbf{Versione} & 0.2.0 \\
 \textbf{Tipo} & Documento esterno \\
 \textbf{Destinatari} & \emph{Uranion EMEA LTD} \\
  & \emph{Prof. Tullio Vardanega} \\
@@ -128,7 +128,7 @@ Mitigazione & #7 \rl
 
 \vspace{12mm}
 {\large\emph{\textbf{Abstract dei contenuti:}}}\\[1mm]
-\begin{minipage}{150mm}\centering Analisi dei rischi, modello di sviluppo, pianificazione delle attività per periodi, preventivo e consuntivo di ore e costi del gruppo Bending Forks per il capitolato \emph{Fossdot}.\end{minipage}
+\begin{minipage}{150mm}\centering Analisi dei rischi, modello di sviluppo, pianificazione delle attività per periodi, preventivo e consuntivo di ore e costi del gruppo Bending Forks per il capitolato \emph{FossDot}.\end{minipage}
 \vspace*{6mm}
 \end{titlepage}
 
@@ -158,7 +158,8 @@ Mitigazione & #7 \rl
   >{\hsize=2.00\hsize\raggedright\arraybackslash}X
 }
 \rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
-0.1.0 & 2026-12-01 & Marco Beltrame, Lorenzo Milanese & \ph{da assegnare} & Prima stesura: rischi, modello di sviluppo, pianificazione generale, preventivo complessivo, schede dei periodi P1 e P2 e preventivo a finire \rl
+0.2.0 & 2026-12-02 & Marco Beltrame, Lorenzo Milanese & Matteo Wu & Ridotta l'introduzione a scopo e riferimenti, completati i riferimenti, rimosso il rischio sui costi dei servizi AI, fissate le riunioni interne del lunedì e del giovedì e rimosse le note in sospeso \rl
+0.1.0 & 2026-12-01 & Marco Beltrame, Lorenzo Milanese & Matteo Wu & Prima stesura: rischi, modello di sviluppo, pianificazione generale, preventivo complessivo, schede dei periodi P1 e P2 e preventivo a finire \rl
 \end{tabularx}
 \end{center}
 
@@ -167,57 +168,37 @@ Mitigazione & #7 \rl
 
 \subsection{Scopo del documento}
 
-Il Piano di progetto descrive come il gruppo Bending Forks organizza il lavoro per realizzare il capitolato C3 \emph{Fossdot}: quali rischi prevede e come intende gestirli, con quale modello di sviluppo procede, come divide il tempo in periodi e quante ore e risorse economiche assegna a ciascuno. Alla fine di ogni periodo il documento confronta quanto pianificato con quanto svolto davvero e aggiorna la pianificazione dei periodi successivi.
+Il Piano di progetto descrive come il gruppo Bending Forks organizza il lavoro per realizzare il capitolato C3 \emph{FossDot}: quali rischi prevede e come intende gestirli, con quale modello di sviluppo procede, come divide il tempo in periodi e quante ore e risorse economiche assegna a ciascuno. Alla fine di ogni periodo il documento confronta quanto pianificato con quanto svolto davvero e aggiorna la pianificazione dei periodi successivi.
 
 Serve al gruppo come riferimento per assegnare ruoli e attività, ai committenti per controllare l'avanzamento e a \emph{Uranion} per conoscere le date in cui il gruppo prevede di raggiungere le \emph{milestone} del progetto.
 
 Il Piano di progetto è un documento \textbf{incrementale}: cresce a ogni periodo e si può considerare completo solo alla fine del progetto. Le parti ancora da definire sono segnalate \ph{in rosso tra parentesi quadre}.
-
-\subsection{Scopo del prodotto}
-
-\emph{Fossdot} è uno \gl{smart speaker} \gl{open source}, estensibile e rispettoso della \emph{privacy}, proposto da \emph{Uranion EMEA LTD}. Il sistema è composto da un dispositivo fisico che riconosce la \gl{wake word}, acquisisce la richiesta vocale e riproduce la risposta, da un \gl{server di bridging} installato dall'utente che coordina trascrizione, modello linguistico e sintesi vocale, e da una \emph{web app} per configurare dispositivi, \gl{skill} e servizi. La descrizione completa si trova nell'Analisi dei requisiti.
-
-\subsection{Glossario}
-
-I termini tecnici usati nel documento sono definiti nel Glossario del gruppo. La prima occorrenza di un termine presente nel Glossario è scritta in corsivo con una G a pedice, come previsto dalle Norme di progetto.
 
 \subsection{Riferimenti}
 
 \subsubsection{Riferimenti normativi}
 \begin{itemize}
 \tightlist
-\item Norme di progetto v\ph{x.y.z};
-\item Capitolato d'appalto C3 -- \emph{Fossdot}: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C3-Fossdot.pdf} (consultato il 2026-11-18);
-\item Regolamento del progetto didattico: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf} (consultato il 2026-11-18).
+\item Norme di progetto v0.1.0;
+\item Capitolato d'appalto C3 -- \emph{FossDot}: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C3-Fossdot.pdf} (consultato il 2026-12-02);
+\item Regolamento del progetto didattico: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf} (consultato il 2026-12-02).
 \end{itemize}
 
 \subsubsection{Riferimenti informativi}
 \begin{itemize}
 \tightlist
 \item Preventivo costi e assunzione impegni v1.4;
-\item Analisi dei requisiti v\ph{x.y.z};
-\item Piano di qualifica v\ph{x.y.z};
+\item Analisi dei requisiti v0.3.0;
+\item Glossario v0.3.0;
 \item Verbali interni del 12 novembre (VI-7 e VI-8), del 19 novembre (VI-9), del 23 novembre (VI-10) e del 27 novembre 2026 (VI-11);
 \item Verbali esterni con \emph{Uranion} del 13 novembre (VE-4) e del 20 novembre 2026 (VE-5);
-\item Dispense del corso sul ciclo di vita del \emph{software} e sulla gestione di progetto: \ph{link e data di consultazione}.
-\end{itemize}
-
-\subsection{Redazione del documento}\label{sec:redazione}
-
-Il documento è redatto da Marco Beltrame e Lorenzo Milanese e viene aggiornato a ogni cambio di periodo. \ph{Le Norme di progetto affidano la redazione del Piano al Responsabile: da allineare.}
-
-L'aggiornamento segue sempre gli stessi passi:
-\begin{enumerate}
+\item Dispense del corso di Ingegneria del Software (consultate il 2026-12-02):
+\begin{itemize}
 \tightlist
-\item nella riunione del lunedì che chiude il periodo il gruppo fa la retrospettiva, assegna i ruoli del periodo successivo e ne sceglie le attività;
-\item i redattori chiudono la scheda del periodo concluso (§\ref{sec:periodi}) con i compiti svolti, i rischi occorsi, il consuntivo delle ore e la retrospettiva;
-\item aggiornano il preventivo a finire (§\ref{sec:afinire}) con le ore e il budget ancora disponibili, per ruolo e per componente;
-\item aprono la scheda del nuovo periodo con ruoli, compiti da svolgere, rischi attesi e preventivo.
-\end{enumerate}
-
-Ogni aggiornamento di fine periodo produce una nuova versione \emph{minor} del documento, descritta nel registro come ``consuntivo di P$n$ e preventivo di P$n{+}1$'', e passa dalla verifica come ogni altro prodotto.
-
-Le ore del consuntivo vengono dal \textbf{registro delle ore}, un file Excel condiviso in cui ogni componente annota, per ogni sessione di lavoro, la data, il ruolo, l'attività o l'\emph{issue} e le ore svolte. Sommando le righe di un periodo per componente e per ruolo si ottengono le tabelle del consuntivo. \ph{Posizione del file condiviso da definire.}
+\item T03 -- Il ciclo di vita del \emph{software}: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T03.pdf};
+\item T04 -- Gestione di progetto: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T04.pdf}.
+\end{itemize}
+\end{itemize}
 
 % =====================================================================
 \section{Analisi dei rischi}\label{sec:rischi}
@@ -244,8 +225,7 @@ I rischi sono identificati dal codice \texttt{R[Tipo]-[Numero]}, dove il tipo è
 RT-1 & Ritardo nella consegna dell'\emph{hardware} & Media & Alta & P1 \rl
 RT-2 & Inesperienza con le tecnologie & Alta & Media & -- \rl
 RT-3 & \emph{Wake word} e qualità audio inaffidabili & Media & Alta & -- \rl
-RT-4 & Costi e limiti dei servizi AI & Media & Media & -- \rl
-RT-5 & Latenza complessiva troppo alta & Media & Media & -- \rl
+RT-4 & Latenza complessiva troppo alta & Media & Media & -- \rl
 RO-1 & Esami e impegni universitari & Alta & Media & -- \rl
 RO-2 & Festività natalizie & Alta & Bassa & -- \rl
 RO-3 & Indisponibilità improvvisa di un componente & Media & Media & -- \rl
@@ -274,18 +254,12 @@ RC-3 & Conflitti interni al gruppo & Bassa & Media & -- \rl
 {Studio guidato dalla mappa delle tecnologie e dalla guida di studio interna; brevi sessioni di formazione interna su Discord; tecnologie ben documentate, come suggerito da \emph{Uranion}. Se un'attività di studio supera di metà le ore previste o resta ferma per un intero periodo, se ne parla nella riunione successiva e si chiede supporto alla proponente.}
 
 \rischio{RT-3}{\emph{Wake word} e qualità audio inaffidabili}
-{La \emph{wake word} ``Ehi Fossdot'', che serve sia ad attivare l'ascolto sia a interrompere la risposta in corso, potrebbe non essere riconosciuta in modo affidabile, soprattutto mentre il dispositivo parla. Anche la cancellazione dell'eco potrebbe non bastare sull'\emph{hardware} scelto.}
+{La \emph{wake word} ``Ehi FossDot'', che serve sia ad attivare l'ascolto sia a interrompere la risposta in corso, potrebbe non essere riconosciuta in modo affidabile, soprattutto mentre il dispositivo parla. Anche la cancellazione dell'eco potrebbe non bastare sull'\emph{hardware} scelto.}
 {Media}{Alta}
 {Prove sul dispositivo con le misure del Piano di qualifica: attivazioni mancate e attivazioni spurie.}
 {Prove precoci con più modelli di \emph{wake word}; uso dell'elaborazione audio a bordo della scheda XMOS. Se la \emph{wake word} non è affidabile entro il periodo P4, nel PoC l'ascolto si attiva con il tasto azione (UC1.2), come alternativa da concordare con la proponente.}
 
-\rischio{RT-4}{Costi e limiti dei servizi AI}
-{I servizi esterni di trascrizione, sintesi vocale e modello linguistico hanno costi a consumo e limiti di utilizzo che potrebbero ostacolare lo sviluppo e i test.}
-{Media}{Media}
-{L'Amministratore controlla i consumi a fine periodo.}
-{Modelli economici o locali durante lo sviluppo; \emph{provider} configurabile per singolo dispositivo (VI-9-04), così da poterlo cambiare senza modificare il codice. Se i consumi di un periodo superano \ph{soglia in euro}, il gruppo chiede supporto alla proponente o passa a un modello locale per i test.}
-
-\rischio{RT-5}{Latenza complessiva troppo alta}
+\rischio{RT-4}{Latenza complessiva troppo alta}
 {La somma dei tempi di trascrizione, modello linguistico e sintesi vocale potrebbe superare i limiti dei requisiti prestazionali, i cui valori vanno ancora concordati con la proponente (VI-9-14).}
 {Media}{Media}
 {Misura nel PoC del tempo tra la fine della richiesta e l'inizio della risposta.}
@@ -331,7 +305,7 @@ RC-3 & Conflitti interni al gruppo & Bassa & Media & -- \rl
 {Il lavoro in parallelo sullo stesso prodotto può portare a decisioni non condivise, lavoro duplicato o documenti incoerenti tra loro.}
 {Media}{Media}
 {\emph{Issue} o rami doppi per la stessa attività; conflitti tra documenti emersi in verifica; decisioni non riportate nei verbali.}
-{Riunione interna fissa il lunedì alle 15:00 \ph{e il giovedì, se il gruppo approva la proposta}, con verbale e codici delle decisioni; prima di aprire un'\emph{issue} o un ramo si controlla che non ne esistano già per la stessa attività (VI-9-21). Se due componenti lavorano alla stessa parte, il Responsabile decide entro la riunione successiva quale versione tenere.}
+{Riunioni interne fisse il lunedì e il giovedì alle 15:00, con verbale e codici delle decisioni; prima di aprire un'\emph{issue} o un ramo si controlla che non ne esistano già per la stessa attività (VI-9-21). Se due componenti lavorano alla stessa parte, il Responsabile decide entro la riunione successiva quale versione tenere.}
 
 \rischio{RC-2}{Requisiti instabili o risposte lente della proponente}
 {Parte dei requisiti ha fonte interna e va confermata da \emph{Uranion}; risposte tardive o cambi di direzione possono costringere a rifare lavoro già fatto.}
@@ -348,7 +322,7 @@ RC-3 & Conflitti interni al gruppo & Bassa & Media & -- \rl
 % =====================================================================
 \section{Modello di sviluppo}\label{sec:modello}
 
-Il gruppo adotta un modello di sviluppo \textbf{incrementale}: il prodotto cresce per incrementi successivi, ognuno dei quali aggiunge funzionalità verificate a una base già funzionante. Il modello si adatta bene a \emph{Fossdot} per tre motivi:
+Il gruppo adotta un modello di sviluppo \textbf{incrementale}: il prodotto cresce per incrementi successivi, ognuno dei quali aggiunge funzionalità verificate a una base già funzionante. Il modello si adatta bene a \emph{FossDot} per tre motivi:
 \begin{itemize}
 \tightlist
 \item molti requisiti hanno fonte interna e vanno confermati con \emph{Uranion}: lavorare per incrementi permette di mostrare presto il prodotto alla proponente e di correggere la direzione prima che il costo delle modifiche cresca;
@@ -358,7 +332,7 @@ Il gruppo adotta un modello di sviluppo \textbf{incrementale}: il prodotto cresc
 
 \subsection{Periodi}
 
-Il tempo di progetto è diviso in \textbf{periodi} (\emph{sprint}) di due settimane, che coincidono con la durata dei ruoli. Ogni periodo inizia il martedì e termina il lunedì di due settimane dopo alle 23:59, ad eccezione dell'ultimo, che termina con la consegna dell'MVP. Il primo periodo considerato inizia il 17 novembre 2026: il lavoro di avvio svolto dal 4 al 16 novembre non rientra nei periodi. Le riunioni interne si tengono su Discord ogni lunedì alle 15:00, quindi a metà e alla fine di ogni periodo. \ph{Proposta da discutere con il gruppo: una seconda riunione fissa il giovedì.} Ogni periodo segue lo stesso ciclo:
+Il tempo di progetto è diviso in \textbf{periodi} (\emph{sprint}) di due settimane, che coincidono con la durata dei ruoli. Ogni periodo inizia il martedì e termina il lunedì di due settimane dopo alle 23:59, ad eccezione dell'ultimo, che termina con la consegna dell'MVP. Il primo periodo considerato inizia il 17 novembre 2026: il lavoro di avvio svolto dal 4 al 16 novembre non rientra nei periodi. Le riunioni interne si tengono su Discord ogni lunedì e ogni giovedì alle 15:00; quelle del lunedì cadono a metà e alla fine di ogni periodo. Ogni periodo segue lo stesso ciclo:
 \begin{enumerate}
 \tightlist
 \item \textbf{Pianificazione}: nella riunione del lunedì che chiude il periodo precedente il gruppo assegna i ruoli, sceglie le attività e le apre come \emph{issue} con assegnatario, ore previste e scadenza;
@@ -562,7 +536,7 @@ La quota è indicativa. Con un ruolo solo per periodo le ore di ciascuno in un r
 
 \subsection{Rotazione dei ruoli}\label{sec:rotazione}
 
-La tabella riporta il ruolo di ogni componente nei periodi già assegnati e i ruoli che ciascuno deve ancora ricoprire. \ph{Ruoli da allineare con il file Excel del gruppo.} I ruoli dei periodi successivi si assegnano nella riunione di pianificazione, partendo dall'ultima colonna.
+La tabella riporta il ruolo di ogni componente nei periodi già assegnati e i ruoli che ciascuno deve ancora ricoprire. I ruoli dei periodi successivi si assegnano nella riunione di pianificazione, partendo dall'ultima colonna.
 
 \begin{table}[H]
 \centering
@@ -586,7 +560,7 @@ Restano sette periodi e ognuno ha quattro ruoli da ricoprire, quindi la rotazion
 
 \subsection{Preventivo per periodo}
 
-Le ore di ogni fase sono distribuite sui periodi tenendo conto dei periodi a carico ridotto (festività ed esami). Rispetto al Preventivo v1.4 il gruppo ha anticipato alla fase di analisi \textbf{24 ore da Progettista} della fase del PoC: 12 nel periodo P1, per la \emph{Bill of Materials} e la scelta delle tecnologie, e 12 nel periodo P2, per la simulazione del dispositivo e lo studio delle tecnologie lato server (VI-10-12). Le ore di P2 seguono i ruoli assegnati in VI-11-12; le differenze rispetto alla prima stesura sono compensate nei periodi P3--P5. \ph{Le 37 ore che la prima stesura assegnava al lavoro dal 4 al 16 novembre, che il gruppo non considera, sono ridistribuite negli stessi ruoli (4 da Responsabile, 12 da Amministratore, 15 da Analista e 6 da Verificatore) nei periodi P3--P9: proposta da confermare.} Il totale per ruolo e il costo complessivo non cambiano.
+Le ore di ogni fase sono distribuite sui periodi tenendo conto dei periodi a carico ridotto (festività ed esami). Rispetto al Preventivo v1.4 il gruppo ha anticipato alla fase di analisi \textbf{24 ore da Progettista} della fase del PoC: 12 nel periodo P1, per la \emph{Bill of Materials} e la scelta delle tecnologie, e 12 nel periodo P2, per la simulazione del dispositivo e lo studio delle tecnologie lato server (VI-10-12). Le ore di P2 seguono i ruoli assegnati in VI-11-12; le differenze rispetto alla prima stesura sono compensate nei periodi P3--P5. Il totale per ruolo e il costo complessivo non cambiano.
 
 \begin{table}[H]
 \centering
@@ -609,8 +583,6 @@ P9 & 09/03--26/03 & 4 & 18 & 6 & -- & 33 & 39 & 23 & 119 & 2.415,00 \rl
 \label{tab:periodi}
 \end{table}
 
-\ph{La distribuzione dei periodi P2--P9 è una proposta: va confermata nella riunione di pianificazione di ciascun periodo.}
-
 % =====================================================================
 \section{Periodi}\label{sec:periodi}
 
@@ -627,6 +599,23 @@ Ogni periodo ha una scheda con la stessa struttura:
 \item \textbf{Retrospettiva}: cosa ha funzionato, cosa no e quali azioni di miglioramento il gruppo adotta.
 \end{itemize}
 Le prime quattro parti si scrivono all'apertura del periodo, le altre quattro alla chiusura (§\ref{sec:redazione}).
+
+\subsection{Redazione del documento}\label{sec:redazione}
+
+Il documento è redatto da Marco Beltrame e Lorenzo Milanese e viene aggiornato a ogni cambio di periodo. \ph{Le Norme di progetto affidano la redazione del Piano al Responsabile: da allineare.}
+
+L'aggiornamento segue sempre gli stessi passi:
+\begin{enumerate}
+\tightlist
+\item nella riunione del lunedì che chiude il periodo il gruppo fa la retrospettiva, assegna i ruoli del periodo successivo e ne sceglie le attività;
+\item i redattori chiudono la scheda del periodo concluso (§\ref{sec:periodi}) con i compiti svolti, i rischi occorsi, il consuntivo delle ore e la retrospettiva;
+\item aggiornano il preventivo a finire (§\ref{sec:afinire}) con le ore e il budget ancora disponibili, per ruolo e per componente;
+\item aprono la scheda del nuovo periodo con ruoli, compiti da svolgere, rischi attesi e preventivo.
+\end{enumerate}
+
+Ogni aggiornamento di fine periodo produce una nuova versione \emph{minor} del documento, descritta nel registro come ``consuntivo di P$n$ e preventivo di P$n{+}1$'', e passa dalla verifica come ogni altro prodotto.
+
+Le ore del consuntivo vengono dal \textbf{registro delle ore}, un file Excel condiviso in cui ogni componente annota, per ogni sessione di lavoro, la data, il ruolo, l'attività o l'\emph{issue} e le ore svolte. Sommando le righe di un periodo per componente e per ruolo si ottengono le tabelle del consuntivo. \ph{Posizione del file condiviso da definire.}
 
 % ---------------------------------------------------------------------
 \subsection{Periodo P1 (2026-11-17 -- 2026-11-30)}
@@ -723,7 +712,6 @@ Nelle riunioni del periodo il gruppo ha già adottato alcune azioni di miglioram
 \item i documenti ufficiali si inviano alla proponente via \emph{email}, mentre Mattermost si usa per le comunicazioni rapide (VI-10-05);
 \item i verbali seguono il versionamento \texttt{X.Y.Z} e la \emph{milestone} si indica solo nelle \emph{issue} (VI-10-13, VI-10-15).
 \end{itemize}
-\ph{Altri punti emersi nella retrospettiva.}
 
 % ---------------------------------------------------------------------
 \subsection{Periodo P2 (2026-12-01 -- 2026-12-14)}
@@ -749,7 +737,6 @@ RC-2 (approvazione dell'Analisi dei requisiti entro l'11 dicembre), RT-1 (arrivo
 
 \Needspace*{18\baselineskip}
 \subsubsection{Preventivo}
-\ph{Ore per componente proposte: da confermare con il Responsabile del periodo.}
 \begin{table}[H]
 \centering
 \small
