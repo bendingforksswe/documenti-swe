@@ -1,0 +1,275 @@
+%! con: <Azienda>
+% Prima riga: nome dell'azienda usato dal sito per la scheda del verbale (es. "%! con: Uranion").
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{libertinus}
+\usepackage{amssymb}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=22mm,right=22mm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\graphicspath{{../../../assets/}{../../assets/}{../assets/}{assets/}}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Dati del verbale (da impostare una sola volta) ----------
+\newcommand{\vnum}{\ph{n}}                     % numero progressivo del verbale esterno
+\newcommand{\vdata}{\ph{AAAA-MM-GG}}           % data della riunione, formato ISO
+\newcommand{\vdataestesa}{\ph{GG mese AAAA}}   % data della riunione per esteso (es. 4 dicembre 2026)
+\newcommand{\vazienda}{\ph{Azienda}}           % nome breve dell'azienda (es. Uranion)
+\newcommand{\vragione}{\ph{Ragione sociale}}   % ragione sociale tra i destinatari (es. Uranion EMEA LTD)
+
+% Palette colori del gruppo Bending Forks
+\definecolor{bfblue}{HTML}{1B3F9E}
+\definecolor{bfrow}{HTML}{F2F5FC}
+\definecolor{bfline}{HTML}{C9D1E6}
+\definecolor{bfhead}{HTML}{2E6BE6}
+
+% Macro di formattazione interna Bending Forks
+\newcommand{\ph}[1]{\textcolor{red}{[#1]}}                        % segnaposto da completare
+\newcommand{\gl}[1]{\emph{#1}\textsubscript{\scriptsize G}}       % termine del Glossario
+\newcommand{\thc}[1]{\textcolor{white}{\textbf{#1}}}              % cella di intestazione delle tabelle
+\newcommand{\rl}{\arrayrulecolor{bfline}\hline}                   % riga di separazione delle tabelle
+\newcommand{\presente}{$\blacksquare$ & $\square$}                % colonne Presente / Assente
+\newcommand{\assente}{$\square$ & $\blacksquare$}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+
+\setlist{topsep=2pt}
+\setlist[itemize]{leftmargin=1.3em,label=\textbullet}
+\setlist[enumerate]{leftmargin=1.6em}
+\setlength{\parindent}{0pt}
+\sloppy
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.45}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Formattazione titoli sezioni
+\titleformat{\section}{\LARGE\bfseries\color{bfblue}\raggedright}{\thesection.}{0.3em}{}[{\color{bfblue}\vspace{-2pt}\titlerule[0.9pt]}]
+\titleformat{\subsection}{\Large\bfseries\color{bfblue}\raggedright}{\thesubsection.}{0.3em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\raggedright}{\thesubsubsection.}{0.3em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{3pt}
+
+% Indice cliccabile con trattini fino al numero di pagina
+\contentsmargin{2.2em}
+\newcommand{\bfleader}{\titlerule*[0.32em]{\textendash}}
+\titlecontents{section}[0pt]{\addvspace{5pt}\large\bfseries}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+\titlecontents{subsection}[1.2em]{\addvspace{0pt}}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+\titlecontents{subsubsection}[2.4em]{\addvspace{0pt}}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+
+% Intestazione e piè di pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{bfhead}\textls[120]{BENDING FORKS}}
+\fancyhead[R]{\footnotesize\sffamily Verbale esterno n. \vnum}
+\fancyfoot[C]{\small Pagina \thepage}
+\renewcommand{\headrulewidth}{0.9pt}
+
+% Colorazione alternata delle righe delle tabelle
+\newcommand{\bftable}{\rowcolors{2}{bfrow}{white}}
+\usepackage{etoolbox}
+\AtBeginEnvironment{tabularx}{\bftable}
+
+\begin{document}
+
+% ---------- Copertina ----------
+\begin{titlepage}
+\centering
+\vspace*{4mm}
+\includegraphics[width=105mm]{logo-bending-forks-trasparente.png}\\[4mm]
+\underline{bending.forks.swe@gmail.com}
+
+\vspace{42mm}
+{\fontsize{24}{28}\selectfont\bfseries Verbale esterno n. \vnum\par}
+\vspace{4mm}
+{\Large\color{bfblue} Riunione con \vazienda{} del \vdataestesa\par}
+
+\vfill
+\begin{tabular}[t]{r|l}
+\textbf{Responsabile} & \ph{Nome Cognome} \\
+\textbf{Segretario} & \ph{Nome Cognome} \\
+\textbf{Verificatore} & \ph{Nome Cognome} \\
+\end{tabular}
+\hspace{14mm}
+\begin{tabular}[t]{r|l}
+\textbf{Versione} & 0.1.0 \\
+\textbf{Tipo} & Verbale esterno \\
+\textbf{Destinatari} & \emph{\vragione} \\
+ & \emph{Prof. Tullio Vardanega} \\
+ & \emph{Prof. Riccardo Cardin} \\
+\end{tabular}
+
+\vspace{12mm}
+{\large\emph{\textbf{Abstract dei contenuti:}}}\\[1mm]
+\begin{minipage}{150mm}\centering Resoconto della riunione esterna tra il gruppo Bending Forks e l'azienda \vazienda{} del \vdataestesa, dedicata a \ph{argomenti principali della riunione}.\end{minipage}
+\vspace*{6mm}
+\end{titlepage}
+
+% ---------- Indice ----------
+\vspace*{2mm}
+{\fontsize{22}{26}\selectfont\bfseries Indice\par}
+\vspace{6mm}
+\makeatletter\@starttoc{toc}\makeatother
+\newpage
+
+% ---------- Registro delle versioni ----------
+% Una riga per versione, dalla più recente alla più vecchia.
+% Versione nel formato X.Y.Z (Norme di progetto, Versionamento dei documenti): la prima stesura
+% è 0.1.0 e le correzioni aumentano Z (es. 0.1.1). Il verbale passa a 1.0.0 quando è verificato
+% e firmato dall'azienda: la riga la aggiunge il Verificatore insieme al PDF firmato.
+% La versione in copertina coincide con quella dell'ultima riga del registro.
+% Il Verificatore inserisce il proprio nome nella riga della versione che ha verificato.
+\hypertarget{registro-delle-versioni}{%
+\section{Registro delle versioni}}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{
+  >{\hsize=0.55\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.75\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+  >{\hsize=2.00\hsize\raggedright\arraybackslash}X
+}
+\rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
+0.1.0 & \ph{AAAA-MM-GG} & \ph{Segretario} & \ph{Verificatore} & Redazione del verbale \\ \rl
+\end{tabularx}
+\end{center}
+
+% ---------- Informazioni generali ----------
+\hypertarget{informazioni-generali}{%
+\section{Informazioni generali}}
+
+\hypertarget{durata-e-luogo}{%
+\subsection{Durata e luogo}}
+
+\begin{itemize}
+\tightlist
+\item \textbf{Data:} \vdata;
+\item \textbf{Inizio:} \ph{HH:MM};
+\item \textbf{Fine:} \ph{HH:MM};
+\item \textbf{Luogo / modalità:} in remoto, tramite Google Meet.
+\end{itemize}
+
+Il seguente documento contiene il resoconto della riunione esterna del gruppo \emph{Bending Forks} con l'azienda \emph{\vazienda}. \ph{Contesto dell'incontro: perché è stato fissato e cosa il gruppo doveva presentare o chiedere.}
+
+\hypertarget{partecipanti}{%
+\subsection{Partecipanti}}
+
+\subsubsection{Interni}
+
+% Per ogni componente: ruolo in carica nel periodo e \presente oppure \assente.
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{2.2cm}}
+\rowcolor{bfblue}\thc{Nome e cognome} & \thc{Ruolo} & \thc{Presente} & \thc{Assente} \\
+Marco Beltrame & \ph{Ruolo} & \presente \\ \rl
+Lorenzo Milanese & \ph{Ruolo} & \presente \\ \rl
+Filippo Rampazzo & \ph{Ruolo} & \presente \\ \rl
+Nicholas Salmaso & \ph{Ruolo} & \presente \\ \rl
+Luca Stangherlin & \ph{Ruolo} & \presente \\ \rl
+Aldo Toffoli & \ph{Ruolo} & \presente \\ \rl
+Matteo Wu & \ph{Ruolo} & \presente \\ \rl
+\end{tabularx}
+\end{center}
+
+\subsubsection{Esterni}
+
+% Una riga per ogni rappresentante dell'azienda presente, con il suo ruolo nel progetto.
+\begin{itemize}
+\tightlist
+\item \ph{Nome Cognome}, \ph{ruolo, es. tutor del progetto} (\emph{\vazienda});
+\item \ph{Nome Cognome}, \ph{ruolo, es. referente} (\emph{\vazienda}).
+\end{itemize}
+
+\newpage
+
+% ---------- Contenuto della riunione ----------
+% Una sottosezione per ogni punto dell'ordine del giorno, con lo stesso titolo usato nell'elenco.
+% Le domande si riportano per esteso, come sono state poste, senza riassumerle:
+% "Domanda del gruppo:" per quelle poste dal gruppo, "Domanda dell'azienda:" per quelle dell'azienda;
+% subito dopo si scrive la risposta e quanto emerso. Non si aggiunge una sezione di sintesi:
+% i punti chiave vanno nelle Conclusioni.
+\hypertarget{contenuto-della-riunione}{%
+\section{Contenuto della riunione}}
+
+\hypertarget{ordine-del-giorno}{%
+\subsection{Ordine del giorno}}
+
+\begin{enumerate}
+\tightlist
+\item \hyperlink{odg-1}{\ph{Primo punto dell'ordine del giorno}};
+\item \hyperlink{odg-2}{\ph{Secondo punto dell'ordine del giorno}};
+\item \hyperlink{varie-ed-eventuali}{Varie ed eventuali}.
+\end{enumerate}
+
+\hypertarget{odg-1}{%
+\subsection{\ph{Primo punto dell'ordine del giorno}}}
+
+\ph{Quanto presentato dal gruppo o dall'azienda su questo punto ed esito.}
+
+\textbf{Domanda del gruppo:} \ph{Testo della domanda per esteso, come è stata posta.}
+
+\ph{Risposta dell'azienda.}
+
+\hypertarget{odg-2}{%
+\subsection{\ph{Secondo punto dell'ordine del giorno}}}
+
+\textbf{Domanda dell'azienda:} \ph{Testo della domanda per esteso, come è stata posta.}
+
+\ph{Risposta del gruppo ed eventuali indicazioni dell'azienda.}
+
+\hypertarget{varie-ed-eventuali}{%
+\subsection{Varie ed eventuali}}
+
+\ph{Argomenti emersi fuori dall'ordine del giorno e data indicativa della prossima riunione con l'azienda; se non ci sono altri argomenti, scrivere ``Nessun argomento ulteriore.''}
+
+% ---------- Decisioni e azioni ----------
+% Una riga per ogni decisione o azione concordata con l'azienda.
+% Codice [VE-<n>-<nn>]: <n> è il numero del verbale esterno (\vnum),
+% <nn> il numero progressivo della decisione nel verbale, a due cifre (01, 02, ...).
+\hypertarget{decisioni-e-azioni}{%
+\section{Decisioni e azioni}}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\hsize=0.511\hsize\raggedright\arraybackslash}X>{\hsize=1.675\hsize\raggedright\arraybackslash}X>{\hsize=0.814\hsize\raggedright\arraybackslash}X}
+\rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Assegnatario} \\
+VE-\vnum-01 & \ph{Decisione o azione concordata} & \ph{Nome Cognome} \\ \rl
+VE-\vnum-02 & \ph{Decisione o azione concordata} & \ph{Nome Cognome} \\ \rl
+VE-\vnum-03 & Inviare il presente verbale all'azienda via \emph{email}, in PDF, per la firma & \ph{Nome Cognome} \\ \rl
+\end{tabularx}
+\end{center}
+
+\newpage
+
+% ---------- Conclusioni ----------
+% Punti chiave dell'incontro e priorità che ne derivano per il gruppo.
+\hypertarget{conclusioni}{%
+\section{Conclusioni}}
+
+\ph{Punti chiave dell'incontro: cosa è stato confermato, approvato o chiarito dall'azienda.}
+
+\ph{Priorità per il gruppo fino alla prossima riunione.}
+
+I componenti del gruppo \emph{Bending Forks} ringraziano \emph{\vazienda} per la disponibilità.
+
+% ---------- Firma dell'azienda ----------
+% Il verbale si invia all'azienda via email, in PDF, per la firma; il PDF firmato si salva
+% nella cartella firmati/ accanto al sorgente. Se l'azienda fornisce l'immagine della firma,
+% inserirla subito prima di \rule, presa da assets/ (file firma_<nome>), racchiusa in un
+% makebox largo 0pt, come nei verbali interni.
+\vspace{35pt}
+\begin{flushright}
+\textbf{Firma del referente dell'azienda:}\\[18pt]
+\rule{60mm}{0.5pt}\\[2pt]
+\small \ph{Nome Cognome} (\emph{\vazienda})
+\end{flushright}
+
+\end{document}
