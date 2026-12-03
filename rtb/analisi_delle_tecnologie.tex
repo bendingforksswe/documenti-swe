@@ -1,0 +1,479 @@
+%! titolo: Analisi delle tecnologie
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{libertinus}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=22mm,right=22mm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\graphicspath{{./}{../assets/}{../../assets/}{../../../assets/}{assets/}}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,longtable,array}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\-\do\.}
+
+% Palette colori del gruppo Bending Forks
+\definecolor{bfblue}{HTML}{1B3F9E}
+\definecolor{bfrow}{HTML}{F2F5FC}
+\definecolor{bfline}{HTML}{C9D1E6}
+\definecolor{bfhead}{HTML}{2E6BE6}
+\definecolor{bfph}{HTML}{C62828}
+
+% Macro di formattazione interna Bending Forks
+\newcommand{\ph}[1]{\textcolor{bfph}{\textbf{[#1]}}}
+\newcommand{\gl}[1]{\emph{#1}\textsubscript{\scriptsize G}}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\newcommand{\thc}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\rl}{\\ \arrayrulecolor{bfline}\hline}
+
+\setlist{topsep=2pt}
+\setlist[itemize]{leftmargin=1.3em,label=\textbullet}
+\setlist[enumerate]{leftmargin=1.6em}
+\setlength{\parindent}{0pt}
+\sloppy
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.45}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Formattazione titoli sezioni (layout Bending Forks)
+\titleformat{\section}{\LARGE\bfseries\color{bfblue}\raggedright}{\thesection.}{0.3em}{}[{\color{bfblue}\vspace{-2pt}\titlerule[0.9pt]}]
+\titleformat{\subsection}{\Large\bfseries\color{bfblue}\raggedright}{\thesubsection.}{0.3em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\raggedright}{\thesubsubsection.}{0.3em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{3pt}
+
+% Indice cliccabile con trattini fino al numero di pagina
+\contentsmargin{2.2em}
+\newcommand{\bfleader}{\titlerule*[0.32em]{\textendash}}
+\titlecontents{section}[0pt]{\addvspace{5pt}\large\bfseries}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+\titlecontents{subsection}[1.2em]{\addvspace{0pt}}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+\titlecontents{subsubsection}[2.4em]{\addvspace{0pt}}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+
+% Intestazione e piè di pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{bfhead}\textls[120]{BENDING FORKS}}
+\fancyhead[R]{\footnotesize\sffamily Analisi delle tecnologie}
+\fancyfoot[C]{\small Pagina \thepage}
+\renewcommand{\headrulewidth}{0.9pt}
+
+% Colorazione alternata delle righe delle tabelle
+\newcommand{\bftable}{\rowcolors{2}{bfrow}{white}}
+\AtBeginEnvironment{tabularx}{\bftable}
+\pretocmd{\section}{\needspace{12\baselineskip}}{}{}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+% ---------- Copertina ----------
+\begin{titlepage}
+\centering
+\vspace*{4mm}
+\includegraphics[width=105mm]{logo-bending-forks-trasparente.png}\\[4mm]
+\underline{bending.forks.swe@gmail.com}
+
+\vspace{40mm}
+{\fontsize{27}{32}\selectfont\bfseries Analisi delle tecnologie\par}
+\vspace{3mm}
+{\large Studio tecnico delle tecnologie per il dispositivo e il servizio di \emph{bridging} di FossDot\par}
+
+\vfill
+\begin{tabular}[t]{r|l}
+\textbf{Versione} & 0.1.0 \\
+\textbf{Tipo} & Documento interno \\
+\textbf{Redattore} & Aldo Toffoli \\
+\textbf{Verificatore} & Matteo Wu \\
+\textbf{Destinatari} & \emph{Gruppo Bending Forks} \\
+ & \emph{Uranion EMEA LTD} \\
+ & \emph{Prof. Tullio Vardanega} \\
+ & \emph{Prof. Riccardo Cardin} \\
+\end{tabular}
+
+\vspace{12mm}
+{\large\emph{\textbf{Abstract dei contenuti:}}}\\[1mm]
+\begin{minipage}{150mm}\centering Raccolta organica delle informazioni tecniche sulle tecnologie individuate per la realizzazione del sistema FossDot (Piper, Whisper, openWakeWord, Ollama, Silero VAD, Axum e Tokio), con analisi di funzionamento, linguaggi, distribuzione, integrazione architetturale e criticità emerse.\end{minipage}
+\vspace*{6mm}
+\end{titlepage}
+
+% ---------- Indice ----------
+\vspace*{2mm}
+{\fontsize{22}{26}\selectfont\bfseries Indice\par}
+\vspace{6mm}
+\makeatletter\@starttoc{toc}\makeatother
+\newpage
+
+% ---------- Registro delle versioni ----------
+\section{Registro delle versioni}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{
+  >{\hsize=0.55\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.65\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.95\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.95\hsize\raggedright\arraybackslash}X
+  >{\hsize=1.90\hsize\raggedright\arraybackslash}X}
+\rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
+0.1.0 & 2026-12-02 & Aldo Toffoli & Matteo Wu & Prima stesura del documento sulle tecnologie del progetto FossDot \rl
+\end{tabularx}
+\end{center}
+
+% ---------- Introduzione ----------
+\section{Introduzione}
+
+\subsection{Scopo del documento}
+Il presente documento raccoglie e consolida le conoscenze acquisite dal gruppo Bending Forks sulle tecnologie fondamentali individuate per l'architettura di FossDot, sia attraverso l'analisi dei requisiti e i confronti con la \gl{proponente} Uranion EMEA LTD, sia tramite lo studio dei \gl{repository} ufficiali e della documentazione di riferimento.
+
+Per ciascuna delle sette tecnologie analizzate (Piper, Whisper, openWakeWord, Ollama, Silero VAD, Axum e Tokio) vengono approfonditi:
+\begin{itemize}
+\tightlist
+\item La funzione svolta nel sistema;
+\item I meccanismi interni di funzionamento;
+\item I linguaggi di programmazione e le implementazioni disponibili;
+\item Le modalità di esecuzione e distribuzione (containerizzazione, protocolli di rete);
+\item L'integrazione con il \gl{servizio di bridging} e con il dispositivo fisico;
+\item Le difficoltà tecniche e gli eventuali elementi di contrasto con i vincoli di progetto.
+\end{itemize}
+
+\subsection{Contesto architetturale di riferimento}
+Come definito nella Bill of Materials e nell'\gl{Analisi dei requisiti}, l'architettura di FossDot si articola in due macro-ambienti comunicanti:
+\begin{enumerate}
+\tightlist
+\item \textbf{Dispositivo (hardware e \gl{firmware}):} scheda \gl{reSpeaker XVF3800} equipaggiata con DSP audio dedicato XMOS XVF3800 (4 microfoni circolari, cancellazione dell'eco AEC, \gl{beamforming}, riduzione del rumore, de-riverberazione e anello da 12 LED RGB) accoppiata al microcontrollore \gl{XIAO ESP32-S3} (dual-core a 240 MHz, 8 MB PSRAM, 8 MB flash, Wi-Fi/BLE). Il dispositivo gestisce localmente il rilevamento della \gl{wake word}, l'acquisizione audio via I2S (\gl{PCM} 16 kHz, 16 bit mono) e la riproduzione sullo \emph{speaker} da 5 W;
+\item \textbf{Servizio di \emph{bridging} e \gl{pipeline} AI (\gl{self-hosted}):} un server scritto in \gl{Rust} (basato su Axum e Tokio) che mantiene connessioni \gl{WebSocket} persistenti con i dispositivi e orchestra la pipeline $\text{STT} \rightarrow \text{LLM} \rightarrow \text{TTS}$ interagendo con microservizi containerizzati via \gl{Docker} Compose (comunicanti su rete interna tramite HTTP/HTTPS) e con \gl{provider} AI esterni o locali.
+\end{enumerate}
+
+% ==========================================================================
+% CAPITOLO 3: PIPER
+% ==========================================================================
+\section{Piper}
+
+\subsection{Funzione e ruolo}
+Piper è un motore di sintesi vocale neurale (Text-to-Speech, \gl{TTS}) locale e a bassa latenza. Nel progetto FossDot svolge l'ultimo stadio della pipeline vocale: riceve il testo generato dall'\gl{LLM} e lo converte in un flusso audio naturale e intelligibile da riprodurre sullo \emph{speaker} del dispositivo.
+
+\subsection{Architettura e funzionamento interno}
+Originariamente sviluppato da Michael Hansen nel repository \texttt{rhasspy/piper} (archiviato a fine 2025), il progetto prosegue oggi sotto l'organizzazione Open Home Foundation nel repository ufficiale \texttt{OHF-Voice/piper1-gpl}.
+
+La generazione della voce avviene in due fasi distinte:
+\begin{enumerate}
+\tightlist
+\item \textbf{Conversione testo-fonemi (\emph{Grapheme-to-Phoneme}, G2P):} il testo in ingresso viene normalizzato e trasformato in una sequenza di fonemi utilizzando le regole linguistiche di \texttt{espeak-ng} (integrato nativamente o tramite \texttt{piper-phonemize});
+\item \textbf{Sintesi acustica e \emph{vocoder} \gl{end-to-end}:} i fonemi alimentano un modello neurale basato sull'architettura \textbf{VITS} (\emph{Variational Inference with adversarial learning for end-to-end Text-to-Speech}). A differenza delle architetture classiche in due stadi (modello acustico e \emph{vocoder} separato), VITS genera direttamente la forma d'onda audio a partire dai fonemi.
+\end{enumerate}
+I modelli addestrati in PyTorch vengono esportati in formato \textbf{ONNX} (\texttt{.onnx} per i pesi della rete e \texttt{.onnx.json} per metadati quali \emph{sample rate}, mappatura dei fonemi e identificativi degli \emph{speaker}) ed eseguiti tramite ONNX Runtime senza dipendere da PyTorch in fase di inferenza. Piper supporta oltre 30--40 lingue (incluso l'italiano) con centinaia di voci pre-addestrate.
+
+\subsection{Linguaggi e implementazioni disponibili}
+\begin{itemize}
+\tightlist
+\item \textbf{C/C++:} implementazione nativa principale, compilata come eseguibile leggero collegato a \texttt{onnxruntime} e \texttt{espeak-ng-data};
+\item \textbf{Python:} pacchetto ufficiale \texttt{piper-tts} che espone sia un'interfaccia a riga di comando sia \gl{API} Python per l'integrazione in server web;
+\item \textbf{Altri linguaggi:} sono presenti \emph{wrapper} comunitari (tra cui \emph{binding} in Rust e Go) e integrazioni native per il protocollo Wyoming (usato da Home Assistant).
+\end{itemize}
+
+\subsection{Modalità di implementazione nel progetto}
+In FossDot, Piper verrà distribuito come \textbf{servizio containerizzato in Docker} all'interno dello stack Docker Compose del server. Il container espone un \gl{endpoint} HTTP/HTTPS interno (ad esempio tramite un micro-server Python/FastAPI o un server compatibile con il protocollo Wyoming/REST) che accetta richieste JSON contenenti il testo da sintetizzare e la voce configurata, restituendo lo stream audio in formato \emph{raw PCM} o WAV. La comunicazione tra il server di \emph{bridging} e il container avviene sulla rete privata Docker (o tramite HTTPS con certificati interni qualora i servizi siano distribuiti su host differenti).
+
+\subsection{Integrazione nel servizio di bridging e con il dispositivo}
+Quando il server di \emph{bridging} riceve i \gl{token} di risposta dall'LLM, può accumulare il testo per singole frasi (\emph{sentence-level chunking}) e inviarle progressivamente al container Piper per abbattere la latenza percepita dall'utente. Lo stream audio prodotto viene normalizzato dal server di \emph{bridging} in pacchetti binari PCM a 16 kHz e 16 bit mono e trasmesso sul canale WebSocket persistente verso XIAO ESP32-S3, che provvede a inviarli tramite bus I2S al chip XVF3800 e allo \emph{speaker} da 5 W.
+
+\subsection{Criticità ed elementi di contrasto}
+\begin{itemize}
+\tightlist
+\item \textbf{Licenza GPL-3.0:} il repository attivo \texttt{OHF-Voice/piper1-gpl} adotta la licenza copyleft GPL-3.0. Eseguire Piper in un container Docker separato comunicante via rete (HTTP/HTTPS) evita qualsiasi contaminazione di licenza sul codice Rust del server di \emph{bridging};
+\item \textbf{Disallineamento del \emph{sample rate}:} molti modelli vocali italiani di Piper generano audio nativo a 22\,050 Hz, mentre la connessione WebSocket e la catena I2S verso reSpeaker XVF3800 operano a 16\,000 Hz. È necessario prevedere un ricampionamento (\emph{resampling}) lato container TTS o lato server di \emph{bridging}, oppure selezionare esclusivamente modelli a 16 kHz;
+\item \textbf{Gestione dell'interruzione (\gl{barge-in}):} se l'utente pronuncia ``stop'' o avvia una nuova richiesta mentre Piper sta sintetizzando, il server deve poter annullare la chiamata HTTP verso il container e svuotare i buffer di trasmissione verso il dispositivo.
+\end{itemize}
+
+% ==========================================================================
+% CAPITOLO 4: WHISPER
+% ==========================================================================
+\section{Whisper}
+
+\subsection{Funzione e ruolo}
+Whisper è un modello di riconoscimento vocale automatico (Speech-to-Text, \gl{STT}). In FossDot costituisce il primo stadio di comprensione lato server: trascrive in testo l'audio vocale acquisito dai microfoni del dispositivo dopo il rilevamento della wake word.
+
+\subsection{Architettura e funzionamento interno}
+Il modello di riferimento (\texttt{openai/whisper}) è un'architettura \emph{Transformer encoder-decoder} addestrata su centinaia di migliaia di ore di audio multilingua (oltre 99 lingue supportate, compreso l'italiano). L'audio in ingresso, campionato a 16 kHz mono, viene suddiviso in finestre fino a 30 secondi e convertito in uno spettrogramma \emph{log-Mel} a 80 canali (128 nei modelli \texttt{large-v3}), elaborato poi dall'encoder e decodificato autoregressivamente in token testuali.
+
+Per l'uso in produzione in ambienti self-hosted, al posto dell'implementazione PyTorch originale si adotta tipicamente \textbf{\texttt{SYSTRAN/faster-whisper}}: una reimplementazione basata sul motore di inferenza C++ CTranslate2, che converte i pesi originali in un formato ottimizzato con quantizzazione (\texttt{INT8}, \texttt{FP16}) e fusione dei \emph{layer}. Questo garantisce velocità fino a 4 volte superiori e un consumo di memoria sensibilmente ridotto a parità di accuratezza, eliminando inoltre la necessità di installare \texttt{ffmpeg} a livello di sistema grazie all'uso della libreria PyAV.
+
+\subsection{Linguaggi e implementazioni disponibili}
+\begin{itemize}
+\tightlist
+\item \textbf{Python:} implementazione ufficiale \texttt{openai/whisper} (PyTorch) e \texttt{SYSTRAN/faster-whisper} (Python e core C++ CTranslate2);
+\item \textbf{C/C++:} \texttt{ggerganov/whisper.cpp}, \emph{porting} puro C/C++ basato su libreria GGML, molto leggero e privo di dipendenze Python;
+\item \textbf{Rust:} \emph{binding} verso \texttt{whisper.cpp} (crate \texttt{whisper-rs}) o CTranslate2 (\texttt{ct2rs}), utili qualora si volesse integrare lo STT direttamente in un binario Rust.
+\end{itemize}
+
+\subsection{Modalità di implementazione nel progetto}
+Come previsto dall'architettura di FossDot, l'engine STT (\texttt{faster-whisper}) viene incapsulato in un \textbf{container Docker} dedicato, collegato al server di \emph{bridging} tramite API HTTP/HTTPS (ad esempio attraverso un \emph{wrapper} REST compatibile con l'endpoint OpenAI \texttt{/v1/audio/transcriptions} o protocollo interno). Se l'host dispone di GPU NVIDIA, il container sfrutta il \emph{passthrough} GPU (\texttt{nvidia-container-toolkit}) con precisione \texttt{float16}; su CPU può operare in modalità quantizzata \texttt{int8} utilizzando modelli compatti (\texttt{small} o \texttt{medium}).
+
+\subsection{Integrazione nel servizio di bridging e con il dispositivo}
+Il dispositivo XIAO ESP32-S3 acquisisce dal chip XVF3800 lo stream audio già ripulito da eco e rumore di fondo e lo invia in tempo reale al server di \emph{bridging} sotto forma di frame binari WebSocket (PCM 16 kHz, 16 bit mono). Il server di \emph{bridging} raccoglie i campioni audio finché il modulo \gl{VAD} non segnala la fine dell'enunciato dell'utente, quindi invia il buffer audio al container \texttt{faster-whisper}. Il testo restituito viene passato al contesto della sessione per essere elaborato dall'LLM.
+
+\subsection{Criticità ed elementi di contrasto}
+\begin{itemize}
+\tightlist
+\item \textbf{Assenza di \gl{streaming} nativo a bassa latenza:} Whisper è progettato per elaborare segmenti audio completi (finestre da 30 s) e non nasce come modello \emph{streaming} parola per parola. È quindi necessario attendere la fine della frase (rilevata dal VAD) prima di avviare la trascrizione, oppure implementare finestre scorrevoli con conferma dei prefissi, aumentando però la complessità;
+\item \textbf{Requisiti computazionali:} i modelli più accurati (\texttt{large-v3}) richiedono diversi gigabyte di VRAM/RAM e su sola CPU introducono latenze incompatibili con un'interazione vocale fluida; in assenza di GPU dedicata occorre ripiegare su modelli \texttt{base} o \texttt{small} quantizzati, accettando un compromesso sulla precisione in lingua italiana.
+\end{itemize}
+
+% ==========================================================================
+% CAPITOLO 5: OPENWAKEWORD
+% ==========================================================================
+\section{openWakeWord}
+
+\subsection{Funzione e ruolo}
+openWakeWord (\texttt{dscripka/openWakeWord}) è un framework \gl{open source} per il rilevamento continuo e locale di parole di attivazione (wake word). Il suo ruolo in FossDot è mantenere il dispositivo in ascolto passivo senza inviare audio al server finché l'utente non pronuncia la parola chiave configurata (garantendo \emph{privacy} e risparmio di banda).
+
+\subsection{Architettura e funzionamento interno}
+A differenza di approcci monolitici, openWakeWord adotta un'architettura modulare a tre stadi su audio PCM 16 kHz 16 bit, elaborato a frame fissi di 1\,280 campioni (80 ms):
+\begin{enumerate}
+\tightlist
+\item \textbf{Estrazione delle feature (\emph{Mel-spectrogram}):} converte i blocchi audio grezzi in spettrogrammi in scala Mel (\texttt{melspectrogram.onnx} / \texttt{.tflite});
+\item \textbf{\emph{Backbone} di \emph{embedding} condiviso:} una rete neurale congelata (derivata dall'architettura di \emph{speech embedding} di Google) trasforma i frame Mel in vettori densi a 96 dimensioni (\texttt{embedding\_model.onnx} / \texttt{.tflite}). Il calcolo è condiviso indipendentemente dal numero di wake word monitorate simultaneamente;
+\item \textbf{Testa di classificazione (\emph{Classifier Head}):} una rete leggerissima (\emph{fully-connected} o RNN a 2 strati, tipicamente inferiore a 50--100 KB) che riceve gli \emph{embedding} e produce la probabilità di attivazione della specifica parola chiave. Un punto di forza del progetto è la possibilità di addestrare nuove wake word personalizzate usando esclusivamente dati sintetici generati tramite TTS.
+\end{enumerate}
+
+\subsection{Linguaggi e implementazioni disponibili}
+\begin{itemize}
+\tightlist
+\item \textbf{Python:} implementazione ufficiale di riferimento nel repository \texttt{dscripka/openWakeWord}, con supporto a ONNX Runtime e TensorFlow Lite;
+\item \textbf{Rust:} esistono \emph{porting} comunitari orientati all'inferenza come \texttt{oww-rs}, che utilizza il motore neurale pure-Rust \texttt{tract} per eseguire i modelli senza dipendenze Python;
+\item \textbf{C/C++:} esecuzione dei modelli esportati in formato \texttt{.tflite} (anche quantizzati \texttt{int8}) o \texttt{.onnx} tramite i rispettivi runtime C/C++.
+\end{itemize}
+
+\subsection{Modalità di implementazione nel progetto}
+I requisiti di FossDot stabiliscono che il riconoscimento della wake word avvenga \textbf{localmente sul dispositivo} (XIAO ESP32-S3). Sebbene i modelli openWakeWord siano disponibili in formato TFLite quantizzato, la loro implementazione sul microcontrollore richiede particolare attenzione ai limiti di memoria e potenza di calcolo rispetto a un PC o a un Raspberry Pi.
+
+\subsection{Integrazione nel servizio di bridging e con il dispositivo}
+In condizioni di riposo, il firmware di XIAO ESP32-S3 legge i campioni puliti a 16 kHz dal bus I2S del DSP XVF3800 e li passa al rilevatore locale della wake word. Solo al superamento della soglia di confidenza il dispositivo:
+\begin{enumerate}
+\tightlist
+\item Segnala visivamente l'attivazione accendendo l'anello da 12 LED RGB (tramite bus I2C verso XVF3800);
+\item Apre o attiva la sessione vocale sul canale WebSocket verso il server di \emph{bridging};
+\item Inizia a trasmettere lo stream binario PCM della richiesta dell'utente.
+\end{enumerate}
+
+\subsection{Criticità ed elementi di contrasto}
+\begin{itemize}
+\tightlist
+\item \textbf{Peso della pipeline a 3 stadi su ESP32-S3 (elemento di contrasto critico):} l'esecuzione dell'intera catena originale di openWakeWord (spettrogramma Mel, \emph{backbone} di \emph{embedding} e classificatore) è pensata per CPU desktop o \gl{SBC} come il Raspberry Pi e risulta \textbf{eccessivamente onerosa per un microcontrollore ESP32-S3}, nonostante gli 8 MB di PSRAM, oltre a non disporre di un \emph{porting} ufficiale \emph{bare-metal} / \texttt{no\_std} per Rust su ESP32;
+\item \textbf{Alternative compatibili sul dispositivo:} per mantenere la wake word in locale su ESP32-S3, la letteratura tecnica e l'ecosistema Home Assistant / ESPHome ricorrono a \textbf{microWakeWord} (di Kevin Ahrendt), che eredita la stessa metodologia di addestramento sintetico di openWakeWord ma la compatta in un singolo modello TFLite Micro quantizzato \texttt{int8} ottimizzato per ESP32-S3, oppure alle librerie ufficiali \textbf{ESP-SR (WakeNet)} di Espressif in C (richiamabili da Rust tramite FFI). L'uso diretto di openWakeWord (\texttt{oww-rs} o Python) resta invece pienamente praticabile solo se eseguito lato server di \emph{bridging} (rinunciando però all'attivazione puramente locale).
+\end{itemize}
+
+% ==========================================================================
+% CAPITOLO 6: OLLAMA
+% ==========================================================================
+\section{Ollama}
+
+\subsection{Funzione e ruolo}
+\gl{Ollama} (\texttt{ollama/ollama}) è una piattaforma open source per l'esecuzione locale di \emph{Large Language Models} (LLM). Nel sistema FossDot rappresenta l'opzione self-hosted di riferimento per il motore di ragionamento conversazionale, consentendo all'utente di non dipendere da provider cloud esterni a pagamento e di mantenere i dati interamente nella propria rete domestica.
+
+\subsection{Architettura e funzionamento interno}
+Ollama è scritto principalmente in \textbf{Go} e adotta un'architettura a demone e sottoprocessi:
+\begin{itemize}
+\tightlist
+\item \textbf{Demone API e gestione modelli (\texttt{ollama serve}):} gestisce le richieste REST in ingresso, lo scaricamento e l'archiviazione dei pesi in formato \emph{OCI-like} (\emph{manifest} e \emph{blob}), la configurazione dichiarativa tramite \texttt{Modelfile} e il rilevamento automatico degli acceleratori hardware disponibili (NVIDIA CUDA, AMD ROCm, Apple Metal o CPU);
+\item \textbf{Runner isolati basati su \texttt{llama.cpp}:} l'inferenza effettiva viene delegata a processi separati (\emph{runner}) che utilizzano \emph{binding} CGo verso \textbf{\texttt{llama.cpp}} e la libreria tensoriale GGML per eseguire modelli quantizzati in formato \textbf{GGUF}. L'isolamento garantisce che eventuali crash del driver GPU non compromettano il demone principale.
+\end{itemize}
+Ollama espone sia una REST API nativa (\texttt{/api/chat}, \texttt{/api/generate}, \texttt{/api/tags}) sia un'interfaccia \textbf{compatibile con le specifiche OpenAI} (\texttt{/v1/chat/completions}), includendo il supporto allo streaming dei token e al \textbf{\emph{tool calling}} (\emph{function calling}) sui modelli istruiti compatibili (ad esempio Llama 3, Qwen, Mistral).
+
+\subsection{Linguaggi e implementazioni disponibili}
+\begin{itemize}
+\tightlist
+\item \textbf{Go e C/C++:} il progetto è sviluppato in Go con motore di inferenza C/C++ (\texttt{llama.cpp});
+\item \textbf{Client in qualsiasi linguaggio:} poiché espone un'API HTTP/HTTPS standard (nativa e OpenAI-compatibile), può essere interrogato da Rust tramite client HTTP asincroni come \texttt{reqwest} o crate dedicati compatibili OpenAI (\texttt{async-openai}).
+\end{itemize}
+
+\subsection{Modalità di implementazione nel progetto}
+Ollama viene distribuito tramite l'immagine Docker ufficiale \texttt{ollama/ollama} all'interno dello stack Docker Compose, montando un volume persistente su \texttt{/root/.ollama} per conservare i modelli scaricati tra i riavvii. Per ottenere prestazioni adeguate è necessario configurare il \emph{passthrough} GPU nel container (\texttt{--gpus=all}). Il server di \emph{bridging} comunica con il container sulla rete interna Docker tramite HTTP (o HTTPS se ospitato su una macchina dedicata nella LAN).
+
+\subsection{Integrazione nel servizio di bridging e con il dispositivo}
+Nell'Analisi dei requisiti (\texttt{UC31.1}, \texttt{UC31.2}, \texttt{RF-103-Obb}), il server di \emph{bridging} supporta più provider compatibili OpenAI configurabili dalla \gl{web app} (OpenAI, Anthropic, OpenRouter, DeepSeek e Ollama). Grazie all'endpoint \texttt{/v1} di Ollama, il server di \emph{bridging} può utilizzare un unico connettore unificato: invia la trascrizione prodotta da Whisper, il file di contesto dell'utente (in formato Markdown, come concordato con Uranion) e gli schemi JSON degli strumenti/\gl{MCP} disponibili, ricevendo in streaming la risposta testuale da inoltrare a Piper o eventuali chiamate a \emph{tool} da eseguire sul server.
+
+\subsection{Criticità ed elementi di contrasto}
+\begin{itemize}
+\tightlist
+\item \textbf{Requisiti hardware severi:} come già evidenziato nei verbali di progetto, l'esecuzione locale di LLM che garantiscano buona comprensione dell'italiano e uso affidabile dei \emph{tool} richiede hardware dedicato (GPU con almeno 8--16 GB di VRAM); su sola CPU la latenza rende l'assistente vocale poco reattivo;
+\item \textbf{Disomogeneità nel \emph{tool calling}:} rispetto a modelli cloud di fascia alta, i modelli locali più piccoli possono generare chiamate a funzioni malformate o non rispettare rigorosamente gli schemi JSON dei server MCP;
+\item \textbf{Latenza di caricamento a freddo:} se il modello viene scaricato dalla VRAM per inattività (\texttt{keep\_alive}), la prima richiesta successiva subisce un ritardo di alcuni secondi dovuto al ricaricamento dei pesi.
+\end{itemize}
+
+% ==========================================================================
+% CAPITOLO 7: SILERO VAD
+% ==========================================================================
+\section{Silero VAD}
+
+\subsection{Funzione e ruolo}
+Silero VAD (\texttt{snakers4/silero-vad}) è un rilevatore di attività vocale (Voice Activity Detection) pre-addestrato, leggero e ad alta precisione. Il suo compito è distinguere la presenza di voce umana dal silenzio o dal rumore stazionario. In FossDot serve principalmente a rilevare l'inizio e la fine effettiva del parlato (\emph{endpointing}) per delimitare i segmenti audio da inviare allo STT ed evitare trascrizioni inutili su rumore o silenzio.
+
+\subsection{Architettura e funzionamento interno}
+Silero VAD si basa su una rete neurale compatta (architettura ibrida convoluzionale-ricorrente/LSTM di circa 2 MB), addestrata su un corpus multilingua di oltre 6\,000 lingue. Le sue caratteristiche operative principali sono:
+\begin{itemize}
+\tightlist
+\item \textbf{Frequenze supportate:} 8\,000 Hz e 16\,000 Hz;
+\item \textbf{Dimensione fissa dei frame:} a 16 kHz il modello richiede rigorosamente finestre da \textbf{512 campioni} (pari a 32 ms di audio per frame); a 8 kHz richiede 256 campioni;
+\item \textbf{Stato interno (\emph{stateful streaming}):} a ogni frame restituito, la rete emette una probabilità di parlato compresa tra 0 e 1 e aggiorna un tensore di stato interno che viene passato all'iterazione successiva, rendendolo ideale per l'elaborazione continua in tempo reale.
+\end{itemize}
+
+\subsection{Linguaggi e implementazioni disponibili}
+\begin{itemize}
+\tightlist
+\item \textbf{Python:} pacchetto ufficiale su PyTorch (\texttt{.jit}) e supporto nativo a ONNX Runtime (\texttt{.onnx}, opset 15/16);
+\item \textbf{Rust:} grazie al modello ONNX incluso nel repository ufficiale, esistono crate dedicati come \texttt{silero-vad-rust} e \texttt{silero-vad-rs} che incapsulano ONNX Runtime tramite il crate \texttt{ort}, offrendo iteratori di streaming (\texttt{VADIterator}) senza alcuna dipendenza da Python;
+\item \textbf{C++, Go, Java, C\#:} esempi e \emph{binding} ufficiali basati su ONNX Runtime o LibTorch.
+\end{itemize}
+
+\subsection{Modalità di implementazione nel progetto}
+Nel contesto di FossDot, Silero VAD può essere integrato direttamente \textbf{in-process nel server di \emph{bridging} in Rust} (tramite \texttt{silero-vad-rust} / \texttt{ort}) senza richiedere un container separato, dato il peso minimo del modello (~2 MB) e la bassissima latenza di inferenza su CPU (<1 ms per frame da 32 ms). In alternativa, \texttt{faster-whisper} include già un'integrazione nativa opzionale di Silero VAD per filtrare i silenzi interni prima della decodifica.
+
+\subsection{Integrazione nel servizio di bridging e con il dispositivo}
+Come discusso nella riunione con Uranion del 13 novembre 2026, è fondamentale distinguere il ruolo di Silero VAD da quello di openWakeWord:
+\begin{itemize}
+\tightlist
+\item Silero VAD non riconosce parole specifiche ma solo la presenza di voce; quindi non può sostituire la wake word per l'attivazione iniziale;
+\item Una volta che il dispositivo ha rilevato la wake word e avviato lo streaming PCM 16 kHz sul WebSocket, il server di \emph{bridging} suddivide il flusso in blocchi da 512 campioni e li sottopone a Silero VAD. Quando il modello rileva un intervallo continuo di silenzio dopo il parlato (ad esempio 600--800 ms), il server chiude la raccolta audio della richiesta, invia il buffer a Whisper e notifica al dispositivo il passaggio dallo stato \emph{In ascolto} allo stato \emph{Elaborazione}.
+\end{itemize}
+
+\subsection{Criticità ed elementi di contrasto}
+\begin{itemize}
+\tightlist
+\item \textbf{Collocazione sul microcontrollore:} eseguire un modello ONNX Runtime di Silero VAD direttamente su XIAO ESP32-S3 in parallelo alla wake word introduce complessità di \emph{porting} (assenza di supporto \texttt{ort} per \texttt{no\_std}/ESP32) e consumo di RAM non giustificato, poiché il DSP XMOS XVF3800 esegue già in hardware la riduzione del rumore e fornisce persino flag di attività vocale via I2C. Collocarlo sul server di \emph{bridging} risolve il problema in modo pulito;
+\item \textbf{Incompatibilità di \emph{frame size}:} Silero VAD lavora su \emph{chunk} da 512 campioni (32 ms a 16 kHz), mentre openWakeWord opera su \emph{chunk} da 1\,280 campioni (80 ms). Qualora venissero eseguiti sullo stesso flusso, sarebbe necessario un \emph{ring buffer} di adattamento tra i due stadi.
+\end{itemize}
+
+% ==========================================================================
+% CAPITOLO 8: AXUM
+% ==========================================================================
+\section{Axum}
+
+\subsection{Funzione e ruolo}
+Axum (\texttt{tokio-rs/axum}) è un framework web asincrono per Rust, consigliato direttamente dalla proponente Uranion per la sua affidabilità. In FossDot costituisce lo strato HTTP/HTTPS e WebSocket del \textbf{server di \emph{bridging}}: gestisce le connessioni persistenti con tutti i dispositivi fisici e fornisce le API REST per la web app di configurazione.
+
+\subsection{Architettura e funzionamento interno}
+Axum non reinventa lo stack di rete ma si appoggia interamente all'ecosistema consolidato di Tokio e Hyper:
+\begin{itemize}
+\tightlist
+\item \textbf{Hyper:} gestisce il \emph{parsing} a basso livello dei protocolli HTTP/1.1 e HTTP/2;
+\item \textbf{Tower (\texttt{tower::Service}):} fornisce un modello unificato e componibile di \emph{middleware} per logging, gestione dei \gl{timeout}, CORS, autenticazione e tracciamento (\texttt{tower-http});
+\item \textbf{Estrattori tipizzati a \emph{compile-time}:} le rotte definiscono i propri ingressi come tipi Rust (\texttt{State<T>} per lo stato condiviso dell'applicazione, \texttt{Json<T>} per i payload di controllo, \texttt{WebSocketUpgrade} per l'upgrade di una richiesta HTTP a connessione WebSocket bidirezionale).
+\end{itemize}
+Il modulo \texttt{axum::extract::ws} permette di suddividere ogni socket in uno stream di ricezione e un \emph{sink} di invio (\texttt{Message::Binary} e \texttt{Message::Text}), gestendo nativamente il \emph{multiplexing} tra frame binari audio e messaggi JSON di controllo.
+
+\subsection{Linguaggi e implementazioni disponibili}
+Axum è scritto esclusivamente in \textbf{Rust} e richiede la libreria standard (\texttt{std}) e il runtime Tokio.
+
+\subsection{Modalità di implementazione nel progetto}
+Il server di \emph{bridging} basato su Axum verrà compilato in un binario Rust ottimizzato ed eseguito come servizio principale all'interno di un \textbf{container Docker} (su immagine base minimale come \texttt{debian:bookworm-slim} o \texttt{distroless}). Per esporre connessioni sicure \textbf{HTTPS / WSS} verso la web app e verso i dispositivi sulla rete locale (o esterna), Axum può terminare direttamente il \gl{TLS} tramite il crate \texttt{axum-server} con \texttt{rustls}, oppure operare dietro un \emph{reverse proxy} dedicato (es.\ Caddy o Nginx) nello stack Docker Compose.
+
+\subsection{Integrazione nel servizio di bridging e con il dispositivo}
+Axum funge da punto di ingresso unico per il dispositivo XIAO ESP32-S3:
+\begin{enumerate}
+\tightlist
+\item Il dispositivo individua il server sulla LAN (tramite mDNS o indirizzo configurato) e apre una connessione WebSocket persistente verso la rotta dedicata esposta da Axum;
+\item Su tale connessione transitano in \textbf{frame binari} i pacchetti audio \emph{raw PCM} 16 kHz 16 bit mono (in entrambe le direzioni: microfono $\rightarrow$ server e server $\rightarrow$ \emph{speaker}) e in \textbf{frame testuali JSON} i comandi di controllo (cambio stato LED, evento wake word, interruzione ``stop'', errori);
+\item Attraverso lo stato condiviso (\texttt{Arc<AppState>}), i gestori Axum mantengono un registro dei dispositivi connessi, consentendo anche la comunicazione vocale in tempo reale tra due dispositivi FossDot.
+\end{enumerate}
+
+\subsection{Criticità ed elementi di contrasto}
+\begin{itemize}
+\tightlist
+\item \textbf{Incompatibilità con firmware \texttt{no\_std}:} Axum non può essere utilizzato sul microcontrollore ESP32-S3 in ambienti \texttt{no\_std} (dove, qualora servisse un micro-server HTTP di configurazione/\gl{onboarding} sul dispositivo, occorre ricorrere ad alternative \gl{embedded} come \texttt{picoserve} su Embassy o al server HTTP nativo di ESP-IDF);
+\item \textbf{Gestione della \emph{backpressure} e cancellazione:} su connessioni WebSocket che trasportano audio in tempo reale, un rallentamento temporaneo del dispositivo o di un microservizio AI può saturare i buffer; è necessario dimensionare correttamente i canali asincroni (\emph{bounded channels}) e gestire la chiusura pulita delle sessioni.
+\end{itemize}
+
+% ==========================================================================
+% CAPITOLO 9: TOKIO
+% ==========================================================================
+\section{Tokio}
+
+\subsection{Funzione e ruolo}
+Tokio (\texttt{tokio-rs/tokio}) è il runtime asincrono standard di fatto per il linguaggio Rust. Fornisce l'infrastruttura di esecuzione (\emph{executor}), l'I/O di rete non bloccante, i timer e le primitive di concorrenza necessarie per orchestrare in parallelo connessioni WebSocket, chiamate ai microservizi Docker e gestione degli eventi in tempo reale nel server di \emph{bridging}.
+
+\subsection{Architettura e funzionamento interno}
+Tokio implementa un modello asincrono basato sulle \texttt{Future} di Rust e composto da:
+\begin{itemize}
+\tightlist
+\item \textbf{Reactor I/O (\texttt{mio}):} si interfaccia direttamente con le chiamate di sistema non bloccanti del sistema operativo (\texttt{epoll} su Linux, \texttt{kqueue} su macOS) per risvegliare i task solo quando i socket hanno dati pronti;
+\item \textbf{Scheduler \emph{work-stealing} multi-thread:} distribuisce migliaia di task asincroni leggeri (nell'ordine di poche centinaia di byte ciascuno) sui core della CPU, bilanciando automaticamente il carico tra i thread;
+\item \textbf{Primitive asincrone (\texttt{tokio::sync}, \texttt{tokio::select!}):} offre canali \texttt{mpsc} e \texttt{broadcast} per il passaggio di messaggi tra task, oltre alla macro \texttt{select!} che permette di attendere simultaneamente più rami asincroni (ad esempio: arrivo di nuovi pacchetti audio, risposta dal container TTS o comando di interruzione ``stop'') annullando immediatamente i rami perdenti.
+\end{itemize}
+
+\subsection{Linguaggi e implementazioni disponibili}
+Tokio è sviluppato esclusivamente in \textbf{Rust} e dipende dalla libreria standard (\texttt{std}) e dalle primitive di sistema operativo (thread, socket POSIX, allocatore heap).
+
+\subsection{Modalità di implementazione nel progetto}
+Sul \textbf{server di \emph{bridging}}, Tokio viene abilitato come runtime principale tramite la macro \texttt{\#[tokio::main]} e alimenta sia Axum sia i client HTTP asincroni (\texttt{reqwest}) verso i container Docker (Whisper, Ollama, Piper) e verso eventuali server MCP. Ogni sessione dispositivo viene eseguita in task dedicati (\texttt{tokio::spawn}) per garantire isolamento e reattività.
+
+\subsection{Integrazione nel servizio di bridging e con il dispositivo}
+L'uso di Tokio sul server di \emph{bridging} abilita la concorrenza necessaria alla pipeline vocale: mentre un task legge i frame binari dal WebSocket di ESP32-S3 e li sottopone a Silero VAD, un secondo task gestisce le chiamate HTTP verso STT/LLM/TTS e invia i \emph{chunk} audio di risposta sullo stesso socket. Grazie a \texttt{tokio::select!} e a un token di cancellazione (\texttt{CancellationToken}), un messaggio di ``stop'' proveniente dal dispositivo interrompe istantaneamente la riproduzione e le richieste AI pendenti.
+
+\subsection{Criticità ed elementi di contrasto}
+\begin{itemize}
+\tightlist
+\item \textbf{Uso di Tokio lato dispositivo ESP32-S3 (quesito aperto dal verbale del 2026-11-13):} nella riunione esterna del 13 novembre 2026 il gruppo aveva ipotizzato di utilizzare Tokio anche sul client per uniformità con il server. L'analisi tecnica evidenzia tuttavia un \textbf{contrasto significativo}:
+  \begin{enumerate}
+  \tightlist
+  \item Tokio \textbf{non funziona su firmware \texttt{no\_std}}: richiede \texttt{std}, allocazione dinamica continua e un kernel/RTOS sottostante;
+  \item Pur essendo tecnicamente possibile compilare Rust con \texttt{std} su ESP32-S3 appoggiandosi al layer FreeRTOS tramite \texttt{esp-idf-svc}, l'inclusione del runtime Tokio su un microcontrollore comporta un consumo elevato di RAM/flash e un \emph{overhead} ingiustificato per gestire una sola connessione WebSocket e i bus I2S/I2C;
+  \end{enumerate}
+\item \textbf{Soluzione consigliata:} utilizzare Tokio esclusivamente sul \textbf{server di \emph{bridging}}. Sul dispositivo XIAO ESP32-S3, qualora si sviluppi il firmware in Rust, è preferibile adottare il framework asincrono embedded \textbf{Embassy} (progettato nativamente per \texttt{no\_std}, privo di allocazioni dinamiche sul runtime e con stack di rete dedicato \texttt{embassy-net}) oppure i client WebSocket leggeri nativi di \texttt{esp-idf-svc} / C++.
+\end{itemize}
+
+% ==========================================================================
+% CAPITOLO 10: RIEPILOGO E RIFERIMENTI
+% ==========================================================================
+\section{Riepilogo comparativo e riferimenti}
+
+\subsection{Matrice riepilogativa}
+La tabella seguente sintetizza la collocazione architetturale, il linguaggio adottato e le principali attenzioni progettuali per ciascuna tecnologia esaminata.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{L{2.5cm}L{2.2cm}L{2.7cm}L{2.8cm}X}
+\rowcolor{bfblue}\thc{Tecnologia} & \thc{Ruolo} & \thc{Collocazione} & \thc{Linguaggio / Runtime} & \thc{Nota critica principale} \\
+Piper & TTS & Container Docker & C++ / Python (ONNX Runtime) & Licenza GPL-3.0 (isolata via Docker); allineamento \emph{sample rate} a 16 kHz \rl
+Whisper (\texttt{faster-whisper}) & STT & Container Docker & Python + C++ (CTranslate2) & Non è streaming nativo; richiede GPU o modelli compatti \texttt{int8} \rl
+openWakeWord & Wake word & Dispositivo (\emph{target}) & Python / Rust (\texttt{oww-rs}) & Pipeline a 3 stadi troppo pesante per ESP32-S3; valutare microWakeWord o ESP-SR \rl
+Ollama & LLM locale & Container Docker & Go + C++ (\texttt{llama.cpp}) & Richiede GPU dedicata; qualità variabile nel \emph{tool calling} sui modelli piccoli \rl
+Silero VAD & Rilevamento voce & Server di \emph{bridging} & Rust (\texttt{ort} / ONNX) & Richiede frame fissi da 512 campioni (32 ms a 16 kHz); non sostituisce la wake word \rl
+Axum & Server Web / WS & Server di \emph{bridging} & Rust (\texttt{std}) & Richiede \texttt{std}; non utilizzabile su firmware \texttt{no\_std} \rl
+Tokio & Runtime asincrono & Server di \emph{bridging} & Rust (\texttt{std}) & Sconsigliato su ESP32-S3; usare Embassy o ESP-IDF sul dispositivo \rl
+\end{tabularx}
+\end{center}
+
+\subsection{Riferimenti}
+\subsubsection{Riferimenti normativi e di progetto}
+\begin{itemize}
+\tightlist
+\item Bill of Materials v0.2.1;
+\item Analisi dei requisiti v\ph{x.y.z};
+\item Verbale esterno del 2026-11-13 con Uranion EMEA LTD v0.1.0;
+\item Verbale esterno del 2026-11-20 con Uranion EMEA LTD v0.1.0.
+\end{itemize}
+
+\subsubsection{Riferimenti informativi e repository ufficiali}
+\begin{itemize}
+\tightlist
+\item Piper: \url{https://github.com/OHF-Voice/piper1-gpl} e repository storico \url{https://github.com/rhasspy/piper} (consultati il 2026-12-02);
+\item Whisper e faster-whisper: \url{https://github.com/openai/whisper}, \url{https://github.com/SYSTRAN/faster-whisper} (consultati il 2026-12-02);
+\item openWakeWord e microWakeWord: \url{https://github.com/dscripka/openWakeWord}, \url{https://github.com/kahrendt/microWakeWord} (consultati il 2026-12-02);
+\item Ollama: \url{https://github.com/ollama/ollama} (consultato il 2026-12-02);
+\item Silero VAD: \url{https://github.com/snakers4/silero-vad} (consultato il 2026-12-02);
+\item Axum: \url{https://github.com/tokio-rs/axum} (consultato il 2026-12-02);
+\item Tokio: \url{https://github.com/tokio-rs/tokio} (consultato il 2026-12-02).
+\end{itemize}
+
+\end{document}
