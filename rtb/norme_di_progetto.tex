@@ -90,8 +90,8 @@
 \textbf{Versione} & 0.4.0 \\
 \textbf{Tipo} & Documento interno \\
 \textbf{Destinatari} & \emph{Gruppo Bending Forks} \\
- & \emph{Prof. Tullio Vardanega} \\
- & \emph{Prof. Riccardo Cardin} \\
+ & \emph{Prof.\ Tullio Vardanega} \\
+ & \emph{Prof.\ Riccardo Cardin} \\
 \end{tabular}
 
 \vspace{12mm}
@@ -120,7 +120,7 @@
   >{\hsize=1.95\hsize\raggedright\arraybackslash}X
 }
 \rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
-0.4.0 & 2026-12-02 & Lorenzo Milanese, Marco Beltrame & -- & Recepite le decisioni dei verbali VI-6 -- VI-11, VE-4 e VE-5; aggiunte le norme su verbali esterni, Glossario, aggiornamento del Piano di progetto e gestione dei rischi; completate le parti in sospeso. La verifica copre anche le versioni 0.1.0, 0.2.0 e 0.3.1 \\ \rl
+0.4.0 & 2026-12-06 & Lorenzo Milanese, Marco Beltrame & Matteo Wu & Recepite le decisioni dei verbali VI-6 -- VI-11, VE-4 e VE-5 e quelle prese in riunione fino al 2026-12-06; aggiunte le norme su verbali esterni, Glossario, aggiornamento del Piano di progetto, gestione dei rischi, \emph{label}, \emph{push} diretti e unione con \emph{squash}. La verifica copre anche le versioni 0.1.0, 0.2.0 e 0.3.1 \\ \rl
 0.3.1 & 2026-11-26 & Marco Beltrame & -- & Aggiunte la sigla DdB e la regola sulle \emph{issue} nel Project \\ \rl
 0.3.0 & 2026-11-16 & Marco Beltrame & Lorenzo Milanese & Definite le sigle delle \emph{issue}, i codici delle decisioni e il titolo delle \emph{pull request} \\ \rl
 0.2.0 & 2026-11-13 & Lorenzo Milanese & -- & Aggiunti il ruolo del segretario, la scadenza dei verbali, la cadenza degli incontri con la proponente e il compito del Responsabile sui disguidi (VI-8-04 -- VI-8-06, VE-4) \\ \rl
@@ -137,7 +137,7 @@ Questo documento descrive il \gl{way of working} del gruppo Bending Forks: le re
 Le norme sono vincolanti per tutti i componenti del gruppo. Chi trova una norma poco chiara, sbagliata o superata lo segnala all'Amministratore, che ne propone la modifica nella riunione successiva (vedi \hyperref[sec:miglioramento]{Processo di miglioramento}).
 
 \subsection{Natura incrementale}
-Le Norme di progetto sono un documento \textbf{incrementale}: crescono insieme al progetto. La versione attuale copre le attività necessarie a raggiungere la \emph{Requirements and Technology Baseline} (\gl{RTB}): \gl{analisi dei requisiti}, \emph{Proof of Concept} (\gl{PoC}), documentazione, verifica e gestione del progetto. Le norme sulla progettazione di dettaglio, sulla codifica del prodotto finale e sui test del \emph{Minimum Viable Product} (\gl{MVP}) verranno completate in vista della \emph{Product Baseline} (\gl{PB}). Le parti ancora da decidere sono segnalate in \ph{rosso tra parentesi quadre}.
+Le Norme di progetto sono un documento \textbf{incrementale}: crescono insieme al progetto. La versione attuale copre le attività necessarie a raggiungere la \emph{Requirements and Technology Baseline} (\gl{RTB}): \gl{analisi dei requisiti}, \emph{Proof of Concept} (\gl{PoC}), documentazione, verifica e gestione del progetto. Le norme sulla progettazione di dettaglio, sulla codifica e sui test del \emph{Minimum Viable Product} (\gl{MVP}) verranno completate in vista della \emph{Product Baseline} (\gl{PB}). Le parti ancora da decidere sono segnalate in \ph{rosso tra parentesi quadre}.
 
 \subsection{Scopo del prodotto}
 Il gruppo realizza il \gl{capitolato d'appalto} \textbf{C3 -- FossDot}, proposto dalla \gl{proponente} \textbf{Uranion EMEA LTD}: uno \gl{smart speaker} \gl{open source}, estensibile e rispettoso della \emph{privacy}, che lascia al proprietario la scelta del \gl{provider} di intelligenza artificiale. Il sistema si compone di quattro parti: il dispositivo, con la scheda audio \gl{reSpeaker XVF3800} e il microcontrollore \gl{XIAO ESP32-S3}; il \gl{firmware}, che riconosce in locale la \gl{wake word} e scambia l'audio con il server; il \gl{servizio di bridging}, installato dall'utente, che trascrive la richiesta (\gl{STT}), la elabora con un modello linguistico (\gl{LLM}) e sintetizza la risposta (\gl{TTS}); la \gl{web app} di gestione. La descrizione completa del prodotto si trova nell'Analisi dei requisiti.
@@ -180,8 +180,8 @@ Per evitare ambiguità, i termini tecnici o specifici del dominio sono raccolti 
 \end{itemize}
 \item R.\ Cardin, \emph{Diagrammi dei casi d'uso}: \url{https://www.math.unipd.it/~rcardin/swea/2022/Diagrammi%20Use%20Case.pdf} (consultato il 2026-12-02);
 \item \gl{Conventional Commits} v1.0.0: \url{https://www.conventionalcommits.org/it/v1.0.0/} (consultato il 2026-12-02);
-\item Analisi dei requisiti v0.3.0;
-\item Bill of Materials v0.2.1;
+\item Analisi dei requisiti v0.3.1;
+\item Bill of Materials (\gl{BOM}) v0.2.1;
 \item Piano di progetto v0.2.0;
 \item Glossario v0.3.0;
 \item Verbali interni: 2026-11-04 (VI-6) v0.1.1, 2026-11-12 (VI-7) v0.1.1, 2026-11-13 (VI-8) v0.1.1, 2026-11-19 (VI-9) v0.1.1, 2026-11-23 (VI-10) v0.1.0 e 2026-11-27 (VI-11) v0.1.1;
@@ -192,7 +192,7 @@ Per evitare ambiguità, i termini tecnici o specifici del dominio sono raccolti 
 \section{Processi primari}\label{sec:primari}
 
 \subsection{Fornitura}
-Il processo di fornitura regola il rapporto tra il gruppo (fornitore) e la proponente Uranion EMEA LTD e i committenti Prof. Tullio Vardanega e Prof. Riccardo Cardin: dalla candidatura alla consegna del prodotto, passando per la pianificazione e il controllo dell'avanzamento.
+Il processo di fornitura regola il rapporto tra il gruppo (fornitore) e la proponente Uranion EMEA LTD e i committenti Prof.\ Tullio Vardanega e Prof.\ Riccardo Cardin: dalla candidatura alla consegna del prodotto, passando per la pianificazione e il controllo dell'avanzamento.
 
 \subsubsection{Attività}
 \begin{itemize}
@@ -239,8 +239,8 @@ Lettera di candidatura & Responsabile & Esterno & Candidatura & Candidatura del 
 Valutazione dei capitolati & Analista & Esterno & Candidatura & Analisi di ogni capitolato e motivazione della scelta \\ \rl
 Preventivo costi e assunzione impegni & Responsabile & Esterno & Candidatura & Ore e costi per ruolo e per componente \\ \rl
 Lettera di presentazione & Responsabile & Esterno & RTB, PB & Candidatura alla revisione \\ \rl
-Analisi dei requisiti & Analista & Esterno & RTB, PB & Casi d'uso e requisiti del prodotto \\ \rl
-Bill of Materials (\gl{BOM}) & Progettista & Esterno & RTB & Componenti \emph{hardware} del prototipo con fornitori, costi e tempi di consegna \\ \rl
+Analisi dei requisiti & Analista & Esterno & RTB, PB & \gl{Casi d'uso} e requisiti del prodotto \\ \rl
+Bill of Materials (BOM) & Progettista & Esterno & RTB & Componenti \emph{hardware} del prototipo con fornitori, costi e tempi di consegna \\ \rl
 Piano di progetto & Responsabile o incaricati in riunione & Esterno & RTB, PB & Rischi, pianificazione, preventivi e consuntivi per periodo \\ \rl
 Piano di qualifica & Amministratore & Esterno & RTB, PB & Obiettivi di qualità, valori delle metriche, test e loro esiti \\ \rl
 Norme di progetto & Amministratore & Interno & RTB, PB & Questo documento \\ \rl
@@ -263,11 +263,11 @@ In vista della RTB le attività principali sono l'\textbf{analisi dei requisiti}
 L'analisi dei requisiti individua cosa il prodotto deve fare, a partire dal capitolato e dagli incontri con la proponente. Il risultato è il documento \textbf{Analisi dei requisiti}.
 
 \paragraph{Casi d'uso}
-Ogni \gl{caso d'uso} è identificato dal codice:
+Ogni caso d'uso è identificato dal codice:
 \begin{center}\texttt{UC[Numero].[Sottocaso] -- [Titolo]}\end{center}
 dove \texttt{[Numero]} identifica il caso d'uso principale, \texttt{[Sottocaso]} (facoltativo, anche su più livelli) identifica un caso d'uso derivato e \texttt{[Titolo]} riassume l'azione (es.\ \texttt{UC2 -- Richiesta vocale con risposta}, \texttt{UC2.1 -- Acquisizione della richiesta e rilevamento della fine}).
 
-Ogni caso d'uso riporta: l'\gl{attore} primario e gli eventuali attori secondari, precondizioni, postcondizioni, scenario principale, eventuali inclusioni, estensioni e generalizzazioni, e le fonti. I casi d'uso sono illustrati con i diagrammi \gl{UML} dei casi d'uso, che seguono le indicazioni del Prof.\ Cardin (VI-11-04). Per ogni caso d'uso l'Analisi dei requisiti indica anche la priorità (\texttt{Obb}, \texttt{Des} o \texttt{Opz}, con lo stesso significato dei requisiti) e la fase in cui il gruppo prevede di realizzarlo: PoC o MVP.
+Ogni caso d'uso riporta: l'\gl{attore} primario e gli eventuali attori secondari, precondizioni, postcondizioni, scenario principale, eventuali inclusioni, estensioni e generalizzazioni, e le fonti. I casi d'uso sono illustrati con i \gl{diagrammi dei casi d'uso} in \gl{UML}, che seguono le indicazioni del Prof.\ Cardin (VI-11-04). Per ogni caso d'uso l'Analisi dei requisiti indica anche la priorità (\texttt{Obb}, \texttt{Des} o \texttt{Opz}, con lo stesso significato dei requisiti) e la fase in cui il gruppo prevede di realizzarlo: PoC o MVP.
 
 \paragraph{Requisiti}
 Ogni requisito è identificato dal codice:
@@ -725,7 +725,7 @@ Il Responsabile suddivide il lavoro del periodo in attività piccole, assegnabil
 \item \textbf{\emph{Done}} (completata): la \emph{pull request} è stata approvata e unita. Il passaggio è automatico: l'unione chiude l'\emph{issue} tramite \texttt{Closes \#<numero>} e il Project la sposta in \emph{Done}.
 \end{enumerate}
 Le ore si registrano prima di chiedere la verifica proprio perché il passaggio a \emph{Done} è automatico.
-Ogni nuova \emph{issue} si aggiunge al Project. Sul Project si inseriscono solo le \emph{issue}: le \emph{pull request} non hanno una propria scheda, ma compaiono nella scheda dell'\emph{issue} a cui sono collegate tramite \texttt{Closes \#<numero>}.
+Sul Project si inseriscono solo le \emph{issue}: le \emph{pull request} non hanno una propria scheda, ma compaiono nella scheda dell'\emph{issue} a cui sono collegate tramite \texttt{Closes \#<numero>}.
 
 \paragraph{\emph{Definition of Done}}
 Un'attività è \textbf{completata} solo quando:
@@ -778,7 +778,7 @@ Strumenti adottati dal gruppo:
 \begin{tabularx}{\linewidth}{>{\hsize=0.6\hsize\raggedright\arraybackslash}X>{\hsize=1.4\hsize\raggedright\arraybackslash}X}
 \rowcolor{bfblue}\thc{Strumento} & \thc{Utilizzo} \\
 GitHub & Versionamento di documenti e codice, \emph{issue}, \emph{pull request} \\ \rl
-GitHub Projects & Bacheca delle attività e dei loro stati (§\ref{sec:attivita}) \\ \rl
+GitHub Project & Bacheca delle attività e dei loro stati (§\ref{sec:attivita}) \\ \rl
 \gl{GitHub Actions} & Compilazione e pubblicazione automatica dei documenti sul sito \\ \rl
 GitHub Pages & Pubblicazione dei documenti sul sito del gruppo \\ \rl
 VS Code e Overleaf & Scrittura e compilazione dei documenti \LaTeX \\ \rl
