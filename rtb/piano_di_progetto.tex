@@ -170,7 +170,7 @@ Mitigazione & #7 \rl
 
 Il Piano di progetto descrive come il gruppo Bending Forks organizza il lavoro per realizzare il capitolato C3 \emph{FossDot}: quali rischi prevede e come intende gestirli, con quale modello di sviluppo procede, come divide il tempo in periodi e quante ore e risorse economiche assegna a ciascuno. Alla fine di ogni periodo il documento confronta quanto pianificato con quanto svolto davvero e aggiorna la pianificazione dei periodi successivi.
 
-Serve al gruppo come riferimento per assegnare ruoli e attività, ai committenti per controllare l'avanzamento e a \emph{Uranion} per conoscere le date in cui il gruppo prevede di raggiungere le \emph{milestone} del progetto.
+Serve al gruppo come riferimento per assegnare ruoli e attività, ai committenti per controllare l'avanzamento e a \emph{Uranion} per conoscere le date in cui il gruppo prevede di raggiungere le \gl{milestone} del progetto.
 
 Il Piano di progetto è un documento \textbf{incrementale}: cresce a ogni periodo e si può considerare completo solo alla fine del progetto. Le parti ancora da definire sono segnalate \ph{in rosso tra parentesi quadre}.
 
@@ -180,7 +180,7 @@ Il Piano di progetto è un documento \textbf{incrementale}: cresce a ogni period
 \begin{itemize}
 \tightlist
 \item Norme di progetto v0.4.0;
-\item Capitolato d'appalto C3 -- \emph{FossDot}: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C3-Fossdot.pdf} (consultato il 2026-12-02);
+\item \gl{Capitolato d'appalto} C3 -- \emph{FossDot}: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C3-Fossdot.pdf} (consultato il 2026-12-02);
 \item Regolamento del progetto didattico: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf} (consultato il 2026-12-02).
 \end{itemize}
 
@@ -208,7 +208,7 @@ Il Piano di progetto è un documento \textbf{incrementale}: cresce a ogni period
 Il gruppo gestisce i rischi in quattro passi, ripetuti a ogni periodo:
 \begin{enumerate}
 \tightlist
-\item \textbf{Identificazione}: si individuano gli eventi che possono compromettere il progetto, a partire dal capitolato, dagli incontri con la proponente e da quanto successo nei periodi precedenti;
+\item \textbf{Identificazione}: si individuano gli eventi che possono compromettere il progetto, a partire dal capitolato, dagli incontri con la \gl{proponente} e da quanto successo nei periodi precedenti;
 \item \textbf{Analisi}: per ogni rischio si stimano la \textbf{probabilità} che si verifichi e la \textbf{pericolosità}, cioè quanto danneggerebbe tempi, costi o qualità, entrambe su tre livelli (Bassa, Media, Alta);
 \item \textbf{Pianificazione}: per ogni rischio si stabilisce come accorgersene (rilevamento) e come ridurne la probabilità o l'impatto (mitigazione). Dove possibile la mitigazione indica la soglia oltre la quale il gruppo interviene e l'azione da compiere;
 \item \textbf{Controllo}: all'apertura di ogni periodo la scheda del periodo elenca i rischi attesi; alla chiusura riporta i rischi occorsi, come sono stati gestiti e se la mitigazione ha funzionato. I rischi nuovi vengono aggiunti a questa sezione.
@@ -224,7 +224,7 @@ I rischi sono identificati dal codice \texttt{R[Tipo]-[Numero]}, dove il tipo è
 \rowcolor{bfblue}\thc{Codice} & \thc{Rischio} & \thc{Probabilità} & \thc{Pericolosità} & \thc{Occorso in} \\
 RT-1 & Ritardo nella consegna dell'\emph{hardware} & Media & Alta & P1 \rl
 RT-2 & Inesperienza con le tecnologie & Alta & Media & -- \rl
-RT-3 & \emph{Wake word} e qualità audio inaffidabili & Media & Alta & -- \rl
+RT-3 & \gl{Wake word} e qualità audio inaffidabili & Media & Alta & -- \rl
 RT-4 & Latenza complessiva troppo alta & Media & Media & -- \rl
 RO-1 & Esami e impegni universitari & Alta & Media & -- \rl
 RO-2 & Festività natalizie & Alta & Bassa & -- \rl
@@ -242,13 +242,13 @@ RC-3 & Conflitti interni al gruppo & Bassa & Media & -- \rl
 \subsection{Rischi tecnologici}
 
 \rischio{RT-1}{Ritardo nella consegna dell'\emph{hardware}}
-{I componenti del dispositivo (ReSpeaker XVF3800 con XIAO ESP32-S3 e altoparlante) sono ordinati da \emph{Uranion}, che ha confermato la scheda nell'incontro del 20 novembre e ha avviato l'ordine subito dopo. Senza dispositivo il PoC non può dimostrare il flusso completo.}
+{I componenti del dispositivo (\gl{ReSpeaker XVF3800} con \gl{XIAO ESP32-S3} e altoparlante) sono ordinati da \emph{Uranion}, che ha confermato la scheda nell'incontro del 20 novembre e ha avviato l'ordine subito dopo. Senza dispositivo il \gl{PoC} non può dimostrare il flusso completo.}
 {Media}{Alta}
 {Il Responsabile chiede a \emph{Uranion} lo stato dell'ordine a ogni incontro e, se serve, sul canale Mattermost. Il gruppo prevede l'arrivo entro il 5 dicembre (VE-5).}
-{Server e protocollo avanzano sulla simulazione del dispositivo su PC (VI-10-12), che usa la stessa connessione del \emph{firmware}. Se i componenti non arrivano entro la fine del periodo P2, il gruppo concorda con la proponente se mantenere la consegna del PoC al 22 gennaio, riducendo le prove sul dispositivo, oppure spostarla.}
+{Server e protocollo avanzano sulla simulazione del dispositivo su PC (VI-10-12), che usa la stessa connessione del \gl{firmware}. Se i componenti non arrivano entro la fine del periodo P2, il gruppo concorda con la proponente se mantenere la consegna del PoC al 22 gennaio, riducendo le prove sul dispositivo, oppure spostarla.}
 
 \rischio{RT-2}{Inesperienza con le tecnologie}
-{Il capitolato richiede competenze che il gruppo non ha ancora: \emph{firmware} per microcontrollore, elaborazione audio in tempo reale, integrazione con modelli linguistici e con il protocollo MCP. Lo studio potrebbe richiedere più ore del previsto.}
+{Il capitolato richiede competenze che il gruppo non ha ancora: \emph{firmware} per microcontrollore, elaborazione audio in tempo reale, integrazione con modelli linguistici e con il protocollo \gl{MCP}. Lo studio potrebbe richiedere più ore del previsto.}
 {Alta}{Media}
 {Ore di studio registrate superiori al preventivo; attività del PoC ferme per più di un periodo.}
 {Studio guidato dalla mappa delle tecnologie e dalla guida di studio interna; brevi sessioni di formazione interna su Discord; tecnologie ben documentate, come suggerito da \emph{Uranion}. Se un'attività di studio supera di metà le ore previste o resta ferma per un intero periodo, se ne parla nella riunione successiva e si chiede supporto alla proponente.}
@@ -257,13 +257,13 @@ RC-3 & Conflitti interni al gruppo & Bassa & Media & -- \rl
 {La \emph{wake word} ``Ehi FossDot'', che serve sia ad attivare l'ascolto sia a interrompere la risposta in corso, potrebbe non essere riconosciuta in modo affidabile, soprattutto mentre il dispositivo parla. Anche la cancellazione dell'eco potrebbe non bastare sull'\emph{hardware} scelto.}
 {Media}{Alta}
 {Prove sul dispositivo con le misure del Piano di qualifica: attivazioni mancate e attivazioni spurie.}
-{Prove precoci con più modelli di \emph{wake word}; uso dell'elaborazione audio a bordo della scheda XMOS. Se la \emph{wake word} non è affidabile entro il periodo P4, nel PoC l'ascolto si attiva con il tasto azione (UC1.2), come alternativa da concordare con la proponente.}
+{Prove precoci con più modelli di \emph{wake word}; uso dell'elaborazione audio a bordo della scheda \gl{XMOS}. Se la \emph{wake word} non è affidabile entro il periodo P4, nel PoC l'ascolto si attiva con il tasto azione (UC1.2), come alternativa da concordare con la proponente.}
 
 \rischio{RT-4}{Latenza complessiva troppo alta}
-{La somma dei tempi di trascrizione, modello linguistico e sintesi vocale potrebbe superare i limiti dei requisiti prestazionali, i cui valori vanno ancora concordati con la proponente (VI-9-14).}
+{La somma dei tempi di trascrizione, modello linguistico e sintesi vocale potrebbe superare i limiti dei \gl{requisiti prestazionali}, i cui valori vanno ancora concordati con la proponente (VI-9-14).}
 {Media}{Media}
 {Misura nel PoC del tempo tra la fine della richiesta e l'inizio della risposta.}
-{\emph{Streaming} dell'audio in entrambe le direzioni sulla connessione WebSocket sempre aperta (VI-9-10); scelta dei servizi anche in base alla latenza. Se il PoC supera il limite concordato, il gruppo confronta servizi alternativi prima di progettare l'MVP.}
+{\gl{Streaming} dell'audio in entrambe le direzioni sulla connessione \gl{WebSocket} sempre aperta (VI-9-10); scelta dei servizi anche in base alla latenza. Se il PoC supera il limite concordato, il gruppo confronta servizi alternativi prima di progettare l'\gl{MVP}.}
 
 \Needspace*{18\baselineskip}
 \subsection{Rischi organizzativi}
@@ -272,7 +272,7 @@ RC-3 & Conflitti interni al gruppo & Bassa & Media & -- \rl
 {Le prove parziali, la sessione d'esami invernale, che inizia tra fine gennaio e inizio febbraio 2027, e le consegne di altri corsi riducono il tempo disponibile per il progetto.}
 {Alta}{Media}
 {Nella riunione di inizio periodo ognuno indica le ore che prevede di dedicare al progetto.}
-{Carico ridotto già previsto nei periodi P6 e P7; consegna del PoC e candidatura alla RTB prima della sessione, come concordato con la proponente (VE-5). Se un componente prevede meno della metà delle ore medie del periodo, riceve attività non bloccanti e recupera le ore nei periodi successivi.}
+{Carico ridotto già previsto nei periodi P6 e P7; consegna del PoC e candidatura alla \gl{RTB} prima della sessione, come concordato con la proponente (VE-5). Se un componente prevede meno della metà delle ore medie del periodo, riceve attività non bloccanti e recupera le ore nei periodi successivi.}
 
 \rischio{RO-2}{Festività natalizie}
 {Durante le festività la disponibilità dei componenti del gruppo cala.}
@@ -283,14 +283,14 @@ RC-3 & Conflitti interni al gruppo & Bassa & Media & -- \rl
 \rischio{RO-3}{Indisponibilità improvvisa di un componente}
 {Malattia, impegni lavorativi o personali possono rendere un componente indisponibile per giorni o settimane.}
 {Media}{Media}
-{Comunicazione tempestiva sul gruppo; \emph{issue} senza avanzamenti oltre la scadenza.}
+{Comunicazione tempestiva sul gruppo; \gl{issue} senza avanzamenti oltre la scadenza.}
 {Attività piccole e assegnate a una sola persona, ognuna con un ramo e una \emph{issue} aggiornati da cui un altro componente può riprendere il lavoro. Se un'\emph{issue} resta ferma per un tempo prolungato oltre la scadenza, il Responsabile la riassegna.}
 
 \rischio{RO-4}{Perdita di conoscenza nella rotazione dei ruoli}
 {Ogni componente ricopre un solo ruolo per periodo (VI-11-10), quindi a ogni cambio di periodo il ruolo passa interamente a un'altra persona, che potrebbe non conoscere lo stato del lavoro.}
 {Media}{Bassa}
 {Retrospettiva di fine periodo; domande ricorrenti sullo stato delle attività.}
-{Passaggio di consegne nella riunione di inizio periodo; stato delle attività sempre aggiornato sul GitHub Project; confronto con chi ha già ricoperto il ruolo.}
+{Passaggio di consegne nella riunione di inizio periodo; stato delle attività sempre aggiornato sul \gl{GitHub Project}; confronto con chi ha già ricoperto il ruolo.}
 
 \rischio{RO-5}{Stima errata di ore e costi}
 {Le ore preventivate per un'attività o per un ruolo potrebbero essere sbagliate, soprattutto per attività nuove come il PoC. Con un ruolo solo per periodo, inoltre, le ore di ciascuno in un ruolo dipendono dai periodi in cui lo ricopre, e alcuni componenti possono superare la quota indicativa di quel ruolo (§\ref{sec:orecomponente}).}
@@ -337,7 +337,7 @@ Il tempo di progetto è diviso in \textbf{periodi} (\emph{sprint}) di due settim
 \tightlist
 \item \textbf{Pianificazione}: nella riunione del lunedì che chiude il periodo precedente il gruppo assegna i ruoli, sceglie le attività e le apre come \emph{issue} con assegnatario, ore previste e scadenza;
 \item \textbf{Esecuzione}: ogni componente lavora sulle proprie \emph{issue} seguendo le Norme di progetto e registra le ore nel registro condiviso;
-\item \textbf{Verifica}: i prodotti passano dalla \emph{pull request} e dalla verifica prima di entrare nel ramo principale;
+\item \textbf{Verifica}: i prodotti passano dalla \gl{pull request} e dalla verifica prima di entrare nel ramo principale;
 \item \textbf{Retrospettiva}: a fine periodo il gruppo confronta preventivo e consuntivo, aggiorna i rischi e le metriche del Piano di qualifica e decide le azioni di miglioramento.
 \end{enumerate}
 Ogni settimana il Responsabile presenta a lezione il diario di bordo con l'avanzamento del progetto.
@@ -351,15 +351,15 @@ Ogni componente ricopre \textbf{un solo ruolo per periodo} (VI-11-10), assegnato
 I periodi sono raggruppati nelle quattro fasi del Preventivo costi e assunzione impegni:
 \begin{enumerate}
 \tightlist
-\item \textbf{Analisi dei requisiti} (P1--P2): studio del capitolato, incontri con la proponente, Analisi dei requisiti approvata dalla proponente, Norme di progetto, Glossario, scelta dell'\emph{hardware} e studio delle tecnologie;
+\item \textbf{\gl{Analisi dei requisiti}} (P1--P2): studio del capitolato, incontri con la proponente, Analisi dei requisiti approvata dalla proponente, Norme di progetto, Glossario, scelta dell'\emph{hardware} e studio delle tecnologie;
 \item \textbf{\emph{Proof of Concept}} (P3--P5): realizzazione del PoC, che verifica le tecnologie scelte sul flusso audio dal dispositivo al server e ritorno, e preparazione della RTB, con un parere informale del Prof. Cardin prima della candidatura (VI-10-03);
 \item \textbf{Verifica e consolidamento} (P6--P7): revisione RTB, correzioni richieste dai committenti, progettazione dell'architettura del prodotto;
-\item \textbf{Sviluppo MVP e collaudo} (P8--P9): realizzazione e collaudo dell'MVP, Specifica tecnica e Manuale utente, preparazione della PB.
+\item \textbf{Sviluppo MVP e collaudo} (P8--P9): realizzazione e collaudo dell'MVP, Specifica tecnica e Manuale utente, preparazione della \gl{PB}.
 \end{enumerate}
 
 \subsection{Incrementi del PoC}\label{sec:incrementi}
 
-Il PoC serve a verificare che le tecnologie scelte facciano ciò che serve (VI-10-01): per questo i suoi incrementi seguono il flusso tecnico più che le funzionalità per l'utente. I casi d'uso indicati sono quelli assegnati al PoC nel riepilogo dei casi d'uso preparato per la proponente dopo l'incontro del 20 novembre. \ph{Prima proposta: incrementi da definire insieme al gruppo e da allineare con l'Analisi dei requisiti approvata.}
+Il PoC serve a verificare che le tecnologie scelte facciano ciò che serve (VI-10-01): per questo i suoi incrementi seguono il flusso tecnico più che le funzionalità per l'utente. I \gl{casi d'uso} indicati sono quelli assegnati al PoC nel riepilogo dei casi d'uso preparato per la proponente dopo l'incontro del 20 novembre. \ph{Prima proposta: incrementi da definire insieme al gruppo e da allineare con l'Analisi dei requisiti approvata.}
 
 \begin{table}[H]
 \centering
@@ -367,8 +367,8 @@ Il PoC serve a verificare che le tecnologie scelte facciano ciò che serve (VI-1
 \begin{tabularx}{\linewidth}{L{1.0cm}L{1.5cm}YL{4.2cm}}
 \rowcolor{bfblue}\thc{Incr.} & \thc{Periodi} & \thc{Contenuto} & \thc{Casi d'uso} \\
 I1 & P2--P3 & Connessione WebSocket sempre aperta tra dispositivo, o sua simulazione, e server; invio dell'audio in \emph{streaming} nelle due direzioni; configurazione del Wi-Fi & UC2.1, UC2.2, UC16, UC16.1 \rl
-I2 & P3--P4 & Catena vocale sul server: fine della richiesta, trascrizione, modello linguistico con un solo \emph{provider}, sintesi vocale e gestione degli errori & UC2, UC3, UC4, UC7, UC31, UC31.3 \rl
-I3 & P4--P5 & \emph{Wake word} e interruzione sul dispositivo, LED, \emph{mute}, volume e ripristino; \emph{web app} minima con account e verifica del \emph{provider} & UC1, UC1.1, UC1.2, UC5, UC6, UC8, UC9.1, UC19, UC21 e UC22 con i sotto-casi, UC24, UC31.6, UC31.7 \rl
+I2 & P3--P4 & Catena vocale sul server: fine della richiesta, trascrizione, modello linguistico con un solo \gl{provider}, sintesi vocale e gestione degli errori & UC2, UC3, UC4, UC7, UC31, UC31.3 \rl
+I3 & P4--P5 & \emph{Wake word} e interruzione sul dispositivo, LED, \emph{mute}, volume e ripristino; \gl{web app} minima con account e verifica del \emph{provider} & UC1, UC1.1, UC1.2, UC5, UC6, UC8, UC9.1, UC19, UC21 e UC22 con i sotto-casi, UC24, UC31.6, UC31.7 \rl
 \end{tabularx}
 \caption{Incrementi previsti per il PoC}
 \label{tab:incrementi}
@@ -663,7 +663,7 @@ Matteo Wu & -- & -- & 8 & -- & -- & -- & 8 \rl
 \subsubsection{Compiti svolti}
 \begin{itemize}
 \tightlist
-\item \emph{Bill of Materials} verificata e unita nella \emph{repository}; nell'incontro del 20 novembre \emph{Uranion} ha confermato la scheda basata su ESP32-S3 e ha avviato l'ordine dei componenti;
+\item \emph{Bill of Materials} verificata e unita nella \gl{repository}; nell'incontro del 20 novembre \emph{Uranion} ha confermato la scheda basata su \gl{ESP32-S3} e ha avviato l'ordine dei componenti;
 \item Date di Analisi dei requisiti, PoC e MVP presentate e approvate dalla proponente nello stesso incontro; verbale esterno firmato;
 \item Riepilogo dei casi d'uso con la divisione tra PoC e MVP e modello 3D della scocca preparati per la proponente (VE-5-01, VI-10-04) e inviati il 23 novembre;
 \item Prima versione del documento sulle tecnologie e sull'architettura;
