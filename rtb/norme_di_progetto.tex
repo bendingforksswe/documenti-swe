@@ -83,15 +83,15 @@
 \vspace{32mm}
 {\fontsize{24}{28}\selectfont\bfseries Norme di progetto\par}
 \vspace{4mm}
-{\large\color{bfblue}\textbf{Capitolato C3: Fossdot -- Smart Speaker Open Source}\par}
+{\large\color{bfblue}\textbf{Capitolato C3: FossDot -- Smart Speaker Open Source}\par}
 
 \vfill
 \begin{tabular}[t]{r|l}
-\textbf{Versione} & 0.1.0 \\
+\textbf{Versione} & 0.4.0 \\
 \textbf{Tipo} & Documento interno \\
 \textbf{Destinatari} & \emph{Gruppo Bending Forks} \\
- & \emph{Prof. Tullio Vardanega} \\
- & \emph{Prof. Riccardo Cardin} \\
+ & \emph{Prof.\ Tullio Vardanega} \\
+ & \emph{Prof.\ Riccardo Cardin} \\
 \end{tabular}
 
 \vspace{12mm}
@@ -113,14 +113,18 @@
 
 \begin{center}
 \begin{tabularx}{\linewidth}{
-  >{\hsize=0.55\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.60\hsize\raggedright\arraybackslash}X
   >{\hsize=0.75\hsize\raggedright\arraybackslash}X
   >{\hsize=0.85\hsize\raggedright\arraybackslash}X
   >{\hsize=0.85\hsize\raggedright\arraybackslash}X
-  >{\hsize=2.00\hsize\raggedright\arraybackslash}X
+  >{\hsize=1.95\hsize\raggedright\arraybackslash}X
 }
 \rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
-0.1.0 & 2026-11-10 & Lorenzo Milanese, Marco Beltrame & \ph{da assegnare} & Prima stesura del documento in vista della RTB \\ \rl
+0.4.0 & 2026-12-06 & Lorenzo Milanese, Marco Beltrame & Matteo Wu & Recepite le decisioni dei verbali VI-6 -- VI-11, VE-4 e VE-5 e quelle prese in riunione fino al 2026-12-06; aggiunte le norme su verbali esterni, Glossario, aggiornamento del Piano di progetto, gestione dei rischi, \emph{label}, \emph{push} diretti e unione con \emph{squash}. La verifica copre anche le versioni 0.1.0, 0.2.0 e 0.3.1 \\ \rl
+0.3.1 & 2026-11-26 & Marco Beltrame & -- & Aggiunte la sigla DdB e la regola sulle \emph{issue} nel Project \\ \rl
+0.3.0 & 2026-11-16 & Marco Beltrame & Lorenzo Milanese & Definite le sigle delle \emph{issue}, i codici delle decisioni e il titolo delle \emph{pull request} \\ \rl
+0.2.0 & 2026-11-13 & Lorenzo Milanese & -- & Aggiunti il ruolo del Segretario, la scadenza dei verbali, la cadenza degli incontri con la proponente e il compito del Responsabile sui disguidi (VI-8-04 -- VI-8-06, VE-4) \\ \rl
+0.1.0 & 2026-11-10 & Lorenzo Milanese, Marco Beltrame & -- & Prima stesura del documento in vista della RTB, con le correzioni del 2026-11-11 \\ \rl
 \end{tabularx}
 \end{center}
 
@@ -130,13 +134,13 @@
 \subsection{Scopo del documento}
 Questo documento descrive il \gl{way of working} del gruppo Bending Forks: le regole, le convenzioni e gli strumenti che ogni componente segue durante il progetto. Lo scopo è che tutti lavorino nello stesso modo, così che documenti e codice siano coerenti tra loro e che ogni decisione sia tracciabile.
 
-Le norme sono vincolanti per tutti i componenti del gruppo. Chi trova una norma poco chiara, sbagliata o superata lo segnala al Responsabile, che ne propone la modifica (vedi \hyperref[sec:miglioramento]{Processo di miglioramento}).
+Le norme sono vincolanti per tutti i componenti del gruppo. Chi trova una norma poco chiara, sbagliata o superata lo segnala all'Amministratore, che ne propone la modifica nella riunione successiva (vedi \hyperref[sec:miglioramento]{Processo di miglioramento}).
 
 \subsection{Natura incrementale}
-Le Norme di progetto sono un documento \textbf{incrementale}: crescono insieme al progetto. La versione attuale copre le attività necessarie a raggiungere la \gl{Requirements and Technology Baseline} (RTB): analisi dei requisiti, \gl{Proof of Concept} (PoC), documentazione, verifica e gestione del progetto. Le norme sulla progettazione di dettaglio, sulla codifica del prodotto finale e sui test dell'\gl{MVP} verranno completate in vista della \gl{Product Baseline} (PB). Le parti ancora da decidere sono segnalate in \ph{rosso tra parentesi quadre}.
+Le Norme di progetto sono un documento \textbf{incrementale}: crescono insieme al progetto. La versione attuale copre le attività necessarie a raggiungere la \emph{Requirements and Technology Baseline} (\gl{RTB}): \gl{analisi dei requisiti}, \emph{Proof of Concept} (\gl{PoC}), documentazione, verifica e gestione del progetto. Le norme sulla progettazione di dettaglio, sulla codifica e sui test del \emph{Minimum Viable Product} (\gl{MVP}) verranno completate in vista della \emph{Product Baseline} (\gl{PB}). Le parti ancora da decidere sono segnalate in \ph{rosso tra parentesi quadre}.
 
 \subsection{Scopo del prodotto}
-Il gruppo realizza il capitolato \textbf{C3 -- Fossdot}, proposto da \textbf{Uranion EMEA LTD}: uno \gl{smart speaker} \gl{open source}, estensibile e rispettoso della \emph{privacy}. \ph{Breve descrizione del prodotto da allineare con l'Analisi dei requisiti dopo la riunione con la proponente del 13 novembre 2026.}
+Il gruppo realizza il \gl{capitolato d'appalto} \textbf{C3 -- FossDot}, proposto dalla \gl{proponente} \textbf{Uranion EMEA LTD}: uno \gl{smart speaker} \gl{open source}, estensibile e rispettoso della \emph{privacy}, che lascia al proprietario la scelta del \gl{provider} di intelligenza artificiale. Il sistema si compone di quattro parti: il dispositivo, con la scheda audio \gl{reSpeaker XVF3800} e il microcontrollore \gl{XIAO ESP32-S3}; il \gl{firmware}, che riconosce in locale la \gl{wake word} e scambia l'audio con il server; il \gl{servizio di bridging}, installato dall'utente, che trascrive la richiesta (\gl{STT}), la elabora con un modello linguistico (\gl{LLM}) e sintetizza la risposta (\gl{TTS}); la \gl{web app} di gestione. La descrizione completa del prodotto si trova nell'Analisi dei requisiti.
 
 \subsection{Struttura del documento}
 Il documento segue la classificazione dei processi dello standard \textbf{ISO/IEC 12207:1995}, adattata al progetto (\gl{tailoring}):
@@ -146,7 +150,7 @@ Il documento segue la classificazione dei processi dello standard \textbf{ISO/IE
 \item \textbf{Processi di supporto}: documentazione, gestione della configurazione, accertamento della qualità, verifica, validazione;
 \item \textbf{Processi organizzativi}: gestione, infrastruttura, miglioramento, formazione.
 \end{itemize}
-Il \gl{tailoring} esclude i processi primari di \textbf{acquisizione}, svolta dai committenti e dalla proponente, e di \textbf{operazione} e \textbf{manutenzione}, perché il gruppo non mette in esercizio né mantiene il prodotto dopo la consegna. Tra i processi di supporto, la \textbf{revisione congiunta} coincide con le revisioni di avanzamento (§\ref{sec:revisioni}) e con gli incontri con la proponente, l'\textbf{audit} con la verifica e con il controllo del Responsabile prima di ogni revisione, e la \textbf{risoluzione dei problemi} con le \emph{issue} (§\ref{sec:issue}) e le retrospettive (§\ref{sec:miglioramento}): per questo non sono descritti come processi a sé.
+Il \emph{tailoring} esclude i processi primari di \textbf{acquisizione}, svolta dai committenti e dalla proponente, e di \textbf{operazione} e \textbf{manutenzione}, perché il gruppo non mette in esercizio né mantiene il prodotto dopo la consegna. Tra i processi di supporto, la \textbf{revisione congiunta} coincide con le revisioni di avanzamento (§\ref{sec:revisioni}) e con gli incontri con la proponente, l'\textbf{audit} con la verifica e con il controllo del Responsabile prima di ogni revisione, e la \textbf{risoluzione dei problemi} con le \gl{GitHub Issue} (§\ref{sec:issue}) e le retrospettive (§\ref{sec:miglioramento}): per questo non sono descritti come processi a sé.
 
 Ogni processo è descritto indicando scopo, strumenti, attività e norme da rispettare.
 
@@ -157,24 +161,38 @@ Per evitare ambiguità, i termini tecnici o specifici del dominio sono raccolti 
 \subsubsection{Riferimenti normativi}
 \begin{itemize}
 \tightlist
-\item Capitolato d'appalto C3 -- Fossdot: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C3-Fossdot.pdf} (consultato il 2026-11-11);
-\item Regolamento del progetto didattico: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf} (consultato il 2026-11-11);
+\item Capitolato d'appalto C3 -- FossDot: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C3-Fossdot.pdf} (consultato il 2026-12-02);
+\item Regolamento del progetto didattico: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf} (consultato il 2026-12-02);
 \item Preventivo costi e assunzione impegni v1.4.
 \end{itemize}
 \subsubsection{Riferimenti informativi}
 \begin{itemize}
 \tightlist
-\item Standard ISO/IEC 12207:1995: \url{https://www.math.unipd.it/~tullio/IS-1/2009/Approfondimenti/ISO_12207-1995.pdf} (consultato il 2026-11-11);
-\item Conventional Commits v1.0.0: \url{https://www.conventionalcommits.org/it/v1.0.0/};
-\item Glossario v\ph{x.y.z};
-\item Verbale interno del 4 novembre 2026 v1.0 (assegnazione della redazione di questo documento e regole di rotazione dei ruoli). \ph{Da Verificare}
+\item Standard ISO/IEC 12207:1995: \url{https://www.math.unipd.it/~tullio/IS-1/2009/Approfondimenti/ISO_12207-1995.pdf} (consultato il 2026-12-02);
+\item Dispense del corso di Ingegneria del Software (consultate il 2026-12-02):
+\begin{itemize}
+\tightlist
+\item T02 -- Processi di ciclo di vita: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T02.pdf};
+\item T04 -- Gestione di progetto: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T04.pdf};
+\item T08 -- Qualità di processo: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T08.pdf};
+\item T09 -- Verifica e validazione: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T09.pdf};
+\item T10 -- Verifica e validazione: analisi statica: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T10.pdf};
+\end{itemize}
+\item R.\ Cardin, \emph{Diagrammi dei casi d'uso}: \url{https://www.math.unipd.it/~rcardin/swea/2022/Diagrammi%20Use%20Case.pdf} (consultato il 2026-12-02);
+\item \gl{Conventional Commits} v1.0.0: \url{https://www.conventionalcommits.org/it/v1.0.0/} (consultato il 2026-12-02);
+\item Analisi dei requisiti v0.3.1;
+\item Bill of Materials (\gl{BOM}) v0.2.1;
+\item Piano di progetto v0.2.0;
+\item Glossario v0.3.0;
+\item Verbali interni: 2026-11-04 (VI-6) v0.1.1, 2026-11-12 (VI-7) v0.1.1, 2026-11-13 (VI-8) v0.1.1, 2026-11-19 (VI-9) v0.1.1, 2026-11-23 (VI-10) v0.1.0 e 2026-11-27 (VI-11) v0.1.1;
+\item Verbali esterni con Uranion: 2026-11-13 (VE-4) v0.1.0 e 2026-11-20 (VE-5) v0.1.0.
 \end{itemize}
 
 % =====================================================================
 \section{Processi primari}\label{sec:primari}
 
 \subsection{Fornitura}
-Il processo di fornitura regola il rapporto tra il gruppo (fornitore) e la proponente Uranion EMEA LTD e i committenti Prof. Tullio Vardanega e Prof. Riccardo Cardin: dalla candidatura alla consegna del prodotto, passando per la pianificazione e il controllo dell'avanzamento.
+Il processo di fornitura regola il rapporto tra il gruppo (fornitore) e la proponente Uranion EMEA LTD e i committenti Prof.\ Tullio Vardanega e Prof.\ Riccardo Cardin: dalla candidatura alla consegna del prodotto, passando per la pianificazione e il controllo dell'avanzamento.
 
 \subsubsection{Attività}
 \begin{itemize}
@@ -186,13 +204,13 @@ Il processo di fornitura regola il rapporto tra il gruppo (fornitore) e la propo
 \item \textbf{Consegna}: consegna del prodotto e della documentazione alle revisioni RTB e PB.
 \end{itemize}
 
-\subsubsection{Rapporti con la proponente}
+\subsubsection{Rapporti con la proponente}\label{sec:rapporti}
 \begin{itemize}
 \tightlist
-\item I contatti con Uranion sono tenuti dal \textbf{Responsabile} tramite l'indirizzo email del gruppo \texttt{bending.forks.swe@gmail.com};
-\item Gli incontri si svolgono su \textbf{Google Meet}, salvo diverso accordo;
-\item Ogni incontro con la proponente produce un \textbf{verbale esterno} (§\ref{sec:verbali}), che viene inviato alla proponente per la firma;
-\item Gli incontri con la proponente hanno cadenza \textbf{settimanale} nella fase iniziale del progetto e poi \textbf{bisettimanale}.
+\item Il \textbf{Responsabile} è il referente del gruppo verso Uranion. L'invio di un documento può essere affidato in riunione a chi l'ha redatto o a un altro componente, sempre dall'indirizzo email del gruppo \texttt{bending.forks.swe@gmail.com} e con il modello di email in \path{template/email/};
+\item I documenti ufficiali si inviano via \textbf{email}, in PDF; il canale \textbf{Mattermost} di Uranion si usa per le comunicazioni rapide e le domande urgenti (VI-10-05);
+\item Gli incontri si svolgono su \textbf{Google Meet}, salvo diverso accordo, e si tengono di norma \textbf{ogni due settimane}, in un giorno concordato con la proponente (VE-5);
+\item Ogni incontro con la proponente produce un \textbf{verbale esterno} (§\ref{sec:verbali}), che viene inviato alla proponente via email per la firma.
 \end{itemize}
 
 \subsubsection{Revisioni di avanzamento}\label{sec:revisioni}
@@ -202,48 +220,54 @@ Il progetto prevede due revisioni di avanzamento con i committenti, a cui il gru
 \item \textbf{RTB} (\emph{Requirements and Technology Baseline}): il gruppo dimostra di aver compreso i requisiti del capitolato e di aver scelto tecnologie adeguate, verificate con un \textbf{\emph{Proof of Concept}} (§\ref{sec:poc});
 \item \textbf{PB} (\emph{Product Baseline}): il gruppo presenta l'architettura del prodotto e l'\textbf{MVP} (\emph{Minimum Viable Product}), cioè la versione del prodotto che soddisfa i requisiti obbligatori.
 \end{itemize}
-Prima di ogni revisione il Responsabile controlla che tutti i documenti previsti siano in stato \textbf{Approvato} (§\ref{sec:ciclovita}), che non contengano segnaposto e che siano pubblicati sul sito del gruppo.
+Il regolamento del progetto didattico stabilisce come si svolge ogni revisione (PD1, pp.\ 18, 20 e 26):
+\begin{itemize}
+\tightlist
+\item Il gruppo si candida quando il lavoro soddisfa le attese della revisione, con la Lettera di presentazione inviata per email \textbf{senza allegati}: la lettera elenca i contenuti della consegna, descrive lo stato di avanzamento e rimanda alla sezione del sito del gruppo dedicata alla revisione;
+\item Il Prof.\ Cardin vaglia, entro finestre di tempo fissate, l'Analisi dei requisiti e il PoC per la RTB e la Specifica tecnica per la PB;
+\item La revisione si chiude con la presentazione al Prof.\ Vardanega, solo dopo il via libera del passo precedente.
+\end{itemize}
+Prima della candidatura alla RTB il gruppo chiede al Prof.\ Cardin un parere informale sul lavoro svolto (VI-10-03). Prima di ogni candidatura il Responsabile controlla che tutti i documenti previsti siano in stato \textbf{Approvato} (§\ref{sec:ciclovita}), che non contengano segnaposto e che siano pubblicati sul sito del gruppo.
 
 \subsubsection{Documentazione fornita}
 Il gruppo consegna ai committenti e alla proponente i seguenti documenti:
 
 \begin{center}
-\begin{tabularx}{\linewidth}{>{\hsize=1.05\hsize\raggedright\arraybackslash}X>{\hsize=0.65\hsize\raggedright\arraybackslash}X>{\hsize=0.5\hsize\raggedright\arraybackslash}X>{\hsize=0.6\hsize\raggedright\arraybackslash}X>{\hsize=1.2\hsize\raggedright\arraybackslash}X}
+\begin{tabularx}{\linewidth}{>{\hsize=1.2\hsize\raggedright\arraybackslash}X>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=0.6\hsize\raggedright\arraybackslash}X>{\hsize=0.75\hsize\raggedright\arraybackslash}X>{\hsize=1.5\hsize\raggedright\arraybackslash}X}
 \rowcolor{bfblue}\thc{Documento} & \thc{Redattore} & \thc{Uso} & \thc{Revisione} & \thc{Contenuto} \\
 Lettera di candidatura & Responsabile & Esterno & Candidatura & Candidatura del gruppo al capitolato \\ \rl
 Valutazione dei capitolati & Analista & Esterno & Candidatura & Analisi di ogni capitolato e motivazione della scelta \\ \rl
 Preventivo costi e assunzione impegni & Responsabile & Esterno & Candidatura & Ore e costi per ruolo e per componente \\ \rl
 Lettera di presentazione & Responsabile & Esterno & RTB, PB & Candidatura alla revisione \\ \rl
-Analisi dei requisiti & Analista & Esterno & RTB, PB & Casi d'uso e requisiti del prodotto \\ \rl
-Piano di progetto & Responsabile & Esterno & RTB, PB & Rischi, pianificazione, preventivi e consuntivi per periodo \\ \rl
+Analisi dei requisiti & Analista & Esterno & RTB, PB & \gl{Casi d'uso} e requisiti del prodotto \\ \rl
+Bill of Materials (BOM) & Progettista & Esterno & RTB & Componenti \emph{hardware} del prototipo con fornitori, costi e tempi di consegna \\ \rl
+Piano di progetto & Responsabile o incaricati in riunione & Esterno & RTB, PB & Rischi, pianificazione, preventivi e consuntivi per periodo \\ \rl
 Piano di qualifica & Amministratore & Esterno & RTB, PB & Obiettivi di qualità, valori delle metriche, test e loro esiti \\ \rl
 Norme di progetto & Amministratore & Interno & RTB, PB & Questo documento \\ \rl
-Glossario & Amministratore & Esterno & RTB, PB & Definizione dei termini usati nei documenti \\ \rl
+Glossario & Incaricato in riunione & Esterno & RTB, PB & Definizione dei termini usati nei documenti (§\ref{sec:glossario}) \\ \rl
 Verbali interni & Segretario della riunione & Interno & RTB, PB & Resoconto delle riunioni interne \\ \rl
 Verbali esterni & Segretario della riunione & Esterno & RTB, PB & Resoconto delle riunioni con soggetti esterni \\ \rl
-Diari di bordo & Responsabile & Esterno & Tutto il progetto & Avanzamento del progetto presentato a lezione (§\ref{sec:diari}) \\ \rl
+Diari di bordo & Responsabile o incaricato in riunione & Esterno & Tutto il progetto & Avanzamento del progetto presentato a lezione (§\ref{sec:diari}) \\ \rl
 Specifica tecnica & Progettista & Esterno & PB & Architettura e progettazione del prodotto \\ \rl
 Manuale utente & Progettista & Esterno & PB & Istruzioni d'uso del prodotto \\ \rl
 \end{tabularx}
 \end{center}
-Oltre ai documenti, il gruppo consegna il \textbf{PoC} alla RTB e l'\textbf{MVP} alla PB. I documenti consegnati alla RTB vengono aggiornati e riconsegnati alla PB.
-
-\ph{Confermare la tabella, i ruoli redattori e l'elenco delle consegne con il regolamento del progetto didattico dell'A.A. 2026/27.}
+Oltre ai documenti, il gruppo consegna il \textbf{PoC} alla RTB e l'\textbf{MVP} alla PB. I documenti consegnati alla RTB vengono aggiornati e riconsegnati alla PB; il Piano di progetto e il Piano di qualifica si aggiornano anche a ogni periodo (§\ref{sec:aggpdp} e §\ref{sec:qualita}).
 
 \subsection{Sviluppo}
 Il processo di sviluppo comprende le attività che portano dal capitolato al prodotto: analisi dei requisiti, progettazione, codifica, integrazione e test.
 
 In vista della RTB le attività principali sono l'\textbf{analisi dei requisiti} e la realizzazione del \textbf{\emph{Proof of Concept}}. La progettazione di dettaglio e la codifica dell'MVP sono attività della PB: le relative norme verranno completate prima del loro inizio.
 
-\subsubsection{Analisi dei requisiti}
+\subsubsection{Analisi dei requisiti}\label{sec:adr}
 L'analisi dei requisiti individua cosa il prodotto deve fare, a partire dal capitolato e dagli incontri con la proponente. Il risultato è il documento \textbf{Analisi dei requisiti}.
 
 \paragraph{Casi d'uso}
 Ogni caso d'uso è identificato dal codice:
 \begin{center}\texttt{UC[Numero].[Sottocaso] -- [Titolo]}\end{center}
-dove \texttt{[Numero]} identifica il caso d'uso principale, \texttt{[Sottocaso]} (facoltativo, anche su più livelli) identifica un caso d'uso derivato e \texttt{[Titolo]} riassume l'azione.
+dove \texttt{[Numero]} identifica il caso d'uso principale, \texttt{[Sottocaso]} (facoltativo, anche su più livelli) identifica un caso d'uso derivato e \texttt{[Titolo]} riassume l'azione (es.\ \texttt{UC2 -- Richiesta vocale con risposta}, \texttt{UC2.1 -- Acquisizione della richiesta e rilevamento della fine}).
 
-Ogni caso d'uso riporta: attori primari e secondari, precondizioni, postcondizioni, scenario principale, eventuali inclusioni ed estensioni, e il diagramma UML dei casi d'uso.
+Ogni caso d'uso riporta: l'\gl{attore} primario e gli eventuali attori secondari, precondizioni, postcondizioni, scenario principale, eventuali inclusioni, estensioni e generalizzazioni, e le fonti. I casi d'uso sono illustrati con i \gl{diagrammi dei casi d'uso} in \gl{UML}, che seguono le indicazioni del Prof.\ Cardin (VI-11-04). Per ogni caso d'uso l'Analisi dei requisiti indica anche la priorità (\texttt{Obb}, \texttt{Des} o \texttt{Opz}, con lo stesso significato dei requisiti) e la fase in cui il gruppo prevede di realizzarlo: PoC o MVP.
 
 \paragraph{Requisiti}
 Ogni requisito è identificato dal codice:
@@ -251,48 +275,73 @@ Ogni requisito è identificato dal codice:
 dove:
 \begin{itemize}
 \tightlist
-\item \texttt{[Tipo]}: \texttt{F} funzionale, \texttt{Q} di qualità, \texttt{V} di vincolo, \texttt{P} prestazionale;
-\item \texttt{[Numero]}: progressivo univoco all'interno del tipo;
-\item \texttt{[Priorità]}: \texttt{Obb} obbligatorio, \texttt{Des} desiderabile, \texttt{Opz} opzionale.
+\item \texttt{[Tipo]}: \texttt{F} \gl{requisito funzionale}, \texttt{Q} \gl{requisito di qualità}, \texttt{V} \gl{requisito di vincolo}, \texttt{P} \gl{requisito prestazionale};
+\item \texttt{[Numero]}: progressivo univoco all'interno del tipo, assegnato per aree del documento; il numero di un requisito eliminato non si riusa;
+\item \texttt{[Priorità]}: \texttt{Obb} obbligatorio, cioè indispensabile per l'MVP o richiesto dalla proponente; \texttt{Des} desiderabile, cioè previsto per la versione completa o gradito dalla proponente; \texttt{Opz} opzionale, cioè un'estensione auspicabile o una predisposizione architetturale.
 \end{itemize}
-Ogni requisito indica la sua \textbf{fonte} (capitolato, caso d'uso, verbale) per garantire il tracciamento.
-\ph{Nomenclatura da allineare con il sotto-gruppo dell'Analisi dei requisiti.}
+Per esempio, \texttt{RF-1-Obb} è il primo requisito funzionale ed è obbligatorio. Quando si cita un requisito senza bisogno della priorità basta la parte iniziale del codice (es.\ \texttt{RF-1}).
+
+I requisiti sono raccolti in tabelle con le colonne, in quest'ordine:
+\begin{itemize}
+\tightlist
+\item \textbf{Codice}: codice del requisito;
+\item \textbf{Descrizione}: un solo comportamento verificabile;
+\item \textbf{Fonti}: almeno una delle fonti della tabella seguente, per garantire il tracciamento;
+\item \textbf{Comp.}: componente interessato, \texttt{D} dispositivo e \emph{firmware}, \texttt{H} \emph{hardware}, \texttt{S} server di \emph{bridging}, \texttt{W} \emph{web app}, \texttt{T} trasversale (es.\ licenza, CI, documentazione);
+\item \textbf{Ver.}: metodo di verifica, \texttt{T} test, \texttt{D} dimostrazione, \texttt{I} ispezione, \texttt{A} analisi.
+\end{itemize}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\hsize=0.6\hsize\raggedright\arraybackslash}X>{\hsize=1.4\hsize\raggedright\arraybackslash}X}
+\rowcolor{bfblue}\thc{Fonte} & \thc{Significato} \\
+Capitolato & Capitolato C3, con la sezione (es.\ Capitolato 1.6.1) \\ \rl
+VE \texttt{AAAA-MM-GG} & Verbale esterno dell'incontro con la proponente nella data indicata \\ \rl
+Norme di progetto & Regola o vincolo stabilito in questo documento \\ \rl
+Interna & Proposta del gruppo, in attesa di conferma della proponente \\ \rl
+\texttt{UC[Numero]} & Caso d'uso da cui deriva il requisito (es.\ \texttt{UC1.1}) \\ \rl
+\end{tabularx}
+\end{center}
+
+\paragraph{Stati, parametri e questioni aperte}
+\begin{itemize}
+\tightlist
+\item \textbf{Stati del dispositivo}: \texttt{ST-[Numero]} (es.\ \texttt{ST-4}), ciascuno con nome, descrizione e transizioni in uscita (evento e stato di arrivo); l'ingresso in uno stato non si descrive a parte, perché è l'uscita da un altro;
+\item \textbf{Parametri di sistema}: \texttt{PAR-[Numero]}, con il numero su due cifre (es.\ \texttt{PAR-01}). I valori numerici richiamati dai requisiti stanno in un'unica tabella, così che si cambiano in un solo punto;
+\item \textbf{Questioni aperte}: \texttt{Q[Numero]} (es.\ \texttt{Q1}), domande per la proponente ancora senza risposta, con i requisiti interessati. Dopo la risposta, data in un incontro esterno, la questione si chiude e i requisiti si aggiornano.
+\end{itemize}
 
 \paragraph{Tracciamento}
 L'Analisi dei requisiti contiene le tabelle di tracciamento:
 \begin{itemize}
 \tightlist
 \item \textbf{Fonte → requisiti}: per ogni fonte (capitolato, caso d'uso, verbale) i requisiti che ne derivano;
-\item \textbf{Requisito → fonti}: per ogni requisito le fonti da cui deriva.
+\item \textbf{Requisito → fonti}: per ogni requisito le fonti da cui deriva;
+\item \textbf{Caso d'uso → requisiti}: per ogni caso d'uso e sottocaso i requisiti che lo coprono.
 \end{itemize}
 Ogni requisito deve avere almeno una fonte e ogni caso d'uso deve essere coperto da almeno un requisito. In vista della PB il tracciamento verrà esteso ai test (§\ref{sec:validazione}).
 
 \paragraph{Strumenti}
-\ph{Strumento per i diagrammi UML dei casi d'uso da scegliere (es.\ draw.io, StarUML, PlantUML).}
+I diagrammi UML si scrivono con \textbf{PlantUML}. Le immagini di un documento stanno in \path{<fase>/img_<sigla>/}, con la sigla in minuscolo (es.\ \path{rtb/img_adr/}), e i sorgenti PlantUML nella sottocartella \path{sorgenti/}, così che un diagramma si possa correggere senza rifarlo.
 
 \subsubsection{\emph{Proof of Concept}}\label{sec:poc}
-Il \textbf{\emph{Proof of Concept}} (PoC) è un prototipo, anche parziale e non definitivo, che dimostra che le tecnologie scelte sono adatte a soddisfare i requisiti principali del capitolato. Fa parte della consegna RTB.
+Il \textbf{\emph{Proof of Concept}} (PoC) è un prototipo, anche parziale e non definitivo, che dimostra che le tecnologie scelte sono adatte a soddisfare i requisiti principali del capitolato. Come prevede il regolamento del progetto didattico (PD1, p.\ 19), è una \emph{baseline} tecnologica e non architetturale: non richiede una progettazione dell'architettura e il suo codice può essere riscritto per l'MVP. Fa parte della consegna RTB.
+
+\paragraph{Obiettivi}
+Il PoC verifica le tecnologie (VI-10-01): deve mostrare che l'\emph{hardware} del dispositivo, il server in \gl{Rust} con Axum e Tokio, la trascrizione (STT), la sintesi vocale (TTS) e il modello linguistico (LLM) funzionano e collaborano come richiesto. Le altre funzionalità sono assegnate all'MVP. I casi d'uso da realizzare sono quelli che l'Analisi dei requisiti assegna alla fase PoC. La data di consegna a Uranion è indicata nel Piano di progetto.
+
+\paragraph{Norme}
 \begin{itemize}
 \tightlist
-\item Il PoC si sviluppa in una \emph{repository} dedicata dell'account del gruppo (§\ref{sec:repository});
+\item Il PoC si sviluppa in una \gl{repository} dedicata dell'account del gruppo (§\ref{sec:repository}), accessibile ai committenti e alla proponente;
 \item La \emph{repository} contiene un file \texttt{README.md} che spiega cosa dimostra il PoC, quali tecnologie usa e come avviarlo;
-\item Le tecnologie valutate e i motivi della scelta vengono riportati \ph{nell'Analisi dei requisiti / in un documento apposito / nel Piano di progetto: da decidere};
-\item Il codice del PoC segue, per quanto possibile, le norme di codifica (§\ref{sec:codifica}) e passa comunque dalla verifica tramite \emph{pull request}.
+\item Il codice del PoC passa comunque dalla verifica tramite \gl{pull request}, anche se il ruolo di Programmatore non è assegnato (VI-11-11).
 \end{itemize}
-\ph{Obiettivi del PoC da definire dopo la riunione con la proponente del 13 novembre 2026.}
 
 \subsubsection{Progettazione}
 \ph{Da redigere prima dell'inizio della progettazione (PB): notazione dei diagrammi (UML), livelli di progettazione, \emph{design pattern}, convenzioni per la Specifica tecnica.}
 
 \subsubsection{Codifica}\label{sec:codifica}
-Norme valide fin dal PoC:
-\begin{itemize}
-\tightlist
-\item Nomi di variabili, funzioni, classi e file, e commenti nel codice, sono in \textbf{inglese};
-\item Ogni \emph{repository} di codice ha un \texttt{README.md} con lo scopo e le istruzioni di avvio;
-\item Non si caricano nella \emph{repository} file generati, dipendenze scaricate o dati sensibili (password, chiavi, \emph{token}): vanno esclusi con il file \texttt{.gitignore}.
-\end{itemize}
-\ph{Da completare dopo la scelta delle tecnologie: linguaggi, convenzioni di nomenclatura per ciascun linguaggio, formattatori e linter, struttura delle cartelle.}
+\ph{Da redigere prima dell'inizio dello sviluppo del PoC: lingua del codice, convenzioni sui nomi, formattazione, analisi statica, test e controlli automatici, per il server e per il \emph{firmware}.}
 
 % =====================================================================
 \section{Processi di supporto}\label{sec:supporto}
@@ -304,15 +353,15 @@ Il processo di documentazione stabilisce come si scrivono, verificano, pubblican
 \begin{itemize}
 \tightlist
 \item \textbf{\LaTeX}: linguaggio con cui sono scritti tutti i documenti;
-\item \textbf{GitHub}: \emph{repository} \texttt{bendingforksswe/documenti-swe}, che contiene i sorgenti \texttt{.tex} ed è la versione di riferimento dei documenti;
-\item \textbf{GitHub Pages}: sito \url{https://bendingforksswe.github.io/}, che compila e pubblica in automatico i documenti presenti nella \emph{repository}.
+\item \textbf{\gl{GitHub}}: \emph{repository} \texttt{bendingforksswe/documenti-swe}, che contiene i sorgenti \texttt{.tex} ed è la versione di riferimento dei documenti;
+\item \textbf{\gl{GitHub Pages}}: sito \url{https://bendingforksswe.github.io/}, che compila e pubblica in automatico i documenti presenti nella \emph{repository}.
 \end{itemize}
 
 \subsubsection{Struttura comune dei documenti}
-Ogni documento parte dal \emph{template} del gruppo e contiene, in quest'ordine:
+Ogni documento parte dal \emph{template} del gruppo, se esiste, o dal documento corrispondente di un'altra fase, e contiene, in quest'ordine:
 \begin{enumerate}
 \tightlist
-\item \textbf{Copertina}: logo e email del gruppo, titolo, Responsabile, redattori, Verificatore, versione, tipo (interno o esterno), destinatari e un breve \emph{abstract}. Fanno eccezione i documenti incrementali (Norme di progetto, Piano di progetto, Piano di qualifica, Analisi dei requisiti e Glossario): poiché crescono nel tempo con contributi di più persone, la loro copertina non riporta Responsabile, redattori e Verificatore, che si ricavano dal registro delle versioni;
+\item \textbf{Copertina}: logo e email del gruppo, titolo, Responsabile, redattori, Verificatore, versione, tipo (interno o esterno), destinatari e un breve \emph{abstract}. Fanno eccezione i documenti incrementali (Norme di progetto, Piano di progetto, Piano di qualifica, Analisi dei requisiti, Glossario e Bill of Materials): poiché crescono nel tempo con contributi di più persone, la loro copertina non riporta Responsabile, redattori e Verificatore, che si ricavano dal registro delle versioni;
 \item \textbf{Indice};
 \item \textbf{Registro delle versioni}: una riga per versione con versione, data, autore, verificatore e descrizione della modifica, dalla più recente alla più vecchia;
 \item \textbf{Contenuto}.
@@ -320,28 +369,48 @@ Ogni documento parte dal \emph{template} del gruppo e contiene, in quest'ordine:
 L'intestazione di pagina riporta il nome del gruppo a sinistra e il titolo del documento a destra; il piè di pagina riporta il numero di pagina.
 
 \subsubsection{Verbali}\label{sec:verbali}
-I verbali documentano le riunioni e le decisioni prese. Si distinguono in:
-\begin{itemize}
-\tightlist
-\item \textbf{Verbali interni}: riunioni tra i soli componenti del gruppo;
-\item \textbf{Verbali esterni}: riunioni con la proponente o con altri soggetti esterni. Devono essere firmati da un referente esterno.
-\end{itemize}
-I verbali si scrivono a partire dal \emph{template} in \texttt{template/} e contengono:
+I verbali documentano le riunioni e le decisioni prese. Il verbale è redatto dal Segretario, scelto durante la riunione; i verbali esterni li redige di norma Marco Beltrame (VI-11-18). Le riunioni possono essere registrate, con il consenso dei presenti, per aiutare chi redige il verbale. Il verbale va completato entro i 3 giorni lavorativi successivi alla riunione (VI-8-05).
+
+\paragraph{Verbali interni}
+Riguardano le riunioni tra i soli componenti del gruppo. Si scrivono a partire dal \emph{template} dei verbali interni in \texttt{template/} e contengono:
 \begin{itemize}
 \tightlist
 \item \textbf{Informazioni generali}: data, ora di inizio e fine, luogo o piattaforma, tabella dei partecipanti con ruolo e presenza;
 \item \textbf{Ordine del giorno}: elenco numerato dei punti da trattare;
 \item \textbf{Discussione e decisioni}: per ogni punto, la discussione, le decisioni prese (con codice identificativo), la motivazione, gli incaricati e la scadenza;
-\item \textbf{Azioni da intraprendere}: tabella con descrizione, incaricato, scadenza e priorità;
+\item \textbf{Azioni da intraprendere}: tabella con descrizione, incaricato, scadenza, priorità e numero dell'\emph{issue} collegata, o ``--'' se non c'è (VI-10-14);
 \item \textbf{Pianificazione della prossima riunione};
-\item \textbf{Firme}: del segretario e del verificatore; nei verbali esterni anche del referente esterno.
+\item \textbf{Firme}: del Segretario e del Verificatore.
 \end{itemize}
-Il verbale è redatto dal segretario designato nella riunione e va completato entro i 3 giorni lavorativi successivi alla riunione.
+
+\paragraph{Verbali esterni}
+Riguardano le riunioni con la proponente o con altri soggetti esterni e contengono:
+\begin{itemize}
+\tightlist
+\item \textbf{Informazioni generali}: data, durata, piattaforma, partecipanti del gruppo e della proponente;
+\item \textbf{Contenuto della riunione}: l'ordine del giorno e, per ogni punto, quanto emerso, con le domande scritte per esteso (es.\ ``Domanda dell'azienda: \ldots'');
+\item \textbf{Decisioni e azioni}: tabella con codice, descrizione e assegnatario;
+\item \textbf{Conclusioni}: i punti chiave dell'incontro e le priorità che ne derivano;
+\item \textbf{Firma} del referente della proponente.
+\end{itemize}
+Il verbale esterno si invia alla proponente via email, in PDF, per la firma; il PDF firmato si salva nella cartella \texttt{firmati/} accanto al sorgente.
+
+\paragraph{Firme}
+Le firme si aggiungono dopo la verifica: per ogni firmatario si inserisce nel sorgente, sopra la riga della firma, la sua immagine \path{assets/firma_<nome>}. Finché le immagini mancano, il sito considera il verbale non firmato.
 
 Ogni decisione ha un codice nel formato \texttt{VI-<n>-<nn>} per i verbali interni e \texttt{VE-<n>-<nn>} per quelli esterni, dove \texttt{<n>} è il numero progressivo del verbale e \texttt{<nn>} il numero progressivo della decisione al suo interno (es.\ \texttt{VI-7-03}, \texttt{VE-4-01}).
 
 \subsubsection{Diari di bordo}\label{sec:diari}
-I diari di bordo sono le brevi presentazioni sull'avanzamento del progetto esposte durante le lezioni del Prof. Vardanega. Sono preparati dal Responsabile in carica e caricati in PDF nella cartella \texttt{diario-di-bordo/}. 
+I diari di bordo sono le brevi presentazioni sull'avanzamento del progetto esposte durante le lezioni del Prof.\ Vardanega, secondo il calendario del corso. Il diario lo espone il Responsabile; lo prepara il Responsabile o chi viene incaricato in riunione, che lo comunica sul gruppo perché non se ne preparino due (VI-10, varie ed eventuali). Il PDF si carica nella cartella \texttt{diario-di-bordo/} direttamente su \texttt{main} (§\ref{sec:pr}).
+
+\subsubsection{Glossario}\label{sec:glossario}
+Il Glossario raccoglie i termini tecnici del dominio e i nomi di tecnologie e componenti che un lettore esterno potrebbe non conoscere. Il suo sorgente è il file \path{scripts/glossary/glossary.json}: lo \emph{script} \path{scripts/glossary/build.py} lo converte in \path{rtb/glossario.tex}, che quindi non si modifica a mano (VI-8-03). L'aggiornamento segue questi passi:
+\begin{enumerate}
+\tightlist
+\item Chi incontra un termine nuovo lo segnala nel canale Discord ``glossario'' (VI-10-07);
+\item Una volta a settimana l'incaricato, scelto in riunione, aggiunge i termini segnalati al file JSON (VI-10-08); i termini dell'Analisi dei requisiti si aggiungono quando il documento è stabile (VI-10-09);
+\item L'incaricato esegue lo \emph{script}, che genera il documento; il risultato passa dalla verifica in un'unica nuova versione.
+\end{enumerate}
 
 \subsubsection{Nomi dei file e posizione nella \emph{repository}}
 La posizione e il nome del file determinano come il documento appare sul sito. Le regole sono:
@@ -350,12 +419,15 @@ La posizione e il nome del file determinano come il documento appare sul sito. L
 \begin{tabularx}{\linewidth}{>{\hsize=1.4\hsize\raggedright\arraybackslash}X>{\hsize=0.6\hsize\raggedright\arraybackslash}X}
 \rowcolor{bfblue}\thc{Percorso} & \thc{Contenuto} \\
 \path{<fase>/<nome_documento>.tex} & Documenti della fase (\texttt{candidatura}, \texttt{rtb}, \texttt{pb}) \\ \rl
+\path{<fase>/img_<sigla>/} & Immagini di un documento; i sorgenti PlantUML dei diagrammi stanno in \path{<fase>/img_<sigla>/sorgenti/} (§\ref{sec:adr}) \\ \rl
 \path{<fase>/verbali/interni/AAAA-MM-GG_verbale_interno_<n>.tex} & Verbali interni \\ \rl
 \path{<fase>/verbali/esterni/AAAA-MM-GG_verbale-esterno-<azienda>.tex} & Verbali esterni \\ \rl
 \path{.../firmati/<stesso-nome>-firmato.pdf} & PDF firmato di un verbale \\ \rl
 \path{diario-di-bordo/AAAA-MM-GG-diario-di-bordo.pdf} & Diari di bordo \\ \rl
-\texttt{assets/} & Loghi, firme e immagini \\ \rl
-\texttt{template/} & \emph{Template} dei documenti \\ \rl
+\texttt{assets/} & Loghi del gruppo e immagini delle firme \\ \rl
+\path{scripts/glossary/} & Sorgente JSON e \emph{script} del Glossario (§\ref{sec:glossario}) \\ \rl
+\path{template/template_<documento>.tex} & \emph{Template} dei documenti, senza data nel nome (es.\ \path{template_verbale_interno.tex}, \path{template_verbale_esterno.tex}) \\ \rl
+\path{template/email/} & Modello delle email e firma del gruppo \\ \rl
 \end{tabularx}
 \end{center}
 
@@ -375,7 +447,7 @@ Ogni documento ha una versione nel formato \texttt{X.Y.Z}:
 \item \texttt{Y} (\emph{minor}): aumenta quando si aggiungono o modificano contenuti in modo sostanziale (es.\ una nuova sezione);
 \item \texttt{Z} (\emph{patch}): aumenta per correzioni di refusi, formattazione o piccole modifiche.
 \end{itemize}
-Quando un numero aumenta, quelli alla sua destra tornano a zero (es.\ da \texttt{0.2.3} si passa a \texttt{0.3.0}). Ogni nuova versione va registrata nel registro delle versioni.
+Quando un numero aumenta, quelli alla sua destra tornano a zero (es.\ da \texttt{0.2.3} si passa a \texttt{0.3.0}). Ogni nuova versione va registrata nel registro delle versioni. I verbali seguono lo stesso formato (VI-10-13) e, in deroga alla regola della versione \emph{major}, passano alla versione 1.0.0 quando sono verificati e firmati: la crea il Verificatore nel \gl{commit} in cui aggiunge le firme o il PDF firmato. I documenti della candidatura, già consegnati, mantengono la versione con cui sono stati consegnati (es.\ Preventivo costi e assunzione impegni v1.4).
 
 
 \subsubsection{Ciclo di vita di un documento}\label{sec:ciclovita}
@@ -389,7 +461,7 @@ Un documento passa per i seguenti stati:
 \end{enumerate}
 Non ogni passaggio di stato crea una versione nuova: la redazione produce una nuova versione secondo le regole del versionamento; la verifica no, perché il Verificatore inserisce il proprio nome nella riga della versione che ha verificato; l'approvazione del Responsabile crea una nuova versione \emph{major}. Una versione \texttt{0.Y.Z} indica quindi un documento in lavorazione o verificato ma non ancora approvato; la prima versione \texttt{1.0.0} indica il documento approvato per la RTB, la prima \texttt{2.0.0} quello approvato per la PB.
 
-I documenti incrementali (Norme di progetto, Piano di progetto, Piano di qualifica, Analisi dei requisiti e Glossario) possono avere sezioni ancora vuote: in questo caso si verificano e approvano solo le sezioni complete.
+I documenti incrementali (Norme di progetto, Piano di progetto, Piano di qualifica, Analisi dei requisiti, Glossario e Bill of Materials) possono avere sezioni ancora vuote: in questo caso si verificano e approvano solo le sezioni complete.
 
 \subsubsection{Norme tipografiche}\label{sec:tipografia}
 \begin{itemize}
@@ -414,7 +486,7 @@ La gestione della configurazione serve a tenere traccia di ogni versione di docu
 \tightlist
 \item \texttt{bendingforksswe/documenti-swe}: sorgenti di tutta la documentazione;
 \item \texttt{bendingforksswe/bendingforksswe.github.io}: sito del gruppo, che pubblica i documenti;
-\item \texttt{bendingforksswe/\ph{nome}}: codice del \emph{Proof of Concept}, \ph{da creare all'inizio del PoC};
+\item \texttt{bendingforksswe/\ph{nome}}: codice del PoC (§\ref{sec:poc}), comprese la simulazione del dispositivo e le prove lato server;
 \item La \emph{repository} dell'MVP verrà creata all'inizio della PB.
 \end{itemize}
 
@@ -424,31 +496,43 @@ Ogni attività da svolgere viene aperta come \textbf{\emph{issue}} su GitHub nel
 \tightlist
 \item Un titolo nel formato \texttt{[Documento] attività} (es.\ \texttt{[NdP] stesura processi di supporto});
 \item L'assegnatario, unico incaricato dell'attività;
-\item Il ruolo con cui si svolge l'attività \ph{tramite label o campo del Project};
-\item La scadenza e, se utile, una descrizione.
+\item Il periodo del Piano di progetto a cui è assegnata, tramite \emph{label};
+\item La \gl{milestone} della revisione a cui contribuisce;
+\item Le ore previste e la scadenza, nei campi \emph{Estimate} e \emph{Target date} del \gl{GitHub Project} (§\ref{sec:attivita});
+\item Se utile, una descrizione.
 \end{itemize}
-Le sigle dei documenti da usare nel titolo sono: \texttt{NdP} (Norme di progetto), \texttt{AdR} (Analisi dei requisiti), \texttt{PdP} (Piano di progetto), \texttt{PdQ} (Piano di qualifica), \texttt{Gls} (Glossario), \texttt{ST} (Specifica tecnica), \texttt{MU} (Manuale utente), \texttt{VI} (verbali interni), \texttt{VE} (verbali esterni) e \texttt{DdB} (diari di bordo).
+Prima di aprire un'\emph{issue} o un ramo si controlla che non ne esistano già per la stessa attività (VI-9-21).
+
+Le sigle dei documenti da usare nel titolo sono: \texttt{NdP} (Norme di progetto), \texttt{AdR} (Analisi dei requisiti), \texttt{PdP} (Piano di progetto), \texttt{PdQ} (Piano di qualifica), \texttt{Gls} (Glossario), \texttt{ST} (Specifica tecnica), \texttt{MU} (Manuale utente), \texttt{BoM} (Bill of Materials), \texttt{VI} (verbali interni), \texttt{VE} (verbali esterni) e \texttt{DdB} (diari di bordo).
 
 \paragraph{\emph{Label} e \emph{milestone}}
-\ph{Proposta da approvare in riunione:}
 \begin{itemize}
 \tightlist
-\item Ogni \emph{issue} ha una \emph{label} per il ruolo (\texttt{responsabile}, \texttt{amministratore}, \texttt{analista}, \texttt{progettista}, \texttt{programmatore}, \texttt{verificatore}) e una per il tipo (\texttt{documentazione}, \texttt{codice}, \texttt{bug});
-\item Ogni periodo di due settimane è una \emph{milestone} con scadenza a fine periodo; le revisioni RTB e PB hanno una \emph{milestone} propria;
-\item Ogni \emph{issue} è assegnata alla \emph{milestone} del periodo in cui va completata.
+\item Ogni \emph{issue} ha la \emph{label} del periodo del Piano di progetto a cui è assegnata, da \texttt{P1} a \texttt{P9};
+\item Per ora l'unica \emph{milestone} è \texttt{RTB}, a cui si assegnano tutte le \emph{issue}; la \emph{milestone} \texttt{PB} si crea dopo la RTB;
+\item La \emph{milestone} si indica solo nelle \emph{issue}, non nelle \emph{pull request} (VI-10-15).
 \end{itemize}
 
-\subsubsection{\emph{Branch} e \emph{pull request}}
-\ph{Proposta da approvare in riunione:}
+\subsubsection{\emph{Branch} e \emph{pull request}}\label{sec:pr}
 \begin{itemize}
 \tightlist
-\item Il ramo \texttt{main} contiene solo materiale verificato e non accetta \emph{push} diretti. È protetto su GitHub (\emph{branch protection}): ogni modifica passa da una \emph{pull request} con almeno un'approvazione;
-\item Ogni attività si svolge su un ramo dedicato, chiamato \texttt{issue-<numero>-<breve-descrizione>};
-\item Terminata l'attività, il redattore apre una \textbf{\emph{pull request}} verso \texttt{main}, collegata all'\emph{issue}, e indica il Verificatore come revisore;
-\item Il titolo della \emph{pull request} segue lo stesso formato dei messaggi di \emph{commit}, \texttt{<tipo>(<ambito>): <descrizione>} (es.\ \texttt{docs(gls): aggiornato glossario a v0.2});
-\item Il Verificatore approva e unisce la \emph{pull request} (\emph{merge}); l'\emph{issue} si chiude e il ramo viene eliminato;
-\item Ogni \emph{pull request} segue il \emph{template} \path{.github/pull_request_template.md}, che chiede l'\emph{issue} collegata (\texttt{Closes \#<numero>}), una descrizione delle modifiche, la conferma che la riga del registro delle versioni è aggiornata e i controlli della \emph{checklist} (§\ref{sec:checklist}).
+\item Il ramo \texttt{main} contiene solo materiale verificato: ogni modifica vi entra tramite una \emph{pull request} approvata dal Verificatore, salvo i casi elencati sotto;
+\item Ogni attività si svolge su un ramo (\gl{branch}) dedicato, chiamato \texttt{issue-<numero>-<breve-descrizione>} (es.\ \texttt{issue-65-ndp-aggiornamento});
+\item Terminata l'attività, il redattore apre una \textbf{\emph{pull request}} verso \texttt{main}, scrive nella descrizione \texttt{Closes \#<numero>} per collegarla all'\emph{issue}, indica il Verificatore come revisore e sposta l'\emph{issue} nello stato \emph{In review} del Project (§\ref{sec:attivita});
+\item Il titolo della \emph{pull request} segue lo stesso formato dei messaggi di \emph{commit}, \texttt{<tipo>(<ambito>): <descrizione>} (es.\ \texttt{docs(gls): aggiornato glossario a v0.3.0});
+\item Il Verificatore approva la \emph{pull request} e la unisce (\gl{merge}) con \emph{squash and merge}, l'unico metodo di unione abilitato nella \emph{repository}: i \emph{commit} del ramo diventano un unico \emph{commit} su \texttt{main}, il cui messaggio è il titolo della \emph{pull request} seguito dal suo numero, che GitHub aggiunge da solo (es.\ \texttt{docs(gls): aggiornato glossario a v0.3.0 (\#70)}); nessuno unisce la propria \emph{pull request} (VI-10, varie ed eventuali). Dopo l'unione l'\emph{issue} si chiude e il ramo viene eliminato.
 \end{itemize}
+
+\paragraph{\emph{Push} diretti su \texttt{main}}
+In deroga alla procedura ordinaria si possono inviare direttamente su \texttt{main} (\gl{push}) solo queste modifiche:
+\begin{itemize}
+\tightlist
+\item Modifiche e correzioni ai documenti decise in riunione o concordate a voce (VI-7-03);
+\item I diari di bordo;
+\item I PDF dei verbali firmati e le immagini delle firme;
+\item Spostamenti e rinomine di file, senza modifiche al contenuto.
+\end{itemize}
+Prima del \emph{push} la modifica è controllata dal Verificatore in carica o, se è lui l'autore, da un altro componente. Tutto il resto passa da una \emph{pull request}.
 
 \subsubsection{Messaggi di \emph{commit}}
 I messaggi di \emph{commit} seguono lo standard \textbf{Conventional Commits}, con la descrizione in italiano. Il formato è:
@@ -459,7 +543,7 @@ Indica la natura della modifica ed è scelto tra:
 \begin{itemize}
 \tightlist
 \item \texttt{docs}: aggiunta o modifica di contenuti di un documento;
-\item \texttt{fix}: correzione di un errore (refusi e errori di formattazione in un documento, \emph{bug} nel codice);
+\item \texttt{fix}: correzione di un errore (refusi ed errori di formattazione in un documento, \emph{bug} nel codice). Le correzioni chieste dal Verificatore usano \texttt{fix} se riguardano solo refusi e forma, \texttt{docs} se cambiano il contenuto;
 \item \texttt{feat}: nuova funzionalità del codice (PoC, MVP, sito);
 \item \texttt{refactor}: modifica del codice che non ne cambia il comportamento;
 \item \texttt{test}: aggiunta o modifica di test;
@@ -467,14 +551,14 @@ Indica la natura della modifica ed è scelto tra:
 \end{itemize}
 
 \paragraph{Ambito}
-Indica cosa viene modificato. Per i documenti e i verbali è la sigla usata nel titolo delle \emph{issue}, scritta in minuscolo (es.\ \texttt{ndp}, \texttt{adr}, \texttt{gls}, \texttt{vi}, \texttt{ve}); per i diari di bordo si usa \texttt{diario}. L'ambito può essere omesso solo se la modifica riguarda l'intera \emph{repository}. \ph{Ambiti per il codice da definire insieme alla struttura del PoC.}
+Indica cosa viene modificato. Per i documenti, i verbali e i diari di bordo è la sigla usata nel titolo delle \emph{issue}, scritta in minuscolo (es.\ \texttt{ndp}, \texttt{adr}, \texttt{bom}, \texttt{gls}, \texttt{vi}, \texttt{ve}, \texttt{ddb}). Per i file che non sono documenti si usa il nome della cartella: \texttt{template}, \texttt{assets}, \texttt{scripts}. L'ambito può essere omesso solo se la modifica riguarda l'intera \emph{repository}. \ph{Ambiti per il codice da definire insieme alla struttura della \emph{repository} del PoC.}
 
 \paragraph{Descrizione}
 \begin{itemize}
 \tightlist
 \item È in italiano, in forma impersonale con il participio passato (es.\ \texttt{aggiunta}, \texttt{corretti}, \texttt{rimosso}) e non alla terza persona (es.\ \texttt{aggiunge});
 \item Inizia con la lettera minuscola e non termina con il punto;
-\item È breve (al massimo 72 caratteri) e dice \textbf{cosa} cambia, non solo che qualcosa è cambiato: messaggi come \texttt{bug fix} o \texttt{modifiche} non sono ammessi.
+\item È breve (l'intera prima riga, tipo e ambito compresi, ha al massimo 72 caratteri) e dice \textbf{cosa} cambia, non solo che qualcosa è cambiato: messaggi come \texttt{bug fix} o \texttt{modifiche} non sono ammessi.
 \end{itemize}
 Se serve spiegare il perché della modifica, si aggiunge un corpo dopo una riga vuota.
 
@@ -502,6 +586,9 @@ L'accertamento della qualità garantisce che i processi seguiti e i prodotti rea
 \item \textbf{Piano di qualifica}: definisce le metriche di qualità, fissa per ognuna il valore \textbf{accettabile} e quello \textbf{ottimale} e raccoglie i valori misurati;
 \item \textbf{Cruscotto di valutazione}: grafici e tabelle nel Piano di qualifica che mostrano l'andamento delle metriche nel tempo.
 \end{itemize}
+
+\subsubsection{Metriche}
+Ogni metrica del Piano di qualifica è identificata dal codice \texttt{MPC-[Numero]} se misura un processo e \texttt{MPD-[Numero]} se misura un prodotto, dove \texttt{[Numero]} è un progressivo all'interno del tipo (es.\ \texttt{MPC-1}, \texttt{MPD-1}).
 
 \subsubsection{Attività}
 \begin{enumerate}
@@ -532,7 +619,7 @@ Il Verificatore legge le parti modificate e controlla:
 \item Che i link e i rimandi funzionino e che i documenti citati siano nei Riferimenti con versione o data di consultazione;
 \item Che il documento compili senza errori e non contenga segnaposto se destinato alla consegna.
 \end{itemize}
-Se trova errori, li segnala al redattore (come commenti alla \emph{pull request}); il redattore corregge e la verifica si ripete.
+Se trova errori, li segnala al redattore in un unico commento alla \emph{pull request}, con il codice della \emph{checklist} per ogni errore (VI-9-22); il redattore corregge e la verifica si ripete.
 
 \subsubsection{Analisi statica}
 L'analisi statica verifica un prodotto \textbf{senza eseguirlo}. Si applica sia ai documenti sia al codice, con due metodi di lettura:
@@ -561,11 +648,13 @@ LC-09 & Nomi di file, percorsi e codice sono in monospazio \\ \rl
 LC-10 & I link funzionano e i rimandi interni (§) puntano alla sezione giusta \\ \rl
 LC-11 & Non ci sono errori di ortografia né frasi poco chiare \\ \rl
 LC-12 & Se il documento è destinato alla consegna, non contiene segnaposto \\ \rl
+LC-13 & I diagrammi dei casi d'uso seguono le indicazioni del Prof.\ Cardin (VI-11-04) \\ \rl
+LC-14 & Nome e posizione del file, nome del ramo e ambito del \emph{commit} rispettano queste norme \\ \rl
+LC-15 & I codici citati (decisioni, casi d'uso, requisiti, parametri) esistono e sono quelli giusti \\ \rl
+LC-16 & I termini nuovi sono stati segnalati nel canale ``glossario'' (VI-10-07) \\ \rl
 \end{tabularx}
 \end{center}
-La \emph{checklist} viene aggiornata dall'Amministratore quando nelle verifiche emergono errori ricorrenti non ancora presenti. \ph{\emph{Checklist} per il codice da aggiungere insieme alle norme di codifica.}
-
-Per il codice l'analisi statica comprende anche l'uso di strumenti automatici (\gl{linter}, analizzatori statici). \ph{Strumenti da scegliere insieme alle tecnologie.}
+La \emph{checklist} viene aggiornata dall'Amministratore quando nelle verifiche emergono errori ricorrenti non ancora presenti.
 
 \subsubsection{Analisi dinamica}
 L'analisi dinamica verifica il codice \textbf{eseguendolo}, tramite test. I test devono essere \textbf{ripetibili} (stesso risultato a parità di codice) e, dove possibile, \textbf{automatici}. Si distinguono:
@@ -584,16 +673,14 @@ Ogni test è identificato dal codice:
 dove \texttt{[Tipo]} vale \texttt{U} (unità), \texttt{I} (integrazione), \texttt{S} (sistema) o \texttt{A} (accettazione) e \texttt{[Numero]} è un progressivo univoco all'interno del tipo. I test di regressione non hanno un codice proprio, perché consistono nella ripetizione di test già esistenti.
 
 \paragraph{Stato dei test}
-Ogni test si trova in uno dei seguenti stati: \textbf{NI} (non implementato), \textbf{I} (implementato, non ancora eseguito), \textbf{S} (superato), \textbf{NS} (non superato). \ph{Da concordare quando il progetto verrà avviato.}
-
-\ph{Framework di test e strumento per la copertura del codice da scegliere insieme alle tecnologie. Per il PoC sono sufficienti test di unità sulle parti principali.}
+Ogni test si trova in uno dei seguenti stati: \textbf{NI} (non implementato), \textbf{I} (implementato, non ancora eseguito), \textbf{S} (superato), \textbf{NS} (non superato).
 
 \subsection{Validazione}\label{sec:validazione}
 La validazione controlla che il prodotto soddisfi le aspettative della proponente: risponde alla domanda ``stiamo costruendo il prodotto giusto?''.
 
 \begin{itemize}
 \tightlist
-\item \textbf{Fino alla RTB}: la validazione riguarda i requisiti. I casi d'uso e i requisiti dell'Analisi dei requisiti vengono presentati alla proponente negli incontri esterni, che ne conferma la correttezza; le conferme e le correzioni sono riportate nei verbali esterni;
+\item \textbf{Fino alla RTB}: la validazione riguarda i requisiti. I casi d'uso e i requisiti dell'Analisi dei requisiti, con la divisione tra PoC e MVP, vengono presentati alla proponente, che ne conferma la correttezza. L'approvazione della proponente si registra in un verbale esterno o con la sua email di risposta, citata nel registro delle versioni del documento. Il PoC viene presentato a Uranion prima della RTB;
 \item \textbf{Verso la PB}: ogni requisito viene collegato ai test di sistema che lo verificano. Un requisito è soddisfatto quando tutti i suoi test sono superati. I test di accettazione si svolgono con la proponente sull'MVP.
 \end{itemize}
 
@@ -608,10 +695,10 @@ Ogni componente ricopre a rotazione tutti i ruoli previsti dal progetto. Il cost
 \begin{center}
 \begin{tabularx}{\linewidth}{>{\hsize=0.55\hsize\raggedright\arraybackslash}X>{\hsize=1.55\hsize\raggedright\arraybackslash}X>{\hsize=0.5\hsize\raggedright\arraybackslash}X>{\hsize=0.4\hsize\centering\arraybackslash}X}
 \rowcolor{bfblue}\thc{Ruolo} & \thc{Compiti principali} & \thc{Presenza} & \thc{€/h} \\
-Responsabile & Coordina il gruppo, pianifica le attività e le assegna, gestisce tempi, costi e rischi, redige il Piano di progetto, rappresenta il gruppo verso l'esterno, risolve i disguidi all'interno del gruppo, approva i documenti & Tutto il progetto & 30 \\ \rl
+Responsabile & Coordina il gruppo, pianifica le attività e le assegna, gestisce tempi, costi e rischi, redige il Piano di progetto, anche tramite i componenti incaricati in riunione, e lo approva, rappresenta il gruppo verso l'esterno, risolve i disguidi all'interno del gruppo, approva i documenti & Tutto il progetto & 30 \\ \rl
 Amministratore & Gestisce l'ambiente di lavoro e gli strumenti, redige e mantiene le Norme di progetto e il Piano di qualifica, calcola le metriche & Tutto il progetto & 20 \\ \rl
 Analista & Studia il dominio e il capitolato, individua casi d'uso e requisiti, redige l'Analisi dei requisiti & Soprattutto fino alla RTB & 25 \\ \rl
-Progettista & Sceglie le tecnologie, definisce l'architettura del prodotto a partire dai requisiti, redige la Specifica tecnica & PoC, poi soprattutto PB & 25 \\ \rl
+Progettista & Sceglie le tecnologie, definisce l'architettura del prodotto a partire dai requisiti, redige la Bill of Materials e la Specifica tecnica & PoC, poi soprattutto PB & 25 \\ \rl
 Programmatore & Scrive il codice secondo la progettazione e i relativi test & PoC, poi soprattutto PB & 15 \\ \rl
 Verificatore & Verifica documenti e codice secondo queste norme & Tutto il progetto & 15 \\ \rl
 \end{tabularx}
@@ -620,21 +707,24 @@ Verificatore & Verifica documenti e codice secondo queste norme & Tutto il proge
 \subsubsection{Rotazione dei ruoli}
 \begin{itemize}
 \tightlist
-\item Dal 16 novembre 2026 i ruoli ruotano ogni \textbf{due settimane} (verbale interno del 4 novembre 2026);
-\item L'assegnazione avviene nella riunione interna di inizio periodo, tenendo conto delle ore già svolte da ciascuno in ogni ruolo, così che a fine progetto la ripartizione rispetti il preventivo;
-\item Una persona può ricoprire più ruoli nello stesso periodo, ma non può verificare un prodotto di cui è redattore.
+\item Dal 17 novembre 2026 i ruoli ruotano ogni \textbf{due settimane} (VI-6, VI-8-02). Il Piano di progetto divide il progetto in periodi, numerati da P1 a P9, che vanno dal martedì al secondo lunedì successivo alle 23:59;
+\item I ruoli di un periodo si assegnano nella riunione che chiude il periodo precedente, tenendo conto delle ore già svolte da ciascuno in ogni ruolo, così che a fine progetto la ripartizione rispetti il preventivo;
+\item Ogni componente ricopre \textbf{un solo ruolo per periodo} (VI-11-10) e non può verificare un prodotto di cui è redattore;
+\item Chi ha tempo libero può svolgere un'attività del \emph{backlog} che richiede un altro ruolo; le ore di queste attività si registrano nel proprio ruolo del periodo (VI-11-13);
+\item Il ruolo di Programmatore per ora non viene assegnato: il codice necessario lo scrive chi ne ha bisogno, registrando le ore nel proprio ruolo del periodo (VI-11-11).
 \end{itemize}
 
 \subsubsection{Ciclo di vita delle attività}\label{sec:attivita}
-Il Responsabile suddivide il lavoro del periodo in attività piccole, assegnabili a una sola persona e completabili entro il periodo. Ogni attività è una \emph{issue} (§\ref{sec:issue}) e attraversa i seguenti stati sulla \emph{board} del GitHub Project:
+Il Responsabile suddivide il lavoro del periodo in attività piccole, assegnabili a una sola persona e completabili entro il periodo. Ogni attività è una \emph{issue} (§\ref{sec:issue}) e attraversa i seguenti stati sulla \gl{board} del GitHub Project ``Progetto didattico'', che usa i nomi inglesi di GitHub:
 \begin{enumerate}
 \tightlist
-\item \textbf{\emph{Backlog}}: l'attività è stata individuata ma non ancora pianificata;
-\item \textbf{Pronta}: il Responsabile l'ha assegnata, con ruolo, ore previste e scadenza;
-\item \textbf{In corso}: l'assegnatario ci sta lavorando sul proprio ramo;
-\item \textbf{In verifica}: l'assegnatario ha aperto la \emph{pull request} e indicato il Verificatore;
-\item \textbf{Completata}: la \emph{pull request} è stata approvata e unita, e l'assegnatario ha registrato le ore effettive.
+\item \textbf{\emph{Backlog}}: l'attività è stata individuata ma non ancora pianificata. Chi apre l'\emph{issue} la aggiunge al Project in questo stato;
+\item \textbf{\emph{Ready}} (pronta): il Responsabile l'ha assegnata, con periodo, \emph{milestone}, ore previste e scadenza, e ve la sposta;
+\item \textbf{\emph{In progress}} (in corso): l'assegnatario ci sta lavorando sul proprio ramo; ve la sposta quando inizia;
+\item \textbf{\emph{In review}} (in verifica): l'assegnatario ha registrato le ore effettive nel file di rendicontazione (§\ref{sec:ore}), ha aperto la \emph{pull request} e indicato il Verificatore, e ve la sposta;
+\item \textbf{\emph{Done}} (completata): la \emph{pull request} è stata approvata e unita. Il passaggio è automatico: l'unione chiude l'\emph{issue} tramite \texttt{Closes \#<numero>} e il Project la sposta in \emph{Done}.
 \end{enumerate}
+Le ore si registrano prima di chiedere la verifica proprio perché il passaggio a \emph{Done} è automatico.
 Sul Project si inseriscono solo le \emph{issue}: le \emph{pull request} non hanno una propria scheda, ma compaiono nella scheda dell'\emph{issue} a cui sono collegate tramite \texttt{Closes \#<numero>}.
 
 \paragraph{\emph{Definition of Done}}
@@ -643,26 +733,42 @@ Un'attività è \textbf{completata} solo quando:
 \tightlist
 \item Il prodotto è stato verificato e approvato da un Verificatore diverso dall'assegnatario;
 \item Le modifiche sono state unite nel ramo \texttt{main};
-\item L'\emph{issue} è chiusa e riporta le ore effettivamente svolte.
+\item L'\emph{issue} è chiusa e le ore effettive sono registrate nel file di rendicontazione (§\ref{sec:ore}).
 \end{itemize}
-\ph{Discussione con il gruppo per l'organizzazione di gestione delle ore.}
 
-\subsubsection{Rendicontazione delle ore}
-Ogni componente registra le ore svolte, indicando ruolo e attività. Il Responsabile le riporta nel Piano di progetto a fine periodo, confrontandole con il preventivo. \ph{Strumento di rendicontazione da scegliere: GitHub Project, foglio Google condiviso o altro.}
+\subsubsection{Rendicontazione delle ore}\label{sec:ore}
+Le ore si registrano in un file \textbf{Google Sheets} condiviso, nella cartella del gruppo su Google Drive (VI-7-04). Ogni riga riporta data, componente, ruolo, attività o numero dell'\emph{issue} e ore effettive. Ogni componente registra le ore svolte nel proprio ruolo del periodo; le ore precedenti al 2026-11-17 non si contano (VI-11-13). A fine periodo i redattori del Piano di progetto riportano le ore nel consuntivo, confrontandole con il preventivo (§\ref{sec:aggpdp}).
+
+\subsubsection{Aggiornamento del Piano di progetto}\label{sec:aggpdp}
+Il Piano di progetto si aggiorna a ogni cambio di periodo, sempre con gli stessi passi:
+\begin{enumerate}
+\tightlist
+\item Nella riunione che chiude il periodo il gruppo fa la retrospettiva (§\ref{sec:miglioramento}), assegna i ruoli del periodo successivo e ne sceglie le attività;
+\item I redattori del Piano chiudono la scheda del periodo concluso con i compiti svolti, i rischi occorsi, il consuntivo delle ore e la retrospettiva;
+\item Aggiornano il preventivo a finire con le ore e il budget ancora disponibili, per ruolo e per componente;
+\item Aprono la scheda del nuovo periodo con ruoli, compiti da svolgere, rischi attesi e preventivo.
+\end{enumerate}
+Ogni aggiornamento di fine periodo produce una nuova versione \emph{minor} del Piano, descritta nel registro come ``consuntivo di P$n$ e preventivo di P$n{+}1$'', e passa dalla verifica come ogni altro prodotto. Le ore del consuntivo vengono dal file di rendicontazione (§\ref{sec:ore}): sommando le righe di un periodo per componente e per ruolo si ottengono le tabelle del consuntivo.
+
+\subsubsection{Gestione dei rischi}\label{sec:rischi}
+I rischi si gestiscono nel Piano di progetto, a ogni periodo, con quattro attività: identificazione; analisi della probabilità e della pericolosità; pianificazione del rilevamento e della mitigazione; controllo dei rischi attesi all'apertura del periodo e di quelli occorsi alla sua chiusura. Ogni rischio è identificato dal codice:
+\begin{center}\texttt{R[Tipo]-[Numero]}\end{center}
+dove \texttt{[Tipo]} vale \texttt{T} (tecnologico), \texttt{O} (organizzativo) o \texttt{C} (di comunicazione) e \texttt{[Numero]} è un progressivo all'interno del tipo (es.\ \texttt{RT-1}). I codici dei rischi non si confondono con quelli dei requisiti (\texttt{RF}, \texttt{RQ}, \texttt{RV}, \texttt{RP}), che riportano anche la priorità.
+
 \subsubsection{Riunioni}
 \begin{itemize}
 \tightlist
-\item \textbf{Riunioni interne}: si svolgono su Discord, di norma all'inizio di ogni periodo, per fare il punto sul lavoro svolto, pianificare il periodo successivo e assegnare i ruoli. \ph{Cadenza fissa da definire};
-\item \textbf{Riunioni esterne}: con la proponente su Google Meet, o con i committenti;
+\item \textbf{Riunioni interne}: si svolgono su Discord ogni lunedì e ogni giovedì alle 15:00, per fare il punto sul lavoro svolto; la riunione che chiude il periodo fa la retrospettiva, pianifica il periodo successivo e ne assegna i ruoli;
+\item \textbf{Riunioni esterne}: con la proponente su Google Meet, di norma ogni due settimane in un giorno concordato con la proponente (VE-5), o con i committenti;
 \item \textbf{Riunioni straordinarie}: convocate dal Responsabile in caso di necessità.
 \end{itemize}
-Ogni riunione nomina un segretario, che redige il verbale.
+In ogni riunione si sceglie un Segretario, che redige il verbale (§\ref{sec:verbali}).
 
 \subsubsection{Comunicazioni}
 \begin{itemize}
 \tightlist
-\item \textbf{Interne}: WhatsApp per le comunicazioni rapide e i sondaggi, Discord per le riunioni e il lavoro sincrono;
-\item \textbf{Esterne}: email dall'indirizzo \texttt{bending.forks.swe@gmail.com}, gestita dal Responsabile, e Google Meet per gli incontri con la proponente.
+\item \textbf{Interne}: WhatsApp per le comunicazioni rapide e i sondaggi, Discord per le riunioni, il lavoro sincrono e la segnalazione dei termini nel canale ``glossario'';
+\item \textbf{Esterne}: email dall'indirizzo \texttt{bending.forks.swe@gmail.com}, gestita dal Responsabile o da chi è incaricato in riunione (§\ref{sec:rapporti}), con il modello in \path{template/email/}, per i documenti ufficiali; Mattermost di Uranion per le comunicazioni rapide (VI-10-05); Google Meet per gli incontri con la proponente.
 \end{itemize}
 
 \subsection{Infrastruttura}
@@ -672,16 +778,21 @@ Strumenti adottati dal gruppo:
 \begin{tabularx}{\linewidth}{>{\hsize=0.6\hsize\raggedright\arraybackslash}X>{\hsize=1.4\hsize\raggedright\arraybackslash}X}
 \rowcolor{bfblue}\thc{Strumento} & \thc{Utilizzo} \\
 GitHub & Versionamento di documenti e codice, \emph{issue}, \emph{pull request} \\ \rl
-GitHub Projects & Bacheca delle attività e dei loro stati (§\ref{sec:attivita}) \\ \rl
-GitHub Actions & Compilazione e pubblicazione automatica dei documenti sul sito \\ \rl
+GitHub Project & Bacheca delle attività e dei loro stati (§\ref{sec:attivita}) \\ \rl
+\gl{GitHub Actions} & Compilazione e pubblicazione automatica dei documenti sul sito \\ \rl
 GitHub Pages & Pubblicazione dei documenti sul sito del gruppo \\ \rl
 VS Code e Overleaf & Scrittura e compilazione dei documenti \LaTeX \\ \rl
-Discord & Riunioni interne e lavoro sincrono \\ \rl
+Discord & Riunioni interne, lavoro sincrono e canale ``glossario'' (VI-10-07) \\ \rl
 WhatsApp & Comunicazioni rapide e sondaggi \\ \rl
 Gmail & Comunicazioni esterne \\ \rl
 Google Calendar & Calendario condiviso di riunioni e scadenze \\ \rl
 Google Drive & Condivisione di file di supporto \\ \rl
+Google Sheets & File di rendicontazione delle ore (§\ref{sec:ore}) \\ \rl
 Google Meet & Incontri con la proponente \\ \rl
+Mattermost & Comunicazioni rapide con la proponente (VI-10-05) \\ \rl
+PlantUML & Diagrammi UML dei documenti (§\ref{sec:adr}) \\ \rl
+Python & \emph{Script} di generazione del Glossario (§\ref{sec:glossario}) \\ \rl
+Strumento di \emph{project management} di Uranion & Uso facoltativo, in valutazione (VE-5-04) \\ \rl
 \end{tabularx}
 \end{center}
 L'Amministratore in carica è responsabile del funzionamento degli strumenti e risolve i problemi che emergono.
@@ -690,21 +801,26 @@ L'Amministratore in carica è responsabile del funzionamento degli strumenti e r
 Il gruppo migliora il proprio modo di lavorare con il ciclo \gl{PDCA} (\emph{Plan, Do, Check, Act}):
 \begin{enumerate}
 \tightlist
-\item A fine periodo, nella riunione interna, si fa una breve retrospettiva su cosa ha funzionato e cosa no;
+\item A fine periodo, nella riunione che lo chiude, si fa una breve retrospettiva su cosa ha funzionato e cosa no: è un punto dell'ordine del giorno e il suo esito va nel verbale e nella scheda del periodo del Piano di progetto;
 \item I problemi emersi diventano proposte di modifica alle norme;
 \item Le modifiche approvate vengono inserite in questo documento con una nuova versione;
 \item Nel periodo successivo si controlla, anche tramite le metriche del Piano di qualifica, se la modifica ha funzionato.
 \end{enumerate}
 
 \subsection{Formazione}
-Ogni componente studia in autonomia gli strumenti e le tecnologie adottate. Quando il gruppo adotta una tecnologia nuova, chi la conosce meglio la presenta agli altri in una breve sessione su Discord. Chi assume un ruolo per la prima volta si confronta con chi lo ha ricoperto in precedenza. Lo sviluppo del PoC è il momento principale di formazione sulle tecnologie scelte.
+Ogni componente studia in autonomia gli strumenti e le tecnologie adottate; tutti studiano il linguaggio Rust (VI-11-09). Quando il gruppo adotta una tecnologia nuova, chi la conosce meglio la presenta agli altri in una breve sessione su Discord. Chi assume un ruolo per la prima volta si confronta con chi lo ha ricoperto in precedenza. Lo sviluppo del PoC è il momento principale di formazione sulle tecnologie scelte.
 
-Risorse per gli strumenti già in uso:
+Risorse di studio (consultate il 2026-12-02):
 \begin{itemize}
 \tightlist
-\item Git: \url{https://git-scm.com/docs};
-\item GitHub: \url{https://docs.github.com}.
+\item \gl{Git}: \url{https://git-scm.com/docs};
+\item GitHub: \url{https://docs.github.com};
+\item \emph{The Rust Programming Language}: \url{https://doc.rust-lang.org/book/};
+\item \emph{Rust by Example}: \url{https://doc.rust-lang.org/rust-by-example/};
+\item Tutorial di Tokio: \url{https://tokio.rs/tokio/tutorial};
+\item Documentazione di Axum: \url{https://docs.rs/axum};
+\item \emph{The Rust on ESP Book}: \url{https://docs.esp-rs.org/book/};
+\item PlantUML: \url{https://plantuml.com}.
 \end{itemize}
-\ph{Risorse di studio per le tecnologie del PoC, da aggiungere dopo la loro scelta.}
 
 \end{document}
