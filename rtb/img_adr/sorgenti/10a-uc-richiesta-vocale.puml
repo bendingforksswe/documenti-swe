@@ -1,0 +1,31 @@
+@startuml
+!include _stile.iuml
+actor "Utente" as U
+actor "Provider AI" as PAI
+rectangle "Fossdot" {
+  usecase "UC1 -- Attivazione\ndell'ascolto" as UC1
+  usecase "UC1.1 -- Attivazione\ncon wake word" as UC11
+  usecase "UC1.2 -- Attivazione con\npulsante (push-to-talk)" as UC12
+  usecase UC2 as "UC2 -- Richiesta vocale\ncon risposta
+--
+punti di estensione:
+passo 2: attesa del parlato
+passo 3: trascrizione
+passi 3-5: elaborazione"
+  usecase "UC2.1 -- Acquisizione della\nrichiesta e rilevamento\ndella fine" as UC21
+  usecase "UC2.2 -- Ricezione della\nrisposta vocale" as UC22
+  usecase "UC3 -- Nessun parlato\ndopo l'attivazione" as UC3
+  usecase "UC4 -- Richiesta\nnon compresa" as UC4
+  usecase "UC7 -- Servizio\nnon disponibile" as UC7
+}
+U -- UC2
+UC2 -- PAI
+UC1 <|-- UC11
+UC1 <|-- UC12
+UC2 ..> UC1 : <<include>>
+UC2 ..> UC21 : <<include>>
+UC2 ..> UC22 : <<include>>
+UC2 <.. UC3 : <<extend>>\n[nessun parlato entro\nil tempo di attesa]\n(passo 2)
+UC2 <.. UC4 : <<extend>>\n[trascrizione vuota o\nnon riconoscibile]\n(passo 3)
+UC2 <.. UC7 : <<extend>>\n[servizio non raggiungibile\no in errore] (passi 3-5)
+@enduml

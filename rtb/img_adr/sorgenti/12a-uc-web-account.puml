@@ -1,0 +1,31 @@
+@startuml
+!include _stile.iuml
+actor "Utente non autenticato" as UNA
+actor "Membro" as M
+rectangle "Fossdot -- web app" {
+  usecase UC21 as "UC21 -- Registrazione
+--
+punti di estensione:
+passo 2: validazione dei dati"
+  usecase "UC21.1 -- Dati di\nregistrazione non validi" as UC211
+  usecase "UC21.2 -- Email\ngià registrata" as UC212
+  usecase UC22 as "UC22 -- Autenticazione
+--
+punti di estensione:
+passo 2: verifica delle credenziali"
+  usecase "UC22.1 -- Credenziali\nerrate" as UC221
+  usecase "UC23 -- Recupero\ndella password" as UC23
+  usecase "UC24 -- Logout" as UC24
+  usecase "UC25 -- Gestione\ndel profilo" as UC25
+  usecase "UC26 -- Eliminazione\ndell'account e dei dati" as UC26
+}
+UNA -- UC21
+UNA -- UC22
+UNA -- UC23
+UC24 -- M
+UC25 -- M
+UC26 -- M
+UC21 <.. UC211 : <<extend>>\n[dati non validi]\n(passo 2)
+UC21 <.. UC212 : <<extend>>\n[email già registrata]\n(passo 2)
+UC22 <.. UC221 : <<extend>>\n[credenziali errate]\n(passo 2)
+@enduml

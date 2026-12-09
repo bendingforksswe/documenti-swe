@@ -14,11 +14,11 @@ sequenceDiagram
   D-->>U: LED "in ascolto" + suono breve
   D->>G: apre la sessione (id dispositivo, id richiesta)
   U->>D: "che tempo fa domani a Padova?"
-  loop ogni 20-40 ms
+  loop ogni frame (al massimo PAR-7)
     D->>G: frame audio binario PCM 16 bit 16 kHz
     G->>V: frame
   end
-  V-->>G: fine richiesta (silenzio di circa 1 s)
+  V-->>G: fine richiesta (silenzio di durata PAR-4)
   G-->>D: fine ascolto
   D-->>U: LED "elaborazione"
   G->>S: audio della richiesta

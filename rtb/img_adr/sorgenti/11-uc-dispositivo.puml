@@ -1,0 +1,29 @@
+@startuml
+!include _stile.iuml
+actor "Amministratore" as A
+actor "Servizio di\naggiornamento\ndel firmware" as SAF
+rectangle "Fossdot" {
+  usecase UC16 as "UC16 -- Primo avvio e\nconfigurazione del Wi-Fi
+--
+punti di estensione:
+passo 5: connessione alla rete"
+  usecase "UC16.1 -- Rete o\npassword errate" as UC161
+  usecase "UC17 -- Aggiunta del\ndispositivo alla casa" as UC17
+  usecase "UC18 -- Cambio della\nrete Wi-Fi" as UC18
+  usecase "UC19 -- Ripristino\ndi fabbrica" as UC19
+  usecase UC20 as "UC20 -- Aggiornamento\ndel firmware
+--
+punti di estensione:
+passi 2-4: verifica e avvio"
+  usecase "UC20.1 -- Ritorno alla\nversione precedente" as UC201
+}
+A -- UC16
+A -- UC17
+A -- UC18
+A -- UC19
+A -- UC20
+UC20 -- SAF
+UC16 ..> UC17 : <<include>>\n(passo 6)
+UC16 <.. UC161 : <<extend>>\n[rete o password errate]\n(passo 5)
+UC20 <.. UC201 : <<extend>>\n[verifica fallita o\navvio non riuscito]\n(passi 2-4)
+@enduml

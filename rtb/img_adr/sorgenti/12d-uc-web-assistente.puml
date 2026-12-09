@@ -1,0 +1,33 @@
+@startuml
+!include _stile.iuml
+actor "Amministratore" as A
+actor "Provider AI" as PAI
+rectangle "Fossdot -- web app" {
+  usecase UC31 as "UC31 -- Configurazione\ndel provider AI
+--
+punti di estensione:
+passo 4: verifica"
+  usecase "UC31.1 -- Scelta da\nelenco predefinito" as UC311
+  usecase "UC31.2 -- Endpoint\npersonalizzato" as UC312
+  usecase "UC31.3 -- Chiave API" as UC313
+  usecase "UC31.4 -- Scelta\ndel modello" as UC314
+  usecase "UC31.5 -- Assegnazione" as UC315
+  usecase "UC31.6 -- Verifica\ndella connessione" as UC316
+  usecase "UC31.7 -- Verifica del\nprovider non riuscita" as UC317
+  usecase "UC31.8 -- Più provider\nconfigurati" as UC318
+  usecase "UC32 -- Configurazione\ndi voce e lingua" as UC32
+  usecase "UC33 -- Scelta della\nwake word" as UC33
+}
+A -- UC31
+A -- UC32
+A -- UC33
+UC31 -- PAI
+UC31 ..> UC313 : <<include>>
+UC31 ..> UC314 : <<include>>
+UC31 <|-- UC311
+UC31 <|-- UC312
+UC31 ..> UC316 : <<include>>
+UC31 <.. UC317 : <<extend>>\n[verifica non riuscita]\n(passo 4)
+UC31 ..> UC315 : <<include>>
+A -- UC318
+@enduml
