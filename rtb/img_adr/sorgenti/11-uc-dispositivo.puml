@@ -23,7 +23,6 @@ A -- UC18
 A -- UC19
 A -- UC20
 UC20 -- SAF
-UC16 ..> UC17 : <<include>>\n(passo 6)
 UC16 <.. UC161 : <<extend>>\n[rete o password errate]\n(passo 5)
 UC20 <.. UC201 : <<extend>>\n[verifica fallita o\navvio non riuscito]\n(passi 2-4)
 @enduml

@@ -125,8 +125,9 @@
 \endfirsthead
 \rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
 \endhead
-0.4.0 & 2026-12-09 & Marco Beltrame, Lorenzo Milanese & -- & Ripresa della 0.2.0 con la tabella dei parametri e le sottosezioni dei requisiti della 0.3.0; diagrammi dei casi d'uso in UML; nuovi RQ-18 -- RQ-22; riferimenti compilati; casi d'uso rivisti (relazioni «extend» solo per i casi eccezionali, nessun passo interno al sistema); priorità delle \emph{skill} alzata \rl
-0.3.0 & 2026-11-26 & Matteo Wu, Luca Stangherlin & -- & Requisiti riscritti, tabella dei parametri e nuovi diagrammi dei casi d'uso \rl
+0.4.0 & 2026-12-10 & Marco Beltrame, Lorenzo Milanese & -- & Casi d'uso ripresi dalla 0.2.0 e rivisti secondo il parere del tutor (relazioni «extend» solo per i casi eccezionali, nessun passo interno al sistema, priorità delle \emph{skill} alzata); diagrammi dei casi d'uso in UML; nuovi RF-123, RQ-18, RQ-19, RQ-21, RQ-22 e RV-23; parametri a due cifre e fonti con data ISO; riferimenti compilati \rl
+0.3.1 & 2026-12-03 & Matteo Wu & Nicholas Salmaso & Correzioni post-verifica: marcatori del Glossario, aggiornamento riferimenti e percorsi immagini, rimozione di quattro requisiti e correzioni formali \rl
+0.3.0 & 2026-11-26 & Matteo Wu, Luca Stangherlin & Nicholas Salmaso & Requisiti riscritti, tabella dei parametri e nuovi diagrammi dei casi d'uso \rl
 0.2.0 & 2026-11-19 & Marco Beltrame, Lorenzo Milanese, Filippo Rampazzo & -- & Correzioni della riunione interna del 19/11; priorità e fase (PoC o MVP) di ogni caso d'uso \rl
 0.1.0 & 2026-11-08 & Marco Beltrame & -- & Prima stesura completa: perimetro, stati, casi d'uso, requisiti e tracciamento \rl
 0.0.1 & 2026-11-06 & Aldo Toffoli, Filippo Rampazzo, Luca Stangherlin & Nicholas Salmaso & Prima bozza del documento \rl
@@ -149,7 +150,7 @@ Il documento segue le convenzioni delle Norme di progetto:
 \item \textbf{casi d'uso}: \texttt{UC[Numero].[Sottocaso] -- [Titolo]}, dove le parentesi quadre indicano i campi da sostituire: ad esempio \texttt{UC2 -- Richiesta vocale con risposta} e \texttt{UC2.1 -- Acquisizione della richiesta e rilevamento della fine};
 \item \textbf{requisiti}: \texttt{R[Tipo]-[Numero]-[Priorità]}, ad esempio \texttt{RF-1-Obb};
 \item \textbf{stati del dispositivo}: \texttt{ST-[Numero]}, definiti nella tabella \ref{tab:stati};
-\item \textbf{parametri}: \texttt{PAR-[Numero]}, valori numerici richiamati dai requisiti e definiti nella sezione \ref{sec:parametri}.
+\item \textbf{parametri}: \texttt{PAR-[Numero]}, con il numero a due cifre (ad esempio \texttt{PAR-01}), valori numerici richiamati dai requisiti e definiti nella sezione \ref{sec:parametri}.
 \end{itemize}
 Il tipo è \texttt{F} (funzionale), \texttt{Q} (di qualità), \texttt{V} (di vincolo) o \texttt{P} (prestazionale); la priorità è \texttt{Obb} (obbligatorio), \texttt{Des} (desiderabile) o \texttt{Opz} (opzionale). I numeri dei \gl{requisiti funzionali} sono raggruppati per area (ad esempio da RF-40 per l'\gl{onboarding}, da RF-100 per i \gl{provider} AI): i salti nella numerazione sono voluti e lasciano spazio a nuovi requisiti senza rinumerare quelli esistenti.
 
@@ -174,8 +175,9 @@ Ogni requisito indica la propria fonte, come previsto dalle Norme di progetto. L
 \begin{center}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm}X}
 \rowcolor{bfblue}\thc{Fonte} & \thc{Significato} \\
-Capitolato & \gl{Capitolato d'appalto} C3 \emph{Fossdot} e relativa presentazione \rl
-VE \emph{gg/mm} & Verbale esterno dell'incontro con \emph{Uranion} nella data indicata \rl
+Capitolato \emph{n} & \gl{Capitolato d'appalto} C3 \emph{Fossdot}, sezione \emph{n} \rl
+VE \emph{AAAA-MM-GG} & Verbale esterno dell'incontro con \emph{Uranion} nella data indicata \rl
+MM \emph{AAAA-MM-GG} & Messaggio del tutor di \emph{Uranion} su Mattermost nella data indicata, riportato nel verbale successivo \rl
 Interna & Proposta del gruppo, da confermare con la proponente \rl
 UC\emph{n} & Requisito ricavato dal caso d'uso indicato \rl
 \end{tabularx}
@@ -210,6 +212,7 @@ Anche i casi d'uso hanno una priorità (Obb, Des, Opz) e una fase di realizzazio
 \item Verbale esterno dell'incontro con \emph{Uranion} del 2026-10-21, versione 1.1;
 \item Verbale esterno dell'incontro con \emph{Uranion} del 2026-11-13, versione 0.1.0;
 \item Verbale esterno dell'incontro con \emph{Uranion} del 2026-11-20, versione 0.1.0;
+\item A. Dorigo (tutor di \emph{Uranion}), parere sull'Analisi dei requisiti, messaggio su Mattermost del 2026-12-08;
 \item \emph{Bill of Materials}, gruppo Bending Forks, versione 0.2.1;
 \item \emph{Glossario}, gruppo Bending Forks, versione 0.3.0.
 \end{itemize}
@@ -222,11 +225,11 @@ I termini tecnici e le sigle usati nel documento sono definiti nel \emph{Glossar
 
 \subsection{Scopo del prodotto}
 
-\emph{Fossdot} è uno \gl{smart speaker} \gl{open source} sul modello dell'Echo Dot, pensato per chi vuole un assistente vocale rispettoso della privacy e controllabile in ogni sua parte. Gli smart speaker in commercio sono chiusi, legati al \emph{cloud} del produttore e a un unico assistente, e quando il produttore spegne i servizi diventano inutili. \emph{Fossdot} lascia invece al proprietario la scelta del \emph{provider} AI, in \emph{cloud} o in locale, permette di estenderlo con protocolli standard come \gl{MCP} e fa cooperare più dispositivi in casa (Capitolato).
+\emph{Fossdot} è uno \gl{smart speaker} \gl{open source} sul modello dell'Echo Dot, pensato per chi vuole un assistente vocale rispettoso della privacy e controllabile in ogni sua parte. Gli smart speaker in commercio sono chiusi, legati al \emph{cloud} del produttore e a un unico assistente, e quando il produttore spegne i servizi diventano inutili. \emph{Fossdot} lascia invece al proprietario la scelta del \emph{provider} AI, in \emph{cloud} o in locale, permette di estenderlo con protocolli standard come \gl{MCP} e fa cooperare più dispositivi in casa (Capitolato 1.1).
 
 \subsection{Perimetro}
 
-Il prodotto si compone di quattro parti (Capitolato):
+Il prodotto si compone di quattro parti (Capitolato 1.2):
 
 \begin{enumerate}
 \tightlist
@@ -242,11 +245,11 @@ Il prodotto si compone di quattro parti (Capitolato):
 \endfirsthead
 \rowcolor{bfblue}\thc{Elemento} & \thc{Motivo} & \thc{Fonte} \\
 \endhead
-\emph{Onboarding} di dispositivi IoT di terze parti (lampade Tuya, Philips) & Fuori perimetro, ma l'architettura delle \emph{skill} deve permetterlo in futuro & VE 21/10 \rl
-\emph{Marketplace} pubblico delle \emph{skill} & Fuori perimetro; in futuro potrebbe nascere un archivio pubblico & VE 21/10 \rl
-App mobile dedicata & Basta una \gl{web app} \gl{responsive} & VE 21/10 \rl
-Riconoscimento di chi sta parlando (\emph{speaker identification}) & Complesso per un ESP32; il contesto si associa al dispositivo & VE 13/11 \rl
-Profilazione affidata al \emph{provider} dell'LLM & Esclusa da Uranion & VE 13/11 \rl
+\emph{Onboarding} di dispositivi IoT di terze parti (lampade Tuya, Philips) & Fuori perimetro, ma l'architettura delle \emph{skill} deve permetterlo in futuro & VE 2026-10-21 \rl
+\emph{Marketplace} pubblico delle \emph{skill} & Fuori perimetro; in futuro potrebbe nascere un archivio pubblico & VE 2026-10-21 \rl
+App mobile dedicata & Basta una \gl{web app} \gl{responsive} & VE 2026-10-21 \rl
+Riconoscimento di chi sta parlando (\emph{speaker identification}) & Complesso per un ESP32; il contesto si associa al dispositivo & VE 2026-11-13 \rl
+Profilazione affidata al \emph{provider} dell'LLM & Esclusa da Uranion & VE 2026-11-13 \rl
 \end{longtable}
 
 \section{Descrizione generale e schema del sistema}
@@ -312,7 +315,7 @@ ST-12 & Aggiornamento & Download, verifica e installazione di un nuovo \emph{fir
 
 Gli stati ST-4 -- ST-10 formano lo stato composto \emph{Operativo} dello schema. Ogni stato ha un riscontro distinguibile sui LED (RF-26).
 
-\textbf{Fine della richiesta.} Lo schema seguente mostra come il server decide che l'utente ha finito di parlare. I rombi in giallo usano i parametri PAR-4, PAR-5 e PAR-6 della sezione \ref{sec:parametri}, proposti dal gruppo e da tarare con le prove (RP-4, RP-5, RP-6).
+\textbf{Fine della richiesta.} Lo schema seguente mostra come il server decide che l'utente ha finito di parlare. I rombi in giallo usano i parametri PAR-04, PAR-05 e PAR-06 della sezione \ref{sec:parametri}, proposti dal gruppo e da tarare con le prove (RP-4, RP-5, RP-6).
 
 \begin{figure}[H]
 \centering
@@ -322,7 +325,7 @@ Gli stati ST-4 -- ST-10 formano lo stato composto \emph{Operativo} dello schema.
 
 \subsection{Parametri di sistema}\label{sec:parametri}
 
-I valori numerici richiamati dai requisiti sono raccolti in questa tabella, così che ogni valore sia scritto in un solo punto: i requisiti riportano il codice del parametro e indicano se il valore è un limite massimo o minimo (ad esempio ``entro PAR-2'' oppure ``almeno PAR-12''). I valori sono proposte del gruppo (fonte Interna), da confermare con \emph{Uranion} e da tarare con le prove sul prototipo (questione Q7).
+I valori numerici richiamati dai requisiti sono raccolti in questa tabella, così che ogni valore sia scritto in un solo punto: i requisiti riportano il codice del parametro e indicano se il valore è un limite massimo o minimo (ad esempio ``entro PAR-02'' oppure ``almeno PAR-12''). I valori sono proposte del gruppo (fonte Interna), da confermare con \emph{Uranion} e da tarare con le prove sul prototipo (questione Q7).
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-8\tabcolsep)*110/1000\relax}>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-8\tabcolsep)*590/1000\relax}>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-8\tabcolsep)*130/1000\relax}>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-8\tabcolsep)*170/1000\relax}}
 \caption{Parametri di sistema}\label{tab:parametri}\\
@@ -330,19 +333,19 @@ I valori numerici richiamati dai requisiti sono raccolti in questa tabella, cos�
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Parametro} & \thc{Valore} & \thc{Requisiti} \\
 \endhead
-PAR-1 & Tempo tra la fine della richiesta e l'inizio della risposta audio, con un \emph{provider} in \emph{cloud} & 3~s & RP-1 \rl
-PAR-2 & Tempo tra la fine della \emph{wake word} e il riscontro dell'attivazione & 300~ms & RP-2 \rl
-PAR-3 & Tempo per fermare l'audio dopo la \emph{wake word} pronunciata durante la risposta & 300~ms & RP-3 \rl
-PAR-4 & Silenzio continuo che conclude la richiesta (valore predefinito, configurabile) & 1~s & RP-4 \rl
-PAR-5 & Attesa dell'inizio del parlato dopo l'attivazione & 5~s & RF-14, RP-5 \rl
-PAR-6 & Durata massima di una richiesta & 15~s & RP-6 \rl
-PAR-7 & Durata massima di un \emph{frame} audio & 40~ms & RP-7 \rl
-PAR-8 & Banda massima del flusso audio di un dispositivo & 32~KB/s & RP-7 \rl
-PAR-9 & Ritardo massimo dell'audio nelle chiamate tra dispositivi & 500~ms & RP-8 \rl
+PAR-01 & Tempo tra la fine della richiesta e l'inizio della risposta audio, con un \emph{provider} in \emph{cloud} & 3~s & RP-1 \rl
+PAR-02 & Tempo tra la fine della \emph{wake word} e il riscontro dell'attivazione & 300~ms & RP-2 \rl
+PAR-03 & Tempo per fermare l'audio dopo la \emph{wake word} pronunciata durante la risposta & 300~ms & RP-3 \rl
+PAR-04 & Silenzio continuo che conclude la richiesta (valore predefinito, configurabile) & 1~s & RP-4 \rl
+PAR-05 & Attesa dell'inizio del parlato dopo l'attivazione & 5~s & RF-14, RP-5 \rl
+PAR-06 & Durata massima di una richiesta & 15~s & RP-6 \rl
+PAR-07 & Durata massima di un \emph{frame} audio & 40~ms & RP-7 \rl
+PAR-08 & Banda massima del flusso audio di un dispositivo & 32~KB/s & RP-7 \rl
+PAR-09 & Ritardo massimo dell'audio nelle chiamate tra dispositivi & 500~ms & RP-8 \rl
 PAR-10 & Tempo massimo di riconnessione al ritorno della rete & 30~s & RP-9 \rl
 PAR-11 & Tempo massimo tra l'accensione e il dispositivo pronto & 15~s & RP-10 \rl
 PAR-12 & Numero minimo di dispositivi gestiti contemporaneamente dal server & 2 & RP-11 \rl
-PAR-13 & Tempo massimo di attesa di una risposta del \emph{provider}, dell'STT o del TTS & 15~s & RF-24, RP-12 \rl
+PAR-13 & Tempo massimo di attesa di una risposta del \emph{provider}, dell'STT, del TTS, di una \emph{skill} o di uno strumento MCP & 15~s & RF-24, RP-12 \rl
 PAR-14 & Tempo massimo di caricamento di una pagina della web app & 2~s & RP-13 \rl
 PAR-15 & Distanza di riferimento per il riconoscimento della voce & 3~m & RQ-6, RQ-22 \rl
 PAR-16 & Tempo massimo dell'\emph{onboarding} per un utente non esperto & 10~min & RQ-13 \rl
@@ -364,13 +367,13 @@ PAR-23 & Durata massima di una sessione della web app & 7 giorni & RQ-18 \rl
 \endfirsthead
 \rowcolor{bfblue}\thc{Attore} & \thc{Descrizione} & \thc{Dove interagisce} \\
 \endhead
-\textbf{Utente} & Qualsiasi persona che parla al dispositivo. Non deve essere autenticata: il sistema la riconosce solo come ``chi sta parlando a questo dispositivo'' (VE 13/11). & Dispositivo \rl
+\textbf{Utente} & Qualsiasi persona che parla al dispositivo. Non deve essere autenticata: il sistema la riconosce solo come ``chi sta parlando a questo dispositivo'' (VE 2026-11-13). & Dispositivo \rl
 \textbf{Utente non autenticato} & Persona che apre la web app senza aver effettuato l'accesso. & Web app \rl
 \textbf{Membro} & Utente autenticato che appartiene a una casa. Vede i dispositivi e gestisce il proprio profilo e i propri dati; non vede né modifica il contesto dei dispositivi. & Web app \rl
 \textbf{Amministratore} & Membro della casa con permessi di gestione: associa e configura i dispositivi, i \emph{provider}, le \emph{skill}, i server MCP e gli altri membri. Chi crea una casa ne è l'Amministratore. È anche chi esegue l'\emph{onboarding} fisico del dispositivo. & Web app, dispositivo \rl
 \end{longtable}
 
-Nel PoC basta un solo account, che è l'Amministratore della propria casa. Il ruolo Membro serve dall'MVP, quando si gestiscono più utenti (VE 21/10, UC28).
+Nel PoC basta un solo account, che è l'Amministratore della propria casa. Il ruolo Membro serve dall'MVP, quando si gestiscono più utenti (VE 2026-10-21, UC28).
 
 \subsection{Attori secondari}
 
@@ -379,7 +382,7 @@ Gli attori secondari sono i sistemi esterni e le persone che partecipano a un ca
 \begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-6\tabcolsep)*250/1000\relax}>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-6\tabcolsep)*570/1000\relax}>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-6\tabcolsep)*180/1000\relax}}
 \rowcolor{bfblue}\thc{Attore} & \thc{Descrizione} & \thc{Casi d'uso} \\
 \endhead
-\textbf{Provider AI} & Servizio esterno, in \emph{cloud} o in locale, che fornisce il modello linguistico usato per rispondere. & UC2, UC31 \rl
+\textbf{Provider AI} & Servizio esterno, in \emph{cloud} o in locale, che fornisce il modello linguistico usato per rispondere. & UC2, UC10 -- UC12, UC31.6 \rl
 \textbf{Server MCP} & Server esterno che mette a disposizione strumenti tramite il protocollo MCP. & UC12, UC35 \rl
 \textbf{Servizio di aggiornamento del \emph{firmware}} & Servizio esterno al sistema installato dall'utente, ad esempio la pagina delle versioni pubblicate del progetto, da cui il sistema ottiene le nuove versioni del \emph{firmware}. & UC20 \rl
 \textbf{Utente remoto} & Persona vicina al dispositivo chiamato o destinatario di un messaggio; come l'Utente, non deve essere autenticata. & UC14, UC15 \rl
@@ -403,7 +406,7 @@ Ogni caso d'uso riporta attore primario, eventuali attori secondari, precondizio
 
 Gli scenari descrivono ciò che l'attore fa e percepisce e le risposte del sistema, senza le interazioni tra le parti interne del sistema (dispositivo, server, web app), che sono descritte nella sezione \ref{sec:requisiti}. Le relazioni «extend» sono usate solo per i comportamenti eccezionali, come errori e condizioni particolari; le varianti normali di un caso d'uso sono descritte come generalizzazioni o come scenari alternativi.
 
-I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio del gruppo di casi d'uso che rappresentano. Su ogni relazione «extend» sono indicati la condizione e il passo del caso base in cui si innesta l'estensione. I sottocasi delle funzioni di gestione (UC27 -- UC30, UC34, UC35) sono raggruppati in un riquadro con il nome del caso d'uso principale: ognuno è un obiettivo a sé dell'attore. I requisiti che derivano da ogni caso d'uso sono nella sezione \ref{sec:requisiti} e nelle tabelle di tracciamento della sezione \ref{sec:tracciamento}.
+I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio del gruppo di casi d'uso che rappresentano. Su ogni relazione «extend» sono indicati la condizione e il passo del caso base in cui si innesta l'estensione. I sottocasi delle funzioni di gestione (UC27 -- UC31, UC34, UC35) sono raggruppati in un riquadro con il nome del caso d'uso principale: i sottocasi che il caso principale non include e non specializza sono un obiettivo a sé dell'attore. I requisiti che derivano da ogni caso d'uso sono nella sezione \ref{sec:requisiti} e nelle tabelle di tracciamento della sezione \ref{sec:tracciamento}.
 
 \subsection{Interazione vocale}
 
@@ -428,7 +431,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \item Il dispositivo emette un suono breve e mostra lo stato ``in ascolto'' sui LED.
 \end{enumerate}
 \item \textbf{Generalizzazioni:} UC1 è specializzato da UC1.1 e UC1.2, che differiscono solo per il modo di attivazione (passo 1).
-\item \textbf{Fonte:} Capitolato, VE 21/10.
+\item \textbf{Fonte:} Capitolato 1.6.1, VE 2026-10-21.
 \end{itemize}
 
 \paragraph{UC1.1 -- Attivazione con wake word}
@@ -436,7 +439,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \tightlist
 \item \textbf{Attore primario:} Utente.
 \item \textbf{Differenza rispetto a UC1:} al passo 1 l'Utente pronuncia la \emph{wake word}; il riconoscimento avviene sempre sul dispositivo (RV-3).
-\item \textbf{Fonte:} Capitolato, VE 21/10.
+\item \textbf{Fonte:} Capitolato 1.6.1, VE 2026-10-21.
 \end{itemize}
 
 \paragraph{UC1.2 -- Attivazione con pulsante (push-to-talk)}
@@ -444,7 +447,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \tightlist
 \item \textbf{Attore primario:} Utente.
 \item \textbf{Differenza rispetto a UC1:} al passo 1 l'Utente preme il pulsante azione.
-\item \textbf{Fonte:} Capitolato (``\emph{wake word} o \gl{push-to-talk}'').
+\item \textbf{Fonte:} Capitolato 1.6.1 (``\emph{wake word} o \gl{push-to-talk}'').
 \end{itemize}
 
 \subsubsection{UC2 -- Richiesta vocale con risposta}
@@ -472,7 +475,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \item ai passi 3--5, servizio non raggiungibile o in errore: UC7.
 \end{itemize}
 \item \textbf{Specializzazioni:} UC10, UC11 e UC12 specializzano UC2 al passo 4, quando per rispondere il Provider AI usa uno o più strumenti.
-\item \textbf{Fonte:} Capitolato (MVP: dimostrazione ``\emph{wake word} \textrightarrow{} domanda \textrightarrow{} risposta vocale'').
+\item \textbf{Fonte:} Capitolato 1.6 (dimostrazione ``\emph{wake word} \textrightarrow{} domanda \textrightarrow{} risposta vocale'').
 \end{itemize}
 
 \paragraph{UC2.1 -- Acquisizione della richiesta e rilevamento della fine}
@@ -488,7 +491,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \item Il sistema considera conclusa la richiesta dopo un silenzio continuo (RP-4) o al raggiungimento della durata massima (RP-6).
 \item Il dispositivo chiude l'ascolto e mostra lo stato \emph{Elaborazione} sui LED.
 \end{enumerate}
-\item \textbf{Fonte:} Capitolato, Interna.
+\item \textbf{Fonte:} Capitolato 1.6.1, Interna.
 \end{itemize}
 
 \paragraph{UC2.2 -- Ricezione della risposta vocale}
@@ -570,7 +573,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \end{enumerate}
 \item \textbf{Scenario alternativo:} al passo 1 l'Utente preme il pulsante azione; il resto non cambia.
 \item \textbf{Note:} non esiste una parola ``stop'' separata: l'interruzione usa lo stesso meccanismo di UC6.
-\item \textbf{Fonte:} VE 13/11 (soluzione proposta dal gruppo e approvata da Uranion), Interna.
+\item \textbf{Fonte:} VE 2026-11-13 (soluzione proposta dal gruppo e approvata da Uranion), Interna.
 \end{itemize}
 
 \subsubsection{UC6 -- Sostituzione della richiesta in corso}
@@ -586,7 +589,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \item Il dispositivo ferma l'eventuale riproduzione e il sistema annulla la richiesta in corso.
 \item Il dispositivo passa a \emph{In ascolto} e la nuova richiesta prosegue come in UC2 dal passo 2.
 \end{enumerate}
-\item \textbf{Fonte:} VE 13/11.
+\item \textbf{Fonte:} VE 2026-11-13.
 \end{itemize}
 
 \subsubsection{UC7 -- Servizio non disponibile}
@@ -603,7 +606,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \end{enumerate}
 \item \textbf{Scenario alternativo:} il server non è raggiungibile; il dispositivo riproduce un suono memorizzato localmente e passa a \emph{Non connesso}.
 \item \textbf{Estende:} UC2, ai passi 3--5.
-\item \textbf{Fonte:} Interna, Capitolato (affidabilità del flusso \gl{end-to-end}).
+\item \textbf{Fonte:} Interna, Capitolato 1.6 (affidabilità del flusso \gl{end-to-end}).
 \end{itemize}
 
 \subsubsection{UC8 -- Mute dei microfoni}
@@ -619,7 +622,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \item Il dispositivo smette di acquisire audio e mostra un LED fisso dedicato.
 \end{enumerate}
 \item \textbf{Scenario alternativo:} con il dispositivo \emph{Muto}, l'Utente aziona di nuovo il comando; i microfoni si riattivano e il dispositivo torna \emph{Inattivo}.
-\item \textbf{Fonte:} Interna, coerente con la privacy richiesta dal Capitolato.
+\item \textbf{Fonte:} Interna, coerente con la privacy richiesta dal Capitolato 1.1.
 \end{itemize}
 
 \subsubsection{UC9 -- Regolazione del volume}
@@ -677,7 +680,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \item \textbf{Generalizzazione:} UC10 specializza UC2: i passi 2--3 sostituiscono il passo 4 di UC2. Valgono quindi anche le inclusioni e le estensioni di UC2.
 \item \textbf{Estensioni:} al passo 2, mancano parametri: UC10.2; al passo 3, la \emph{skill} fallisce: UC10.1; al passo 3, lo strumento è segnato come da confermare: UC10.3.
 \item \textbf{Specializzazioni:} UC13, quando la \emph{skill} è quella di sistema per il contesto.
-\item \textbf{Fonte:} Capitolato (versione completa), VE 21/10 (almeno una \emph{skill} dimostrativa).
+\item \textbf{Fonte:} Capitolato 1.6.2, VE 2026-10-21 (almeno una \emph{skill} dimostrativa).
 \end{itemize}
 
 \paragraph{UC10.1 -- Errore nell'esecuzione di una skill}
@@ -743,7 +746,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \end{enumerate}
 \item \textbf{Scenario alternativo:} al passo 3 si raggiunge il numero massimo di passi o il tempo massimo; il sistema chiude l'attività e il dispositivo riproduce un messaggio di errore.
 \item \textbf{Generalizzazione:} UC11 specializza UC2: i passi 2--3 sostituiscono il passo 4 di UC2.
-\item \textbf{Fonte:} Capitolato (Agents attivabili a voce).
+\item \textbf{Fonte:} Capitolato 1.6.2 (Agents attivabili a voce).
 \end{itemize}
 
 \subsubsection{UC12 -- Uso di uno strumento MCP}
@@ -755,7 +758,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \item \textbf{Scenario principale:} come UC10, ma al passo 2 il Provider AI sceglie uno strumento offerto da un Server MCP e al passo 3 il sistema lo invoca sul Server MCP e ne riceve il risultato.
 \item \textbf{Scenario alternativo:} il Server MCP non risponde; si procede come in UC10.1.
 \item \textbf{Generalizzazione:} UC12 specializza UC2 al passo 4, come UC10.
-\item \textbf{Fonte:} Capitolato.
+\item \textbf{Fonte:} Capitolato 1.6.2.
 \end{itemize}
 
 \subsubsection{UC13 -- Aggiornamento del contesto a voce}
@@ -773,7 +776,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \end{enumerate}
 \item \textbf{Scenario alternativo:} al passo 1 l'Utente chiede di dimenticare o cambiare un'informazione già presente; il dispositivo risponde che può farlo solo l'Amministratore dalla web app (UC36).
 \item \textbf{Generalizzazione:} UC13 specializza UC10: la \emph{skill} scelta al passo 2 è quella di sistema per il contesto.
-\item \textbf{Fonte:} VE 13/11 (indicata da Uranion come \emph{skill} interessante).
+\item \textbf{Fonte:} VE 2026-11-13 (indicata da Uranion come \emph{skill} interessante).
 \end{itemize}
 
 \begin{figure}[H]
@@ -805,7 +808,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \end{enumerate}
 \item \textbf{Inclusioni:} UC14.1, UC14.2, UC14.3.
 \item \textbf{Estensioni:} al passo 1, il dispositivo richiesto non esiste o non è connesso: UC14.4.
-\item \textbf{Fonte:} VE 21/10 (funzione \gl{drop-in}, obiettivo del progetto), Capitolato (intercom).
+\item \textbf{Fonte:} VE 2026-10-21 (funzione \gl{drop-in}, obiettivo del progetto), Capitolato 1.6.2 (intercom).
 \end{itemize}
 
 \paragraph{UC14.1 -- Avvio di una chiamata}
@@ -813,7 +816,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \tightlist
 \item \textbf{Attore primario:} Utente.
 \item \textbf{Scenario principale:} l'Utente dice ad esempio ``chiama la camera''; il sistema individua il dispositivo dal nome o dalla stanza e apre un canale audio bidirezionale in tempo reale.
-\item \textbf{Fonte:} VE 21/10.
+\item \textbf{Fonte:} VE 2026-10-21.
 \end{itemize}
 
 \paragraph{UC14.2 -- Ricezione di una chiamata}
@@ -821,7 +824,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \tightlist
 \item \textbf{Attore primario:} Utente. \textbf{Attore secondario:} Utente remoto.
 \item \textbf{Scenario principale:} il dispositivo remoto emette un suono e mostra lo stato \emph{Chiamata} sui LED; l'audio passa subito nei due sensi (\emph{drop-in}).
-\item \textbf{Fonte:} VE 21/10.
+\item \textbf{Fonte:} VE 2026-10-21.
 \end{itemize}
 
 \paragraph{UC14.3 -- Termine della chiamata}
@@ -856,7 +859,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \item Il sistema consegna il messaggio al dispositivo destinatario.
 \item Il dispositivo destinatario lo riproduce appena è \emph{Inattivo}.
 \end{enumerate}
-\item \textbf{Fonte:} VE 21/10 (soluzione di ripiego se la chiamata in tempo reale è troppo complessa).
+\item \textbf{Fonte:} VE 2026-10-21 (soluzione di ripiego se la chiamata in tempo reale è troppo complessa).
 \end{itemize}
 
 \subsection{Dispositivo}
@@ -877,8 +880,8 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \begin{itemize}
 \tightlist
 \item \textbf{Attore primario:} Amministratore.
-\item \textbf{Precondizioni:} il dispositivo non ha una rete salvata (nuovo o ripristinato) ed è nello stato \emph{Onboarding} (ST-2); l'Amministratore ha un account.
-\item \textbf{Postcondizioni:} il dispositivo ha una rete salvata, è connesso al server ed è associato alla casa dell'Amministratore.
+\item \textbf{Precondizioni:} il dispositivo non ha una rete salvata (nuovo o ripristinato) ed è nello stato \emph{Onboarding} (ST-2).
+\item \textbf{Postcondizioni:} il dispositivo ha una rete salvata ed è connesso al server; se non appartiene ancora a una casa, attende di essere aggiunto (UC17).
 \item \textbf{Scenario principale:}
 \begin{enumerate}
 \tightlist
@@ -887,12 +890,10 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \item L'Amministratore si collega a questa rete dal telefono o dal PC; la pagina di configurazione si apre da sola (\emph{captive portal}), senza installare \emph{software}.
 \item L'Amministratore inserisce rete e password del Wi-Fi di casa e l'indirizzo del server.
 \item Il dispositivo chiude la rete temporanea, si collega alla rete di casa e al server.
-\item L'Amministratore aggiunge il dispositivo a una casa dalla web app (UC17).
-\item Il dispositivo conferma con LED e messaggio vocale e passa a \emph{Inattivo}.
+\item Il dispositivo conferma con LED e messaggio vocale di essere connesso.
 \end{enumerate}
-\item \textbf{Inclusioni:} UC17 (passo 6).
 \item \textbf{Estensioni:} al passo 5, rete o password errate: UC16.1.
-\item \textbf{Fonte:} Capitolato (registrazione del dispositivo), VE 21/10 (\emph{onboarding} molto curato).
+\item \textbf{Fonte:} Capitolato 1.6.1 (registrazione del dispositivo), VE 2026-10-21 (\emph{onboarding} molto curato).
 \end{itemize}
 
 \paragraph{UC16.1 -- Rete o password errate}
@@ -903,7 +904,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \item \textbf{Postcondizioni:} il dispositivo è di nuovo in \emph{Onboarding} (ST-2), con la pagina di configurazione disponibile.
 \item \textbf{Scenario principale:} il dispositivo mostra l'errore con i LED e torna al passo 2 di UC16.
 \item \textbf{Estende:} UC16, al passo 5.
-\item \textbf{Fonte:} VE 21/10.
+\item \textbf{Fonte:} VE 2026-10-21.
 \end{itemize}
 
 \subsubsection{UC17 -- Aggiunta del dispositivo alla casa}
@@ -920,7 +921,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \item Il sistema associa il dispositivo alla casa e lo abilita con una credenziale propria, valida anche dopo un riavvio.
 \end{enumerate}
 \item \textbf{Scenario alternativo:} al passo 2 l'Amministratore rifiuta il dispositivo, che resta senza casa e non può usare il sistema.
-\item \textbf{Fonte:} Capitolato (registrazione e autenticazione del dispositivo), VE 21/10.
+\item \textbf{Fonte:} Capitolato 1.6.1, 1.6.2 (registrazione e autenticazione del dispositivo), VE 2026-10-21.
 \end{itemize}
 
 \subsubsection{UC18 -- Cambio della rete Wi-Fi}
@@ -973,7 +974,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \end{enumerate}
 \item \textbf{Scenario alternativo:} al passo 1 l'aggiornamento parte da solo perché l'Amministratore ha attivato gli aggiornamenti automatici.
 \item \textbf{Estensioni:} ai passi 2--4, verifica fallita o avvio non riuscito: UC20.1.
-\item \textbf{Fonte:} Capitolato (versione completa).
+\item \textbf{Fonte:} Capitolato 1.6.2.
 \end{itemize}
 
 \paragraph{UC20.1 -- Ritorno alla versione precedente}
@@ -984,7 +985,7 @@ I diagrammi dei casi d'uso seguono la notazione \gl{UML} e sono messi all'inizio
 \item \textbf{Postcondizioni:} il dispositivo esegue la versione precedente; la web app mostra l'esito negativo dell'aggiornamento.
 \item \textbf{Scenario principale:} il dispositivo scarta la nuova versione oppure torna a quella precedente e si riavvia; la web app mostra l'esito negativo.
 \item \textbf{Estende:} UC20, ai passi 2--4.
-\item \textbf{Fonte:} Capitolato.
+\item \textbf{Fonte:} Capitolato 1.6.2.
 \end{itemize}
 
 \subsection{Web app}
@@ -1011,7 +1012,7 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item Il sistema crea l'account e la casa predefinita.
 \end{enumerate}
 \item \textbf{Estensioni:} al passo 2, dati non validi: UC21.1; email già registrata: UC21.2.
-\item \textbf{Fonte:} Capitolato, Interna.
+\item \textbf{Fonte:} Capitolato 1.6.1, Interna.
 \end{itemize}
 
 \paragraph{UC21.1 -- Dati di registrazione non validi}
@@ -1050,7 +1051,7 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item Il sistema apre la sessione e mostra la casa.
 \end{enumerate}
 \item \textbf{Estensioni:} al passo 2, credenziali errate: UC22.1.
-\item \textbf{Fonte:} Capitolato.
+\item \textbf{Fonte:} Capitolato 1.6.1.
 \end{itemize}
 
 \paragraph{UC22.1 -- Credenziali errate}
@@ -1114,7 +1115,7 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item Il sistema elimina l'account e i dati personali collegati e chiude la sessione.
 \end{enumerate}
 \item \textbf{Scenario alternativo:} al passo 2 il Membro è l'ultimo Amministratore di una casa con altri membri; il sistema chiede prima di nominare un nuovo Amministratore.
-\item \textbf{Fonte:} Capitolato (\gl{GDPR}), VE 13/11 (permanenza del dato).
+\item \textbf{Fonte:} Capitolato 1.3 (\gl{GDPR}), VE 2026-11-13 (permanenza del dato).
 \end{itemize}
 
 \begin{figure}[H]
@@ -1135,7 +1136,7 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item \textbf{UC27.2 -- Modifica:} l'Amministratore rinomina la casa o ne cambia le impostazioni.
 \item \textbf{UC27.3 -- Eliminazione:} possibile solo se alla casa non sono associati dispositivi, previa conferma.
 \end{itemize}
-\item \textbf{Fonte:} VE 21/10 (``se possibile di più case'').
+\item \textbf{Fonte:} VE 2026-10-21 (``se possibile di più case'').
 \end{itemize}
 
 \subsubsection{UC28 -- Gestione dei membri}
@@ -1150,7 +1151,7 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item \textbf{UC28.2 -- Cambio di ruolo:} l'Amministratore cambia il ruolo di un membro (Membro $\leftrightarrow$ Amministratore).
 \item \textbf{UC28.3 -- Rimozione:} il membro rimosso perde l'accesso alla casa.
 \end{itemize}
-\item \textbf{Fonte:} VE 21/10 (gestione di più utenti).
+\item \textbf{Fonte:} VE 2026-10-21 (gestione di più utenti).
 \end{itemize}
 
 \begin{figure}[H]
@@ -1165,7 +1166,7 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item \textbf{Attore primario:} Amministratore.
 \item \textbf{Postcondizioni:} l'elenco delle stanze della casa riflette la modifica.
 \item \textbf{Sottocasi:} \textbf{UC29.1 -- Creazione}; \textbf{UC29.2 -- Rinomina}; \textbf{UC29.3 -- Eliminazione} (i dispositivi della stanza restano senza stanza).
-\item \textbf{Fonte:} Capitolato (stanze nella versione completa), Interna.
+\item \textbf{Fonte:} Capitolato 1.6.2, Interna.
 \end{itemize}
 
 \subsubsection{UC30 -- Gestione dei dispositivi}
@@ -1183,7 +1184,7 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item \textbf{UC30.5 -- Dissociazione:} le credenziali del dispositivo sono revocate e il dispositivo non può più collegarsi al server.
 \item \textbf{UC30.6 -- Aggiunta:} avvia UC17.
 \end{itemize}
-\item \textbf{Fonte:} Capitolato, VE 21/10.
+\item \textbf{Fonte:} Capitolato 1.2, VE 2026-10-21.
 \end{itemize}
 
 \begin{figure}[H]
@@ -1195,16 +1196,15 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \subsubsection{UC31 -- Configurazione del provider AI}
 \begin{itemize}
 \tightlist
-\item \textbf{Attore primario:} Amministratore. \textbf{Attore secondario:} Provider AI.
-\item \textbf{Postcondizioni:} la casa (o il dispositivo) ha un \emph{provider} AI e un modello assegnati, validi dalla richiesta successiva.
+\item \textbf{Attore primario:} Amministratore. \textbf{Attore secondario:} Provider AI (nella verifica della connessione, UC31.6).
+\item \textbf{Postcondizioni:} il \emph{provider} AI è configurato e la connessione è verificata; il sistema lo usa, con il suo modello predefinito, dalla richiesta successiva.
 \item \textbf{Scenario principale:}
 \begin{enumerate}
 \tightlist
 \item L'Amministratore indica il \emph{provider}.
 \item L'Amministratore inserisce la chiave \gl{API} (UC31.3).
-\item L'Amministratore sceglie il modello (UC31.4).
 \item Il sistema verifica la connessione (UC31.6).
-\item L'Amministratore assegna il \emph{provider} alla casa o a un dispositivo (UC31.5) e salva.
+\item L'Amministratore salva la configurazione.
 \end{enumerate}
 \item \textbf{Generalizzazioni:} UC31 è specializzato da UC31.1 e UC31.2, che differiscono solo per il modo in cui l'Amministratore indica il \emph{provider} (passo 1).
 \item \textbf{Sottocasi:}
@@ -1213,14 +1213,14 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item \textbf{UC31.1 -- Scelta da elenco predefinito:} OpenAI, Anthropic, OpenRouter, DeepSeek, \gl{Ollama}.
 \item \textbf{UC31.2 -- Endpoint personalizzato:} \gl{endpoint} con URL compatibile OpenAI (ad esempio un Ollama sulla rete di casa).
 \item \textbf{UC31.3 -- Chiave API:} inserita una volta, poi mostrata solo mascherata.
-\item \textbf{UC31.4 -- Scelta del modello:} dall'elenco esposto dal \emph{provider} o inserito a mano.
-\item \textbf{UC31.5 -- Assegnazione:} \emph{provider} predefinito della casa e, se serve, \emph{provider} specifico per un dispositivo.
+\item \textbf{UC31.4 -- Scelta del modello:} l'Amministratore sceglie il modello di un \emph{provider} configurato, dall'elenco esposto dal \emph{provider} o inserendolo a mano.
+\item \textbf{UC31.5 -- Assegnazione:} l'Amministratore sceglie il \emph{provider} predefinito della casa e, se serve, un \emph{provider} specifico per un dispositivo.
 \item \textbf{UC31.6 -- Verifica della connessione:} il sistema prova una richiesta minima e mostra l'esito.
-\item \textbf{UC31.8 -- Più provider configurati:} obiettivo a sé dell'Amministratore, che mantiene più \emph{provider} configurati insieme e cambia quello in uso senza riavviare il sistema.
+\item \textbf{UC31.8 -- Più provider configurati:} l'Amministratore mantiene più \emph{provider} configurati insieme e cambia quello in uso senza riavviare il sistema.
 \end{itemize}
-\item \textbf{Inclusioni:} UC31.3 (passo 2), UC31.4 (passo 3), UC31.6 (passo 4), UC31.5 (passo 5).
-\item \textbf{Estensioni:} al passo 4, verifica non riuscita: UC31.7.
-\item \textbf{Fonte:} Capitolato (MVP: \emph{provider} configurabile; versione completa: più \emph{provider} commutabili), VE 21/10, VE 13/11 (modello configurabile per contenere i costi).
+\item \textbf{Inclusioni:} UC31.3 (passo 2), UC31.6 (passo 3). UC31.4, UC31.5 e UC31.8 non sono inclusi: sono obiettivi a sé dell'Amministratore su un \emph{provider} già configurato.
+\item \textbf{Estensioni:} al passo 3, verifica non riuscita: UC31.7.
+\item \textbf{Fonte:} Capitolato 1.6.1 (\emph{provider} configurabile), 1.6.2 (più \emph{provider} commutabili), VE 2026-10-21, VE 2026-11-13 (modello configurabile per contenere i costi).
 \end{itemize}
 
 \paragraph{UC31.7 -- Verifica del provider non riuscita}
@@ -1229,8 +1229,8 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item \textbf{Attore primario:} Amministratore.
 \item \textbf{Precondizioni:} la richiesta di prova al \emph{provider} fallisce (indirizzo non raggiungibile, chiave non valida, modello inesistente, tempo scaduto).
 \item \textbf{Postcondizioni:} la configurazione precedente resta in uso; la web app mostra il motivo dell'errore.
-\item \textbf{Scenario principale:} il sistema mostra il motivo del fallimento e chiede all'Amministratore se correggere i dati o salvare comunque la configurazione senza assegnarla.
-\item \textbf{Estende:} UC31, al passo 4.
+\item \textbf{Scenario principale:} il sistema mostra il motivo del fallimento e chiede all'Amministratore se correggere i dati o salvare comunque la configurazione senza metterla in uso.
+\item \textbf{Estende:} UC31, al passo 3.
 \item \textbf{Fonte:} Interna.
 \end{itemize}
 
@@ -1271,10 +1271,10 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item \textbf{UC34.4 -- Configurazione dei parametri:} ad esempio città predefinita per il meteo, chiave di un servizio.
 \item \textbf{UC34.5 -- Abilitazione per dispositivo.}
 \item \textbf{UC34.6 -- Rimozione.}
-\item \textbf{UC34.7 -- Autorizzazione esterna:} la \emph{skill} reindirizza a un sito esterno e riceve una \gl{callback} (predisposizione per l'IoT, VE 21/10).
+\item \textbf{UC34.7 -- Autorizzazione esterna:} la \emph{skill} reindirizza a un sito esterno e riceve una \gl{callback} (predisposizione per l'IoT, VE 2026-10-21).
 \end{itemize}
 \item \textbf{Estensioni:} in UC34.2, file non valido: UC34.3.
-\item \textbf{Fonte:} Capitolato, VE 21/10.
+\item \textbf{Fonte:} Capitolato 1.6.2, VE 2026-10-21.
 \end{itemize}
 
 \paragraph{UC34.3 -- Formato della skill non valido}
@@ -1301,7 +1301,7 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item \textbf{UC35.3 -- Rimozione.}
 \end{itemize}
 \item \textbf{Estensioni:} server non raggiungibile: UC35.4.
-\item \textbf{Fonte:} Capitolato.
+\item \textbf{Fonte:} Capitolato 1.6.2.
 \end{itemize}
 
 \paragraph{UC35.4 -- Server MCP non raggiungibile}
@@ -1321,7 +1321,7 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item \textbf{Attore primario:} Amministratore.
 \item \textbf{Postcondizioni:} il testo di contesto del dispositivo è aggiornato o cancellato e vale dalla richiesta successiva.
 \item \textbf{Scenario principale:} l'Amministratore apre il contesto (testo Markdown) di un dispositivo, lo modifica o lo cancella e salva.
-\item \textbf{Fonte:} VE 13/11.
+\item \textbf{Fonte:} VE 2026-11-13.
 \end{itemize}
 
 \subsubsection{UC37 -- Cronologia delle conversazioni}
@@ -1332,7 +1332,7 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item \textbf{Postcondizioni:} le trascrizioni scelte sono state consultate o cancellate.
 \item \textbf{Scenario principale:} il Membro consulta le trascrizioni recenti di un dispositivo e può cancellarle singolarmente o tutte.
 \item \textbf{Scenario alternativo:} l'Amministratore disattiva la conservazione o ne cambia la durata massima.
-\item \textbf{Fonte:} VE 13/11 (indagine sulla permanenza del dato), Capitolato (GDPR). Da confermare con Uranion.
+\item \textbf{Fonte:} VE 2026-11-13 (indagine sulla permanenza del dato), Capitolato 1.3 (GDPR). Da confermare con Uranion.
 \end{itemize}
 
 \subsubsection{UC38 -- Gestione degli aggiornamenti del firmware}
@@ -1342,7 +1342,7 @@ Salvo diversa indicazione, nei casi d'uso di questa sezione la precondizione com
 \item \textbf{Postcondizioni:} l'aggiornamento è avviato, oppure è cambiata l'impostazione degli aggiornamenti automatici.
 \item \textbf{Scenario principale:} l'Amministratore vede la versione installata su ogni dispositivo e quella disponibile e avvia l'aggiornamento (UC20).
 \item \textbf{Scenario alternativo:} l'Amministratore attiva o disattiva gli aggiornamenti automatici.
-\item \textbf{Fonte:} Capitolato.
+\item \textbf{Fonte:} Capitolato 1.6.2.
 \end{itemize}
 
 \subsection{Priorità e fasi dei casi d'uso}\label{sec:fasi}
@@ -1352,9 +1352,9 @@ La tabella riporta, per ogni caso d'uso, la priorità e la fase in cui il gruppo
 \begin{center}
 \begin{tabularx}{0.75\linewidth}{X>{\centering\arraybackslash}p{1.4cm}>{\centering\arraybackslash}p{1.4cm}>{\centering\arraybackslash}p{1.4cm}>{\centering\arraybackslash}p{1.4cm}}
 \rowcolor{bfblue}\thc{Fase} & \thc{Obb} & \thc{Des} & \thc{Opz} & \thc{Totale} \\
-PoC & 20 & 6 & 0 & \textbf{26} \rl
+PoC & 21 & 5 & 0 & \textbf{26} \rl
 MVP & 28 & 33 & 3 & \textbf{64} \rl
-\textbf{Totale} & \textbf{48} & \textbf{39} & \textbf{3} & \textbf{90} \rl
+\textbf{Totale} & \textbf{49} & \textbf{38} & \textbf{3} & \textbf{90} \rl
 \end{tabularx}
 \end{center}
 
@@ -1434,7 +1434,7 @@ I casi d'uso sono 90: 38 principali e 52 sottocasi. Nel \emph{PoC} ci sono 14 ca
 \hspace{1em}UC31.3 & Chiave API & Obb & PoC \rl
 \hspace{1em}UC31.4 & Scelta del modello & Obb & MVP \rl
 \hspace{1em}UC31.5 & Assegnazione & Des & MVP \rl
-\hspace{1em}UC31.6 & Verifica della connessione & Des & PoC \rl
+\hspace{1em}UC31.6 & Verifica della connessione & Obb & PoC \rl
 \hspace{1em}UC31.7 & Verifica del provider non riuscita & Des & PoC \rl
 \hspace{1em}UC31.8 & Più provider configurati & Des & MVP \rl
 \textbf{UC32} & \textbf{Configurazione di voce e lingua} & Obb & MVP \rl
@@ -1461,9 +1461,9 @@ Note sulla divisione:
 \begin{itemize}
 \tightlist
 \item \textbf{UC9.} UC9.1 (volume con i tasti) è nel \emph{PoC} solo se il gruppo salda i tasti, altrimenti passa all'\emph{MVP}. Per questo UC9 principale è nell'\emph{MVP}; se i tasti vengono saldati, UC9 passa nel \emph{PoC}.
-\item \textbf{UC16 e UC17.} UC16 è nel \emph{PoC} ma include UC17 (aggiunta del dispositivo alla casa, passo 6), che è nell'\emph{MVP}. Nel \emph{PoC} il passo 6 si salta, oppure UC17 va anticipato insieme agli account (UC21, UC22, UC24).
+\item \textbf{UC16 e UC17.} UC16 (\emph{PoC}) termina con il dispositivo connesso al server e non include l'aggiunta a una casa, che è un caso d'uso separato (UC17, \emph{MVP}). Nel \emph{PoC}, con un solo account, il dispositivo connesso si usa senza aggiungerlo a una casa.
 \item \textbf{\emph{Skill}.} Le \emph{skill} sono un punto centrale del prodotto per \emph{Uranion}: la loro gestione dalla web app (UC34) e i requisiti che le riguardano sono obbligatori, ma restano nell'\emph{MVP}.
-\item \textbf{UC31.} Nel \emph{PoC} è previsto un solo \emph{provider} fisso; la scelta da elenco, l'\emph{endpoint} personalizzato, la scelta del modello, l'assegnazione e più \emph{provider} insieme (UC31.1, UC31.2, UC31.4, UC31.5, UC31.8) sono nell'\emph{MVP}.
+\item \textbf{UC31.} Nel \emph{PoC} è previsto un solo \emph{provider} fisso: UC31 include solo la chiave API e la verifica della connessione (UC31.3, UC31.6), entrambe nel \emph{PoC}; la scelta da elenco, l'\emph{endpoint} personalizzato, la scelta del modello, l'assegnazione e più \emph{provider} insieme (UC31.1, UC31.2, UC31.4, UC31.5, UC31.8) sono nell'\emph{MVP}.
 \item \textbf{Sottocasi di UC14, UC21 e UC22.} Seguono il loro caso principale.
 \end{itemize}
 
@@ -1490,31 +1490,31 @@ Legenda della colonna \textbf{Comp.}: D = dispositivo (\emph{firmware}), H = \em
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RF-1-Obb & Il dispositivo deve riconoscere la \emph{wake word} in locale, in modo continuo, senza inviare audio all'esterno. & Capitolato, VE 21/10, UC1.1 & D & T \rl
-RF-2-Des & L'utente deve poter attivare l'ascolto premendo un pulsante (\emph{push-to-talk}). & Capitolato, UC1.2 & D, H & D \rl
+RF-1-Obb & Il dispositivo deve riconoscere la \emph{wake word} in locale, in modo continuo, senza inviare audio all'esterno. & Capitolato 1.6.1, VE 2026-10-21, UC1.1 & D & T \rl
+RF-2-Des & L'utente deve poter attivare l'ascolto premendo un pulsante (\emph{push-to-talk}). & Capitolato 1.6.1, UC1.2 & D, H & D \rl
 RF-3-Obb & All'attivazione il dispositivo deve emettere un suono breve e mostrare lo stato ``in ascolto'' sui LED. & UC1 & D & D \rl
-RF-4-Obb & Dopo l'attivazione il dispositivo deve acquisire l'audio della richiesta dai microfoni. & Capitolato, UC2.1 & D & T \rl
-RF-5-Obb & Il dispositivo deve inviare l'audio al server in \emph{streaming}, a frame di durata fissa, solo dopo l'attivazione. & Capitolato, VE 21/10, UC2 & D, S & T \rl
-RF-6-Obb & Il protocollo tra dispositivo e server deve distinguere i dati audio dai messaggi di controllo (inizio sessione, fine ascolto, annullamento, fine risposta, stato, comandi LED). & VE 13/11, UC2, UC5 & D, S & T \rl
-RF-7-Obb & Il dispositivo deve mantenere sempre aperta una connessione \gl{WebSocket} bidirezionale con il server, usata anche quando il dispositivo è inattivo per ricevere comandi e avvisi (ad esempio un nuovo \emph{firmware}). & VE 13/11, Interna & D, S & T \rl
+RF-4-Obb & Dopo l'attivazione il dispositivo deve acquisire l'audio della richiesta dai microfoni. & Capitolato 1.6.1, UC2.1 & D & T \rl
+RF-5-Obb & Il dispositivo deve inviare l'audio al server in \emph{streaming}, a frame di durata fissa, solo dopo l'attivazione. & Capitolato 1.6.1, VE 2026-10-21, UC2 & D, S & T \rl
+RF-6-Obb & Il protocollo tra dispositivo e server deve distinguere i dati audio dai messaggi di controllo (inizio sessione, fine ascolto, annullamento, fine risposta, stato, comandi LED). & VE 2026-11-13, UC2, UC5 & D, S & T \rl
+RF-7-Obb & Il dispositivo deve mantenere sempre aperta una connessione \gl{WebSocket} bidirezionale con il server, usata anche quando il dispositivo è inattivo per ricevere comandi e avvisi (ad esempio un nuovo \emph{firmware}). & VE 2026-11-13, Interna & D, S & T \rl
 RF-8-Obb & Il server deve rilevare la fine della richiesta in base al silenzio e alla durata massima. & UC2.1, Interna & S & T \rl
-RF-9-Obb & Il server deve trascrivere l'audio della richiesta in testo (STT). & Capitolato, UC2 & S & T \rl
-RF-10-Obb & Il server deve inviare la trascrizione al \emph{provider} AI configurato per il dispositivo, insieme al prompt di sistema. & Capitolato, UC2 & S & T \rl
-RF-11-Obb & Il server deve convertire la risposta del modello in audio (TTS). & Capitolato, UC2 & S & T \rl
+RF-9-Obb & Il server deve trascrivere l'audio della richiesta in testo (STT). & Capitolato 1.6.1, UC2 & S & T \rl
+RF-10-Obb & Il server deve inviare la trascrizione al \emph{provider} AI configurato per il dispositivo, insieme al prompt di sistema. & Capitolato 1.6.1, UC2 & S & T \rl
+RF-11-Obb & Il server deve convertire la risposta del modello in audio (TTS). & Capitolato 1.6.1, UC2 & S & T \rl
 RF-12-Obb & Il server deve inviare l'audio della risposta in \emph{streaming}, iniziando prima che la risposta del modello sia completa. & UC2.2, Interna & S & T \rl
-RF-13-Obb & Il dispositivo deve riprodurre l'audio della risposta mostrando lo stato ``risposta'' sui LED. & Capitolato, UC2 & D & D \rl
-RF-14-Obb & Se l'utente non inizia a parlare entro il tempo PAR-5, il sistema deve chiudere la sessione senza contattare il \emph{provider}. & UC3 & S & T \rl
+RF-13-Obb & Il dispositivo deve riprodurre l'audio della risposta mostrando lo stato ``risposta'' sui LED. & Capitolato 1.6.1, UC2 & D & D \rl
+RF-14-Obb & Se l'utente non inizia a parlare entro il tempo PAR-05, il sistema deve chiudere la sessione senza contattare il \emph{provider}. & UC3 & S & T \rl
 RF-15-Obb & Se la trascrizione è vuota o non valida, il dispositivo deve riprodurre un messaggio di mancata comprensione. & UC4 & S & T \rl
 RF-16-Obb & Se il \emph{provider}, l'STT o il TTS falliscono o superano il tempo massimo, il dispositivo deve riprodurre un messaggio vocale di errore. & UC7 & S, D & T \rl
 RF-17-Obb & Se il server non è raggiungibile, il dispositivo deve segnalarlo con i LED e con un suono memorizzato sul dispositivo. & UC7 & D & T \rl
 RF-18-Des & Il server deve mantenere il contesto della conversazione tra richieste ravvicinate dello stesso dispositivo (dialogo multi-turno). & UC2, Interna & S & T \rl
-RF-20-Obb & Durante la riproduzione il dispositivo deve continuare a riconoscere in locale la \emph{wake word} e, se la riconosce, fermare subito l'audio; non è prevista una parola ``stop'' separata. & VE 13/11, UC5 & D & T \rl
-RF-21-Obb & Ricevuto l'annullamento, il server deve interrompere la generazione del modello e la sintesi e scartare l'audio residuo. & VE 13/11, UC5 & S & T \rl
-RF-22-Des & Una nuova \emph{wake word} durante l'elaborazione o la risposta deve annullare la richiesta in corso e avviarne una nuova. & VE 13/11, UC6 & D, S & T \rl
-RF-23-Des & Il dispositivo non deve attivarsi né interrompersi a causa della propria voce (cancellazione dell'eco). & VE 21/10, VE 13/11 & D, H & T \rl
-RF-24-Obb & Il server deve applicare il tempo massimo PAR-13 a ogni chiamata verso \emph{provider}, STT e TTS. & UC7 & S & T \rl
+RF-20-Obb & Durante la riproduzione il dispositivo deve continuare a riconoscere in locale la \emph{wake word} e, se la riconosce, fermare subito l'audio; non è prevista una parola ``stop'' separata. & VE 2026-11-13, UC5 & D & T \rl
+RF-21-Obb & Ricevuto l'annullamento, il server deve interrompere la generazione del modello e la sintesi e scartare l'audio residuo. & VE 2026-11-13, UC5 & S & T \rl
+RF-22-Des & Una nuova \emph{wake word} durante l'elaborazione o la risposta deve annullare la richiesta in corso e avviarne una nuova. & VE 2026-11-13, UC6 & D, S & T \rl
+RF-23-Des & Il dispositivo non deve attivarsi né interrompersi a causa della propria voce (cancellazione dell'eco). & VE 2026-10-21, VE 2026-11-13 & D, H & T \rl
+RF-24-Obb & Il server deve applicare il tempo massimo PAR-13 a ogni chiamata verso \emph{provider}, STT, TTS, \emph{skill} e strumenti MCP. & UC7, UC10.1, UC12 & S & T \rl
 RF-25-Obb & Il prompt di sistema deve chiedere al modello risposte adatte alla voce: brevi, senza formattazione, nella lingua configurata. & Interna & S & T \rl
-RF-26-Obb & I LED devono indicare in modo distinguibile almeno questi stati: da configurare, connessione, inattivo, in ascolto, elaborazione, risposta, muto, errore, non connesso, aggiornamento, chiamata. & Capitolato, UC1, UC8, UC16 & D, H & D \rl
+RF-26-Obb & I LED devono indicare in modo distinguibile almeno questi stati: da configurare, connessione, inattivo, in ascolto, elaborazione, risposta, muto, errore, non connesso, aggiornamento, chiamata. & Capitolato 1.6.1, UC1, UC8, UC16 & D, H & D \rl
 RF-27-Obb & Il dispositivo deve avere un comando fisico per disattivare e riattivare i microfoni. & Interna, UC8 & D, H & D \rl
 RF-28-Obb & In mute il dispositivo non deve acquisire né inviare audio, \emph{wake word} compresa, e deve mostrare un LED dedicato. & UC8 & D & T \rl
 RF-29-Des & Il pulsante azione deve permettere di interrompere la risposta, attivare l'ascolto e chiudere una chiamata. & UC1.2, UC5, UC14.3 & D, H & D \rl
@@ -1531,12 +1531,12 @@ RF-33-Des & L'utente deve poter regolare il volume a voce. & UC9.2 & D, S & D \r
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RF-40-Obb & Al primo avvio, o dopo un ripristino, il dispositivo deve entrare in modalità configurazione e segnalarlo con i LED. & Capitolato, VE 21/10, UC16 & D & D \rl
-RF-41-Obb & In modalità configurazione il dispositivo deve creare una propria rete Wi-Fi temporanea; collegandosi a questa rete da un telefono o da un PC, senza installare \emph{software}, l'utente deve trovare una pagina di configurazione (\emph{captive portal}) in cui inserire rete e password del Wi-Fi di casa. & VE 21/10, UC16 & D & D \rl
+RF-40-Obb & Al primo avvio, o dopo un ripristino, il dispositivo deve entrare in modalità configurazione e segnalarlo con i LED. & Capitolato 1.6.1, VE 2026-10-21, UC16 & D & D \rl
+RF-41-Obb & In modalità configurazione il dispositivo deve creare una propria rete Wi-Fi temporanea; collegandosi a questa rete da un telefono o da un PC, senza installare \emph{software}, l'utente deve trovare una pagina di configurazione (\emph{captive portal}) in cui inserire rete e password del Wi-Fi di casa. & VE 2026-10-21, UC16 & D & D \rl
 RF-42-Obb & L'utente deve poter indicare l'indirizzo del server a cui collegare il dispositivo. & UC16, Interna (\emph{self-hosted}) & D & T \rl
 RF-43-Obb & Un dispositivo connesso al server e non ancora aggiunto a una casa deve comparire nella web app, e l'Amministratore deve poterlo aggiungere a una delle sue case o rifiutarlo. & UC17, UC30.6 & W, S & T \rl
-RF-44-Obb & Il server deve assegnare al dispositivo aggiunto una credenziale propria; il dispositivo deve conservarla in memoria non volatile e usarla per autenticarsi a ogni connessione, anche dopo un'interruzione di corrente. & Capitolato, UC17 & S, D & T \rl
-RF-45-Obb & Se rete o password sono errate, il dispositivo deve segnalarlo e tornare in modalità configurazione. & VE 21/10, UC16.1 & D & D \rl
+RF-44-Obb & Il server deve assegnare al dispositivo aggiunto una credenziale propria; il dispositivo deve conservarla in memoria non volatile e usarla per autenticarsi a ogni connessione, anche dopo un'interruzione di corrente. & Capitolato 1.6.2, UC17 & S, D & T \rl
+RF-45-Obb & Se rete o password sono errate, il dispositivo deve segnalarlo e tornare in modalità configurazione. & VE 2026-10-21, UC16.1 & D & D \rl
 RF-46-Des & L'utente deve poter cambiare la rete Wi-Fi senza ripetere l'associazione. & UC18 & D & D \rl
 RF-47-Des & Il dispositivo deve offrire un ripristino di fabbrica che cancella rete e credenziali. & UC19 & D & D \rl
 RF-48-Obb & Se la connessione si interrompe, il dispositivo deve riconnettersi da solo, con attese crescenti tra i tentativi. & Interna & D & T \rl
@@ -1550,11 +1550,11 @@ RF-49-Obb & Il dispositivo deve comunicare al server il proprio stato e la versi
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RF-50-Des & Il server deve rendere disponibili le nuove versioni del \emph{firmware}. & Capitolato, UC20 & S & T \rl
-RF-51-Des & Quando è disponibile una nuova versione del \emph{firmware}, il server deve avvisare subito i dispositivi connessi, sulla connessione sempre aperta (RF-7). & Capitolato, UC20 & S, D & T \rl
-RF-52-Des & Il dispositivo deve verificare la firma dell'immagine prima di installarla. & Capitolato, UC20 & D & T \rl
+RF-50-Des & Il server deve rendere disponibili le nuove versioni del \emph{firmware}. & Capitolato 1.6.2, UC20 & S & T \rl
+RF-51-Des & Quando è disponibile una nuova versione del \emph{firmware}, il server deve avvisare subito i dispositivi connessi, sulla connessione sempre aperta (RF-7). & Capitolato 1.6.2, UC20 & S, D & T \rl
+RF-52-Des & Il dispositivo deve verificare la firma dell'immagine prima di installarla. & Capitolato 1.6.2, UC20 & D & T \rl
 RF-53-Des & L'installazione deve avvenire solo quando il dispositivo è inattivo. & UC20 & D & T \rl
-RF-54-Des & Se la nuova versione non si avvia correttamente, il dispositivo deve tornare da solo alla precedente. & Capitolato, UC20.1 & D & T \rl
+RF-54-Des & Se la nuova versione non si avvia correttamente, il dispositivo deve tornare da solo alla precedente. & Capitolato 1.6.2, UC20.1 & D & T \rl
 RF-55-Des & La web app deve mostrare la versione installata e quella disponibile e permettere di avviare l'aggiornamento. & UC38 & W, S & T \rl
 \end{longtable}
 
@@ -1565,15 +1565,15 @@ RF-55-Des & La web app deve mostrare la versione installata e quella disponibile
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RF-60-Des & Se più dispositivi della stessa casa sentono la stessa richiesta, il sistema deve eseguirla una sola volta, dando la precedenza al primo che la intercetta. & VE 21/10 & S & T \rl
-RF-61-Des & Un utente deve poter avviare a voce una chiamata in tempo reale verso un altro dispositivo della casa, indicandone il nome o la stanza. & VE 21/10, Capitolato, UC14.1 & S, D & D \rl
-RF-62-Des & Il dispositivo chiamato deve segnalare la chiamata con un suono e con i LED e aprire subito l'audio nei due sensi. & VE 21/10, UC14.2 & D & D \rl
-RF-63-Des & Durante la chiamata il server deve inoltrare l'audio tra i due dispositivi in tempo reale. & VE 21/10, UC14 & S & D \rl
+RF-60-Des & Se più dispositivi della stessa casa sentono la stessa richiesta, il sistema deve eseguirla una sola volta, dando la precedenza al primo che la intercetta. & VE 2026-10-21 & S & T \rl
+RF-61-Des & Un utente deve poter avviare a voce una chiamata in tempo reale verso un altro dispositivo della casa, indicandone il nome o la stanza. & VE 2026-10-21, Capitolato 1.6.2, UC14.1 & S, D & D \rl
+RF-62-Des & Il dispositivo chiamato deve segnalare la chiamata con un suono e con i LED e aprire subito l'audio nei due sensi. & VE 2026-10-21, UC14.2 & D & D \rl
+RF-63-Des & Durante la chiamata il server deve inoltrare l'audio tra i due dispositivi in tempo reale. & VE 2026-10-21, UC14 & S & D \rl
 RF-64-Des & Ciascun utente deve poter chiudere la chiamata a voce o con il pulsante. & UC14.3 & D & D \rl
 RF-65-Des & Se il dispositivo richiesto non esiste o non è connesso, il sistema deve avvisare a voce. & UC14.4 & S & T \rl
-RF-66-Des & Un utente deve poter registrare un messaggio vocale destinato a un altro dispositivo, che lo riproduce. & VE 21/10, UC15 & S, D & D \rl
-RF-67-Opz & Un utente deve poter inviare un annuncio a tutti i dispositivi della casa. & Capitolato & S, D & D \rl
-RF-68-Opz & Più dispositivi devono poter riprodurre lo stesso audio in modo sincronizzato. & Capitolato & S, D & D \rl
+RF-66-Des & Un utente deve poter registrare un messaggio vocale destinato a un altro dispositivo, che lo riproduce. & VE 2026-10-21, UC15 & S, D & D \rl
+RF-67-Opz & Un utente deve poter inviare un annuncio a tutti i dispositivi della casa. & Capitolato 1.6.2 & S, D & D \rl
+RF-68-Opz & Più dispositivi devono poter riprodurre lo stesso audio in modo sincronizzato. & Capitolato 1.6.2 & S, D & D \rl
 \end{longtable}
 
 \subsubsection{Conversazione, contesto e strumenti}
@@ -1583,11 +1583,11 @@ RF-68-Opz & Più dispositivi devono poter riprodurre lo stesso audio in modo sin
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RF-70-Des & Il server deve includere nel prompt il testo di contesto associato al dispositivo. & VE 13/11, UC36 & S & T \rl
-RF-71-Des & Il contesto deve essere memorizzato sul server come testo Markdown, non presso il \emph{provider}. & VE 13/11 & S & T \rl
-RF-72-Opz & Una \emph{skill} di sistema deve permettere di aggiungere informazioni al contesto a voce; a voce non si possono modificare né cancellare le parti già presenti, che gestisce solo l'Amministratore dalla web app. & VE 13/11, UC13 & S & T \rl
-RF-73-Obb & Il server deve dichiarare al modello gli strumenti disponibili (\emph{skill} abilitate e strumenti MCP). & Capitolato, UC10, UC12 & S & T \rl
-RF-74-Obb & Il server deve eseguire le \emph{tool call} richieste dal modello e restituirgli il risultato. & Capitolato, UC10, UC11 & S & T \rl
+RF-70-Des & Il server deve includere nel prompt il testo di contesto associato al dispositivo. & VE 2026-11-13, UC36 & S & T \rl
+RF-71-Des & Il contesto deve essere memorizzato sul server come testo Markdown, non presso il \emph{provider}. & VE 2026-11-13 & S & T \rl
+RF-72-Opz & Una \emph{skill} di sistema deve permettere di aggiungere informazioni al contesto a voce; a voce non si possono modificare né cancellare le parti già presenti, che gestisce solo l'Amministratore dalla web app. & VE 2026-11-13, UC13 & S & T \rl
+RF-73-Obb & Il server deve dichiarare al modello gli strumenti disponibili (\emph{skill} abilitate e strumenti MCP). & Capitolato 1.6.2, UC10, UC12 & S & T \rl
+RF-74-Obb & Il server deve eseguire le \emph{tool call} richieste dal modello e restituirgli il risultato. & Capitolato 1.6.2, UC10, UC11 & S & T \rl
 RF-75-Des & Il ciclo delle \emph{tool call} deve fermarsi al numero massimo di passi PAR-18 e alla durata massima PAR-19. & UC11, Interna & S & T \rl
 RF-76-Obb & Se uno strumento fallisce, l'utente deve ricevere un messaggio vocale comprensibile. & UC10.1, UC12 & S & T \rl
 RF-77-Obb & Il sistema deve rispondere nella lingua configurata per la casa o per il dispositivo. & UC32 & S & T \rl
@@ -1600,15 +1600,15 @@ RF-77-Obb & Il sistema deve rispondere nella lingua configurata per la casa o pe
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RF-80-Obb & Un utente non autenticato deve potersi registrare con nome, email e password. & Capitolato, UC21 & W, S & T \rl
+RF-80-Obb & Un utente non autenticato deve potersi registrare con nome, email e password. & Capitolato 1.6.1, UC21 & W, S & T \rl
 RF-81-Obb & Il sistema deve verificare il formato dell'email e che la password sia lunga almeno PAR-20, indicando il campo errato. & UC21.1 & W, S & T \rl
 RF-82-Obb & Il sistema deve rifiutare la registrazione con un'email già usata. & UC21.2 & S & T \rl
-RF-83-Obb & L'utente deve potersi autenticare con email e password. & Capitolato, UC22 & W, S & T \rl
+RF-83-Obb & L'utente deve potersi autenticare con email e password. & Capitolato 1.6.1, UC22 & W, S & T \rl
 RF-84-Obb & In caso di credenziali errate il sistema deve mostrare un messaggio generico, senza indicare quale dato è sbagliato. & UC22.1 & W, S & T \rl
 RF-85-Obb & L'utente autenticato deve poter terminare la sessione. & UC24 & W, S & T \rl
-RF-86-Des & L'utente deve poter recuperare l'accesso se dimentica la password, con un collegamento valido al massimo per PAR-22. & UC23 & W, S & T \rl
+RF-86-Des & L'utente deve poter recuperare l'accesso se dimentica la password, con un collegamento valido al massimo per PAR-22; se l'invio delle \emph{email} non è configurato, l'Amministratore deve poter reimpostare la password da riga di comando sul server. & UC23 & W, S & T \rl
 RF-87-Des & L'utente deve poter modificare nome, email e password. & UC25 & W, S & T \rl
-RF-88-Obb & L'utente deve poter eliminare il proprio account e i dati personali collegati. & Capitolato (GDPR), UC26 & W, S & T \rl
+RF-88-Obb & L'utente deve poter eliminare il proprio account e i dati personali collegati. & Capitolato 1.3 (GDPR), UC26 & W, S & T \rl
 RF-89-Des & Dopo PAR-21 accessi falliti consecutivi il sistema deve rallentare i tentativi. & UC22.1 & S & T \rl
 \end{longtable}
 
@@ -1620,12 +1620,12 @@ RF-89-Des & Dopo PAR-21 accessi falliti consecutivi il sistema deve rallentare i
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
 RF-90-Obb & Alla registrazione il sistema deve creare una casa predefinita di cui l'utente è Amministratore. & UC21 & S & T \rl
-RF-91-Des & L'Amministratore deve poter creare altre case. & VE 21/10, UC27.1 & W, S & T \rl
+RF-91-Des & L'Amministratore deve poter creare altre case. & VE 2026-10-21, UC27.1 & W, S & T \rl
 RF-92-Des & L'Amministratore deve poter rinominare ed eliminare una casa senza dispositivi. & UC27.2, UC27.3 & W, S & T \rl
-RF-93-Des & L'Amministratore deve poter invitare altri utenti nella casa. & VE 21/10, UC28.1 & W, S & T \rl
-RF-94-Des & Ogni membro deve avere un ruolo (Amministratore o Membro) modificabile dall'Amministratore. & VE 21/10, UC28.2 & W, S & T \rl
+RF-93-Des & L'Amministratore deve poter invitare altri utenti nella casa. & VE 2026-10-21, UC28.1 & W, S & T \rl
+RF-94-Des & Ogni membro deve avere un ruolo (Amministratore o Membro) modificabile dall'Amministratore. & VE 2026-10-21, UC28.2 & W, S & T \rl
 RF-95-Des & L'Amministratore deve poter rimuovere un membro dalla casa. & UC28.3 & W, S & T \rl
-RF-96-Des & L'Amministratore deve poter creare, rinominare ed eliminare stanze. & Capitolato, UC29.1, UC29.2, UC29.3 & W, S & T \rl
+RF-96-Des & L'Amministratore deve poter creare, rinominare ed eliminare stanze. & Capitolato 1.6.2, UC29.1, UC29.2, UC29.3 & W, S & T \rl
 RF-97-Des & Un dispositivo deve appartenere al più a una stanza. & UC30.4 & S & T \rl
 RF-98-Des & Un Membro deve poter vedere i dispositivi della casa senza modificarne la configurazione. & UC30 & W, S & T \rl
 RF-99-Des & Una casa non deve restare senza Amministratore. & UC26, UC28 & S & T \rl
@@ -1638,16 +1638,16 @@ RF-99-Des & Una casa non deve restare senza Amministratore. & UC26, UC28 & S & T
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RF-100-Obb & L'Amministratore deve poter configurare almeno un \emph{provider} AI. & Capitolato, UC31 & W, S & T \rl
-RF-101-Obb & Il sistema deve supportare i \emph{provider} con API compatibili OpenAI (OpenAI, Ollama, DeepSeek, OpenRouter). & VE 21/10, UC31.1 & S & T \rl
-RF-102-Obb & L'Amministratore deve poter indicare un \emph{endpoint} personalizzato compatibile OpenAI. & VE 21/10, UC31.2 & W, S & T \rl
-RF-103-Obb & L'Amministratore deve poter scegliere il modello da usare. & VE 13/11, UC31.4 & W, S & T \rl
-RF-104-Des & Il sistema deve verificare la connessione al \emph{provider} e mostrarne l'esito. & UC31.6, UC31.7 & W, S & T \rl
-RF-105-Des & Devono poter coesistere più \emph{provider} configurati, commutabili senza riavviare il server. & Capitolato, UC31.8 & S & T \rl
-RF-106-Des & L'Amministratore deve poter assegnare un \emph{provider} specifico a un singolo dispositivo. & Capitolato, UC31.5 & W, S & T \rl
-RF-107-Des & Il \emph{provider} predefinito deve poter essere impostato per casa (o per utente). & Capitolato, UC31.5 & W, S & T \rl
-RF-108-Des & Il sistema deve funzionare con un modello eseguito in locale (ad esempio Ollama). & Capitolato, VE 21/10 & S & D \rl
-RF-109-Des & Le \emph{tool call} devono funzionare almeno con i modelli di OpenAI e di Anthropic. & VE 21/10 & S & D \rl
+RF-100-Obb & L'Amministratore deve poter configurare almeno un \emph{provider} AI. & Capitolato 1.6.1, UC31 & W, S & T \rl
+RF-101-Obb & Il sistema deve supportare i \emph{provider} con API compatibili OpenAI (OpenAI, Ollama, DeepSeek, OpenRouter). & VE 2026-10-21, UC31.1 & S & T \rl
+RF-102-Obb & L'Amministratore deve poter indicare un \emph{endpoint} personalizzato compatibile OpenAI. & VE 2026-10-21, UC31.2 & W, S & T \rl
+RF-103-Obb & L'Amministratore deve poter scegliere il modello da usare. & VE 2026-11-13, UC31.4 & W, S & T \rl
+RF-104-Obb & Il sistema deve verificare la connessione al \emph{provider} e mostrarne l'esito. & UC31.6, UC31.7 & W, S & T \rl
+RF-105-Des & Devono poter coesistere più \emph{provider} configurati, commutabili senza riavviare il server. & Capitolato 1.6.2, UC31.8 & S & T \rl
+RF-106-Des & L'Amministratore deve poter assegnare un \emph{provider} specifico a un singolo dispositivo. & Capitolato 1.6.2, UC31.5 & W, S & T \rl
+RF-107-Des & Il \emph{provider} predefinito deve poter essere impostato per casa (o per utente). & Capitolato 1.6.2, UC31.5 & W, S & T \rl
+RF-108-Des & Il sistema deve funzionare con un modello eseguito in locale (ad esempio Ollama). & Capitolato 1.6.2, VE 2026-10-21 & S & D \rl
+RF-109-Des & Le \emph{tool call} devono funzionare almeno con i modelli di OpenAI e di Anthropic. & VE 2026-10-21 & S & D \rl
 RF-110-Obb & Dopo il salvataggio la chiave API non deve più essere mostrata in chiaro. & UC31.3 & W, S & T \rl
 RF-111-Obb & Una modifica della configurazione del \emph{provider} deve valere dalla richiesta successiva, senza riavviare il dispositivo. & UC31 & S & T \rl
 \end{longtable}
@@ -1662,6 +1662,7 @@ RF-111-Obb & Una modifica della configurazione del \emph{provider} deve valere d
 RF-120-Obb & Il sistema deve riconoscere e sintetizzare la lingua italiana. & Interna & S & T \rl
 RF-121-Obb & Il sistema deve riconoscere e sintetizzare la lingua inglese. & Interna & S & T \rl
 RF-122-Des & L'Amministratore deve poter scegliere la voce del TTS. & UC32 & W, S & T \rl
+RF-123-Des & Trascrizione (STT) e sintesi vocale (TTS) devono poter usare motori eseguiti in locale sul server, senza servizi esterni. & Capitolato 1.3, 1.6.2 & S & T \rl
 RF-124-Opz & La lingua deve poter essere impostata per singolo dispositivo. & UC32 & W, S & T \rl
 RF-125-Opz & L'Amministratore deve poter scegliere la \emph{wake word} da un elenco. & UC33 & W, S, D & D \rl
 \end{longtable}
@@ -1673,17 +1674,17 @@ RF-125-Opz & L'Amministratore deve poter scegliere la \emph{wake word} da un ele
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RF-130-Obb & Deve esistere un formato standard e documentato per definire una \emph{skill} (nome, descrizione, istruzioni, parametri, strumenti). & VE 21/10, Capitolato & S & T \rl
-RF-131-Obb & L'Amministratore deve poter caricare una \emph{skill} dalla web app. & VE 21/10, UC34.1, UC34.2 & W, S & T \rl
-RF-132-Obb & Il prodotto deve includere almeno una \emph{skill} funzionante che dimostri il meccanismo. & VE 21/10 & S & D \rl
-RF-133-Des & Il prodotto deve includere alcune \emph{skill} predefinite (ad esempio data e ora, meteo, ricerca su Wikipedia o sul web, comunicazione con un altro dispositivo). & VE 13/11 & S & D \rl
-RF-134-Obb & L'Amministratore deve poter abilitare e disabilitare ogni \emph{skill} per singolo dispositivo. & UC34.5 & W, S & T \rl
-RF-135-Obb & L'Amministratore deve poter configurare i parametri di una \emph{skill}. & VE 21/10, UC34.4 & W, S & T \rl
-RF-136-Obb & L'Amministratore deve poter rimuovere una \emph{skill}. & UC34.6 & W, S & T \rl
-RF-137-Obb & L'utente deve poter invocare una \emph{skill} a voce, senza comandi rigidi. & Capitolato, UC10 & S & T \rl
-RF-138-Obb & Il sistema deve validare una \emph{skill} al caricamento e indicare l'errore. & UC34.3 & S & T \rl
-RF-139-Opz & Una \emph{skill} deve poter richiedere un'autorizzazione su un sito esterno con \emph{callback}. & VE 21/10, UC34.7 & W, S & D \rl
-RF-140-Des & Il sistema deve eseguire attività multi-step (Agents) attivate a voce. & Capitolato, UC11 & S & D \rl
+RF-130-Obb & Deve esistere un formato standard e documentato per definire una \emph{skill} (nome, descrizione, istruzioni, parametri, strumenti). & VE 2026-10-21, Capitolato 1.6.2 & S & T \rl
+RF-131-Obb & L'Amministratore deve poter caricare una \emph{skill} dalla web app. & VE 2026-10-21, UC34.1, UC34.2 & W, S & T \rl
+RF-132-Obb & Il prodotto deve includere almeno una \emph{skill} funzionante che dimostri il meccanismo. & VE 2026-10-21 & S & D \rl
+RF-133-Des & Il prodotto deve includere alcune \emph{skill} predefinite (ad esempio data e ora, meteo, ricerca su Wikipedia o sul web, comunicazione con un altro dispositivo). & VE 2026-11-13 & S & D \rl
+RF-134-Obb & L'Amministratore deve poter abilitare e disabilitare ogni \emph{skill} per singolo dispositivo. & MM 2026-12-08, UC34.5 & W, S & T \rl
+RF-135-Obb & L'Amministratore deve poter configurare i parametri di una \emph{skill}. & VE 2026-10-21, UC34.4 & W, S & T \rl
+RF-136-Obb & L'Amministratore deve poter rimuovere una \emph{skill}. & MM 2026-12-08, UC34.6 & W, S & T \rl
+RF-137-Obb & L'utente deve poter invocare una \emph{skill} a voce, senza comandi rigidi. & Capitolato 1.6.2, UC10 & S & T \rl
+RF-138-Obb & Il sistema deve validare una \emph{skill} al caricamento e indicare l'errore. & MM 2026-12-08, UC34.3 & S & T \rl
+RF-139-Opz & Una \emph{skill} deve poter richiedere un'autorizzazione su un sito esterno con \emph{callback}. & VE 2026-10-21, UC34.7 & W, S & D \rl
+RF-140-Des & Il sistema deve eseguire attività multi-step (Agents) attivate a voce. & Capitolato 1.6.2, UC11 & S & D \rl
 RF-142-Obb & Prima di eseguire uno strumento segnato come da confermare, il sistema deve descrivere a voce l'azione e chiedere conferma; deve eseguirla solo dopo un sì e annullarla se la risposta è no o non arriva entro PAR-17. & Interna, UC10.3, UC12 & S, D & T \rl
 RF-143-Des & Se a una \emph{skill} manca un parametro necessario, il sistema deve chiederlo a voce all'utente e proseguire con il dato ricevuto. & UC10.2, Interna & S, D & D \rl
 RF-144-Obb & Una \emph{skill} deve poter segnare i propri strumenti come da confermare; per gli strumenti MCP è da confermare ogni strumento che il server MCP non dichiara di sola lettura. & Interna, UC10.3, UC12 & S & T \rl
@@ -1696,11 +1697,11 @@ RF-144-Obb & Una \emph{skill} deve poter segnare i propri strumenti come da conf
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RF-150-Obb & L'Amministratore deve poter aggiungere un server MCP indicando nome, indirizzo ed eventuale autenticazione. & Capitolato, UC35.1 & W, S & T \rl
+RF-150-Obb & L'Amministratore deve poter aggiungere un server MCP indicando nome, indirizzo ed eventuale autenticazione. & Capitolato 1.6.2, UC35.1 & W, S & T \rl
 RF-151-Obb & La web app deve mostrare gli strumenti esposti da ogni server MCP. & UC35.2 & W, S & T \rl
 RF-152-Obb & L'Amministratore deve poter scegliere quali strumenti MCP offrire al modello. & UC35.2 & W, S & T \rl
-RF-153-Obb & Gli strumenti MCP abilitati devono essere disponibili al modello durante la conversazione. & Capitolato, UC12 & S & T \rl
-RF-154-Des & Il prodotto deve dimostrare l'integrazione con almeno uno o due servizi MCP (ad esempio meteo, calendario). & Capitolato & S & D \rl
+RF-153-Obb & Gli strumenti MCP abilitati devono essere disponibili al modello durante la conversazione. & Capitolato 1.6.2, UC12 & S & T \rl
+RF-154-Des & Il prodotto deve dimostrare l'integrazione con almeno uno o due servizi MCP (ad esempio meteo, calendario). & Capitolato 1.6.2 & S & D \rl
 RF-155-Obb & Se un server MCP non è raggiungibile, la web app deve mostrarlo e i suoi strumenti non devono essere offerti al modello. & UC35.4 & W, S & T \rl
 RF-156-Obb & L'Amministratore deve poter rimuovere un server MCP. & UC35.3 & W, S & T \rl
 \end{longtable}
@@ -1712,16 +1713,16 @@ RF-156-Obb & L'Amministratore deve poter rimuovere un server MCP. & UC35.3 & W, 
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RF-160-Obb & La web app deve mostrare i dispositivi della casa con nome, stanza, stato, versione del \emph{firmware} e ultimo contatto. & Capitolato, UC30.1 & W, S & T \rl
+RF-160-Obb & La web app deve mostrare i dispositivi della casa con nome, stanza, stato, versione del \emph{firmware} e ultimo contatto. & Capitolato 1.2, UC30.1 & W, S & T \rl
 RF-161-Obb & L'Amministratore deve poter rinominare un dispositivo. & UC30.3 & W, S & T \rl
-RF-162-Des & L'Amministratore deve poter assegnare un dispositivo a una stanza. & Capitolato, UC30.4 & W, S & T \rl
+RF-162-Des & L'Amministratore deve poter assegnare un dispositivo a una stanza. & Capitolato 1.6.2, UC30.4 & W, S & T \rl
 RF-163-Obb & L'Amministratore deve poter dissociare un dispositivo, revocandone le credenziali. & UC30.5 & W, S & T \rl
 RF-164-Des & La web app deve mostrare il dettaglio della configurazione di un dispositivo. & UC30.2 & W & T \rl
-RF-165-Obb & La web app deve essere \emph{responsive} e usabile da telefono. & VE 21/10 & W & D \rl
+RF-165-Obb & La web app deve essere \emph{responsive} e usabile da telefono. & VE 2026-10-21 & W & D \rl
 RF-166-Des & La web app deve essere raggiungibile anche da fuori della rete di casa. & Interna, da confermare & W, S & T \rl
-RF-167-Des & L'Amministratore deve poter visualizzare, modificare e cancellare il contesto di un dispositivo. & VE 13/11, UC36 & W, S & T \rl
+RF-167-Des & L'Amministratore deve poter visualizzare, modificare e cancellare il contesto di un dispositivo. & VE 2026-11-13, UC36 & W, S & T \rl
 RF-168-Opz & Se la conservazione è attiva, il membro deve poter consultare la cronologia delle conversazioni. & UC37 & W, S & T \rl
-RF-169-Obb & Se il sistema conserva trascrizioni o audio, il membro deve poterli cancellare e la conservazione deve avere una durata massima configurabile. & Capitolato (GDPR), VE 13/11, UC37 & W, S & T \rl
+RF-169-Obb & Se il sistema conserva trascrizioni o audio, il membro deve poterli cancellare e la conservazione deve avere una durata massima configurabile. & Capitolato 1.3 (GDPR), VE 2026-11-13, UC37 & W, S & T \rl
 \end{longtable}
 
 \subsection{Requisiti di qualità}
@@ -1733,10 +1734,10 @@ RF-169-Obb & Se il sistema conserva trascrizioni o audio, il membro deve poterli
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RQ-6-Des & Il dispositivo deve riconoscere la \emph{wake word} e le richieste fino alla distanza PAR-15 con un rumore di fondo moderato (televisione a volume normale). & Interna & D, H & T \rl
+RQ-6-Des & Le richieste pronunciate fino alla distanza PAR-15 con un rumore di fondo moderato (televisione a volume normale) devono essere acquisite e trascritte correttamente. & Interna & D, H, S & T \rl
 RQ-8-Obb & I servizi del server devono ripartire da soli dopo un arresto anomalo. & Interna & S & T \rl
 RQ-9-Des & Il dispositivo deve poter funzionare 24 ore su 24 senza interventi; un \emph{watchdog} deve riavviarlo se si blocca. & Interna & D & T \rl
-RQ-22-Obb & Il dispositivo deve riconoscere la \emph{wake word} pronunciata fino alla distanza PAR-15 con un tasso di riconoscimento minimo e un numero massimo di attivazioni spurie per ora da concordare con \emph{Uranion}, misurati con l'insieme di registrazioni di RQ-7. & Capitolato, Interna, UC1.1 & D, H & T \rl
+RQ-22-Obb & Il dispositivo deve riconoscere la \emph{wake word} pronunciata fino alla distanza PAR-15 con un tasso di riconoscimento minimo e un numero massimo di attivazioni spurie per ora, misurati con l'insieme di registrazioni di RQ-7; le due soglie si fissano con \emph{Uranion} (questione Q7). & VE 2026-10-21, UC1.1 & D, H & T \rl
 \end{longtable}
 
 \subsubsection{Sicurezza e privacy}
@@ -1746,7 +1747,7 @@ RQ-22-Obb & Il dispositivo deve riconoscere la \emph{wake word} pronunciata fino
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RQ-14-Des & I log devono avere livelli e rotazione e non devono contenere audio, chiavi o password. & Interna & S, D & I \rl
+RQ-14-Des & I log devono avere livelli e rotazione e non devono contenere audio, trascrizioni delle richieste, chiavi o password. & Interna & S, D & I \rl
 RQ-18-Des & Una sessione della web app deve scadere dopo PAR-23 e non deve più essere valida dopo il \emph{logout} o un cambio della password. & Interna, UC24 & S, W & T \rl
 RQ-19-Des & Il sistema non deve inviare dati sull'uso del prodotto (telemetria) a \emph{Uranion}, al gruppo o a terzi. & Interna & T & I \rl
 \end{longtable}
@@ -1758,16 +1759,15 @@ RQ-19-Des & Il sistema non deve inviare dati sull'uso del prodotto (telemetria) 
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RQ-4-Obb & Il repository deve contenere una guida all'installazione del server, una guida al montaggio del dispositivo e una guida alla scrittura di una \emph{skill}. & Capitolato, VE 21/10 & T & I \rl
-RQ-5-Des & Il protocollo dispositivo-server e le API REST devono essere documentati. & VE 13/11, Interna & S & I \rl
-RQ-10-Obb & \emph{Provider} AI, STT e TTS devono stare dietro un'interfaccia comune, sostituibili senza modificare il resto del codice. & Capitolato & S & I \rl
-RQ-11-Obb & Aggiungere un nuovo \emph{provider} deve richiedere solo un nuovo adattatore. & Capitolato & S & I \rl
+RQ-4-Obb & Il repository deve contenere una guida all'installazione del server, una guida al montaggio del dispositivo e una guida alla scrittura di una \emph{skill}. & Capitolato 1.6.2, VE 2026-10-21 & T & I \rl
+RQ-5-Des & Il protocollo dispositivo-server e le API REST devono essere documentati. & VE 2026-11-13, Interna & S & I \rl
+RQ-10-Obb & \emph{Provider} AI, STT e TTS devono stare dietro un'interfaccia comune, sostituibili senza modificare il resto del codice. & Capitolato 1.6.1 & S & I \rl
+RQ-11-Obb & Aggiungere un nuovo \emph{provider} deve richiedere solo un nuovo adattatore. & Capitolato 1.6.1 & S & I \rl
 RQ-12-Des & Il \emph{firmware} deve isolare le parti dipendenti dalla scheda, per poter cambiare microfoni o processore. & Interna & D & I \rl
-RQ-13-Obb & Un utente non esperto deve completare l'\emph{onboarding} entro PAR-16 seguendo la guida. & VE 21/10, Interna & T & T \rl
+RQ-13-Obb & Un utente non esperto deve completare l'\emph{onboarding} entro PAR-16 seguendo la guida. & VE 2026-10-21, Interna & T & T \rl
 RQ-15-Opz & La web app deve rispettare le principali regole di accessibilità (contrasto, uso da tastiera). & Interna & W & I \rl
-RQ-16-Des & Il gruppo deve condurre uno studio di usabilità in un contesto reale (più dispositivi, rumore, eco) e documentarne i risultati. & VE 21/10 & T & I \rl
+RQ-16-Des & Il gruppo deve condurre uno studio di usabilità in un contesto reale (più dispositivi, rumore, eco) e documentarne i risultati. & VE 2026-10-21 & T & I \rl
 RQ-17-Obb & Il codice deve superare \gl{linter} e controlli di formattazione nella CI. & Norme di progetto & T & A \rl
-RQ-20-Des & Il gruppo deve documentare le scelte implementative e progettuali, con le relative motivazioni, e i problemi rimasti aperti. & Capitolato & T & I \rl
 \end{longtable}
 
 \subsubsection{Test e collaudo}
@@ -1777,11 +1777,11 @@ RQ-20-Des & Il gruppo deve documentare le scelte implementative e progettuali, c
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RQ-1-Obb & La copertura dei test del server e della web app deve essere almeno dell'80\%, con report generato in CI. & Capitolato & S, W & A \rl
-RQ-2-Obb & La logica del \emph{firmware} deve essere separata dal codice che accede all'\emph{hardware} e testata su PC; la copertura si concorda con Uranion. & Capitolato & D & I \rl
-RQ-3-Obb & Il flusso \emph{end-to-end} deve essere collaudato su dispositivo fisico, con un elenco di prove documentato. & Capitolato & T & D \rl
+RQ-1-Obb & La copertura dei test del server e della web app deve essere almeno dell'80\%, con report generato in CI. & Capitolato 1.6.2 & S, W & A \rl
+RQ-2-Obb & La logica del \emph{firmware} deve essere separata dal codice che accede all'\emph{hardware} e testata su PC; la copertura si concorda con Uranion. & Capitolato 1.6.2 & D & I \rl
+RQ-3-Obb & Il flusso \emph{end-to-end} deve essere collaudato su dispositivo fisico, con un elenco di prove documentato. & Capitolato 1.6 & T & D \rl
 RQ-7-Obb & Le prestazioni della \emph{wake word} devono essere misurate con un insieme di registrazioni: tasso di falsi rifiuti e numero di attivazioni spurie per ora. & Interna & D & T \rl
-RQ-21-Des & Le prove della parte vocale (\emph{wake word}, trascrizione, fine della richiesta) devono poter usare campioni audio registrati al posto dei microfoni. & Capitolato & D, S & I \rl
+RQ-21-Des & Le prove della parte vocale (\emph{wake word}, trascrizione, fine della richiesta) devono poter usare campioni audio registrati al posto dei microfoni. & Capitolato 1.3 & D, S & I \rl
 \end{longtable}
 
 \subsection{Requisiti di vincolo}
@@ -1793,13 +1793,13 @@ RQ-21-Des & Le prove della parte vocale (\emph{wake word}, trascrizione, fine de
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RV-9-Obb & Il costo del dispositivo deve restare accettabile per un utente finale: poco sopra i prodotti in commercio, non di ordini di grandezza. & VE 21/10 & H & A \rl
-RV-10-Obb & I componenti \emph{hardware} devono avere una documentazione completa e reperibile. & VE 13/11 & H & I \rl
-RV-14-Des & Gli aggiornamenti del \emph{firmware} devono essere firmati. & Capitolato & D, S & I \rl
-RV-17-Obb & Deve esistere una specifica delle dimensioni della scocca e del montaggio dei componenti (fori, viti). & VE 21/10 & H & I \rl
-RV-18-Obb & La \emph{Bill of Materials} deve essere documentata e motivata. & Capitolato, VE 13/11 & H & I \rl
-RV-19-Des & Il \emph{firmware} in \gl{Rust} è preferenziale; un altro linguaggio va motivato. & Capitolato, VE 13/11 & D & I \rl
-RV-22-Obb & Il prototipo deve poter essere racchiuso in una scocca. & Capitolato & H & I \rl
+RV-9-Obb & Il costo del dispositivo deve restare accettabile per un utente finale: poco sopra i prodotti in commercio, non di ordini di grandezza. & VE 2026-10-21 & H & A \rl
+RV-10-Obb & I componenti \emph{hardware} devono avere una documentazione completa e reperibile. & VE 2026-11-13 & H & I \rl
+RV-14-Des & Gli aggiornamenti del \emph{firmware} devono essere firmati. & Capitolato 1.6.2 & D, S & I \rl
+RV-17-Obb & Deve esistere una specifica delle dimensioni della scocca e del montaggio dei componenti (fori, viti). & VE 2026-10-21 & H & I \rl
+RV-18-Obb & La \emph{Bill of Materials} deve essere documentata e motivata. & Capitolato 1.6.1, VE 2026-11-13 & H & I \rl
+RV-19-Des & Il \emph{firmware} in \gl{Rust} è preferenziale; un altro linguaggio va motivato. & Capitolato 1.4, VE 2026-11-13 & D & I \rl
+RV-22-Obb & Il prototipo deve poter essere racchiuso in una scocca. & Capitolato 1.6.1 & H & I \rl
 \end{longtable}
 
 \subsubsection{Vincoli software, di interfaccia e normativi}
@@ -1809,13 +1809,13 @@ RV-22-Obb & Il prototipo deve poter essere racchiuso in una scocca. & Capitolato
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RV-3-Obb & Nessun audio deve lasciare il dispositivo prima del riconoscimento della \emph{wake word}. & VE 21/10, Capitolato & D & T \rl
-RV-5-Obb & L'interfaccia comune verso i modelli deve essere l'API compatibile OpenAI. & VE 21/10 & S & I \rl
-RV-6-Obb & La profilazione dell'utente non deve essere affidata al \emph{provider} del modello. & VE 13/11 & S & I \rl
-RV-7-Obb & Il trattamento dei dati vocali deve rispettare il GDPR: l'audio è un dato personale. & Capitolato & T & I \rl
-RV-8-Obb & Per ogni dato salvato devono essere documentati scopo e durata di conservazione. & VE 13/11 & T & I \rl
-RV-11-Des & Le comunicazioni tra dispositivo, server e web app devono essere cifrate (\gl{TLS}). & Capitolato (\emph{hardening}) & T & T \rl
-RV-12-Obb & Chiavi API e credenziali non devono essere scritte nel codice e devono essere salvate cifrate. & Capitolato, Interna & S & I \rl
+RV-3-Obb & Nessun audio deve lasciare il dispositivo prima del riconoscimento della \emph{wake word}. & VE 2026-10-21, Capitolato 1.1 & D & T \rl
+RV-5-Obb & L'interfaccia comune verso i modelli deve essere l'API compatibile OpenAI. & VE 2026-10-21 & S & I \rl
+RV-6-Obb & La profilazione dell'utente non deve essere affidata al \emph{provider} del modello. & VE 2026-11-13 & S & I \rl
+RV-7-Obb & Il trattamento dei dati vocali deve rispettare il GDPR: l'audio è un dato personale. & Capitolato 1.3 & T & I \rl
+RV-8-Obb & Per ogni dato salvato devono essere documentati scopo e durata di conservazione. & VE 2026-11-13 & T & I \rl
+RV-11-Des & Le comunicazioni tra dispositivo, server e web app devono essere cifrate (\gl{TLS}). & Capitolato 1.6.2 (\emph{hardening}) & T & T \rl
+RV-12-Obb & Chiavi API e credenziali non devono essere scritte nel codice e devono essere salvate cifrate. & Capitolato 1.6.2, Interna & S & I \rl
 RV-13-Obb & Le password devono essere salvate con una funzione di \gl{hash} robusta. & Interna & S & I \rl
 RV-20-Obb & L'interfaccia vocale e la web app devono essere almeno in italiano. & Interna & T & I \rl
 \end{longtable}
@@ -1827,12 +1827,13 @@ RV-20-Obb & L'interfaccia vocale e la web app devono essere almeno in italiano. 
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RV-1-Obb & Tutto il codice deve essere rilasciato con licenza Apache 2.0 o MIT. & Capitolato & T & I \rl
-RV-2-Obb & Il prodotto deve essere \emph{open source} e installabile in autonomia (\emph{self-hosted}). & Capitolato, VE 13/11 & T & I \rl
-RV-4-Obb & Il prodotto non deve dipendere da servizi proprietari non sostituibili (\gl{vendor lock-in}, ad esempio AWS Lambda). & VE 21/10 & T & I \rl
-RV-15-Des & Il server deve essere distribuito come \emph{container} OCI. & Capitolato & S & I \rl
-RV-16-Des & Build, test e rilascio devono essere automatizzati (CI/CD). & Capitolato & T & I \rl
-RV-21-Opz & Il server deve poter girare su un computer domestico con un modello piccolo in locale. & VE 21/10 & S & D \rl
+RV-1-Obb & Tutto il codice deve essere rilasciato con licenza Apache 2.0 o MIT. & Capitolato 1.8 & T & I \rl
+RV-2-Obb & Il prodotto deve essere \emph{open source} e installabile in autonomia (\emph{self-hosted}). & Capitolato 1.1, 1.4, VE 2026-11-13 & T & I \rl
+RV-4-Obb & Il prodotto non deve dipendere da servizi proprietari non sostituibili (\gl{vendor lock-in}, ad esempio AWS Lambda). & VE 2026-10-21 & T & I \rl
+RV-15-Des & Il server deve essere distribuito come \emph{container} OCI. & Capitolato 1.4 & S & I \rl
+RV-16-Des & Build, test e rilascio devono essere automatizzati (CI/CD). & Capitolato 1.4 & T & I \rl
+RV-21-Opz & Il server deve poter girare su un computer domestico con un modello piccolo in locale. & VE 2026-10-21 & S & D \rl
+RV-23-Des & Il gruppo deve documentare le scelte implementative e progettuali, con le relative motivazioni, e i problemi rimasti aperti. & Capitolato 1.6.2 & T & I \rl
 \end{longtable}
 
 \subsection{Requisiti prestazionali}
@@ -1844,14 +1845,14 @@ I valori dei parametri citati sono nella tabella \ref{tab:parametri}: sono propo
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Fonti} & \thc{Comp.} & \thc{Ver.} \\
 \endhead
-RP-1-Des & Con un \emph{provider} in \emph{cloud}, tra la fine della richiesta e l'inizio della risposta audio non deve passare più di PAR-1 nel 90\% dei casi. & Interna & T & T \rl
-RP-2-Obb & Il riscontro dell'attivazione deve arrivare entro PAR-2 dalla fine della \emph{wake word}. & Interna & D & T \rl
-RP-3-Obb & Dopo la \emph{wake word} pronunciata durante la risposta, l'audio deve fermarsi entro PAR-3. & VE 13/11, Interna & D & T \rl
-RP-4-Obb & La richiesta deve considerarsi conclusa dopo un silenzio continuo di durata PAR-4 (valore configurabile). & Interna & S & T \rl
-RP-5-Obb & Se l'utente non inizia a parlare entro PAR-5 dall'attivazione, la sessione deve chiudersi. & Interna & S & T \rl
-RP-6-Obb & Una richiesta non deve durare più di PAR-6; oltre si chiude l'ascolto. & Interna & S & T \rl
-RP-7-Des & I \emph{frame} audio non devono durare più di PAR-7 e il flusso di un dispositivo non deve superare PAR-8. & Interna & D, S & T \rl
-RP-8-Des & Nelle chiamate tra dispositivi il ritardo audio non deve superare PAR-9. & Interna & T & T \rl
+RP-1-Des & Con un \emph{provider} in \emph{cloud}, tra la fine della richiesta e l'inizio della risposta audio non deve passare più di PAR-01 nel 90\% dei casi. & Interna & T & T \rl
+RP-2-Obb & Il riscontro dell'attivazione deve arrivare entro PAR-02 dalla fine della \emph{wake word}. & Interna & D & T \rl
+RP-3-Obb & Dopo la \emph{wake word} pronunciata durante la risposta, l'audio deve fermarsi entro PAR-03. & VE 2026-11-13, Interna & D & T \rl
+RP-4-Obb & La richiesta deve considerarsi conclusa dopo un silenzio continuo di durata PAR-04 (valore configurabile). & Interna & S & T \rl
+RP-5-Obb & Se l'utente non inizia a parlare entro PAR-05 dall'attivazione, la sessione deve chiudersi. & Interna & S & T \rl
+RP-6-Obb & Una richiesta non deve durare più di PAR-06; oltre si chiude l'ascolto. & Interna & S & T \rl
+RP-7-Des & I \emph{frame} audio non devono durare più di PAR-07 e il flusso di un dispositivo non deve superare PAR-08. & Interna & D, S & T \rl
+RP-8-Des & Nelle chiamate tra dispositivi il ritardo audio non deve superare PAR-09. & Interna & T & T \rl
 RP-9-Des & Al ritorno della rete il dispositivo deve riconnettersi entro PAR-10. & Interna & D & T \rl
 RP-10-Des & Dall'accensione il dispositivo deve essere pronto entro PAR-11. & Interna & D & T \rl
 RP-11-Des & Il server deve gestire almeno PAR-12 dispositivi contemporanei su un computer domestico, escluso il modello locale. & Interna & S & T \rl
@@ -1868,14 +1869,14 @@ RP-13-Opz & Le pagine della web app devono caricarsi entro PAR-14 sulla rete di 
 \endfirsthead
 \rowcolor{bfblue}\thc{Tipo} & \thc{Obb} & \thc{Des} & \thc{Opz} & \thc{Totale} \\
 \endhead
-Funzionali & 73 & 53 & 7 & 133 \rl
-Di qualità & 11 & 10 & 1 & 22 \rl
-Di vincolo & 16 & 5 & 1 & 22 \rl
+Funzionali & 74 & 53 & 7 & 134 \rl
+Di qualità & 11 & 9 & 1 & 21 \rl
+Di vincolo & 16 & 6 & 1 & 23 \rl
 Prestazionali & 6 & 6 & 1 & 13 \rl
-\textbf{Totale} & \textbf{106} & \textbf{74} & \textbf{10} & \textbf{190} \rl
+\textbf{Totale} & \textbf{107} & \textbf{74} & \textbf{10} & \textbf{191} \rl
 \end{longtable}
 
-Per metodo di verifica: 124 test, 33 dimostrazioni, 30 ispezioni, 3 analisi.
+Per metodo di verifica: 125 test, 33 dimostrazioni, 30 ispezioni, 3 analisi.
 
 
 \subsection{Requisiti per fonte}
@@ -1885,12 +1886,13 @@ Per metodo di verifica: 124 test, 33 dimostrazioni, 30 ispezioni, 3 analisi.
 \endfirsthead
 \rowcolor{bfblue}\thc{Fonte} & \thc{Requisiti} \\
 \endhead
-Capitolato (59) & RF-1-Obb, RF-2-Des, RF-4-Obb, RF-5-Obb, RF-9-Obb, RF-10-Obb, RF-11-Obb, RF-13-Obb, RF-26-Obb, RF-40-Obb, RF-44-Obb, RF-50-Des, RF-51-Des, RF-52-Des, RF-54-Des, RF-61-Des, RF-67-Opz, RF-68-Opz, RF-73-Obb, RF-74-Obb, RF-80-Obb, RF-83-Obb, RF-88-Obb, RF-96-Des, RF-100-Obb, RF-105-Des, RF-106-Des, RF-107-Des, RF-108-Des, RF-130-Obb, RF-137-Obb, RF-140-Des, RF-150-Obb, RF-153-Obb, RF-154-Des, RF-160-Obb, RF-162-Des, RF-169-Obb, RQ-1-Obb, RQ-2-Obb, RQ-3-Obb, RQ-4-Obb, RQ-10-Obb, RQ-11-Obb, RQ-20-Des, RQ-21-Des, RQ-22-Obb, RV-1-Obb, RV-2-Obb, RV-3-Obb, RV-7-Obb, RV-11-Des, RV-12-Obb, RV-14-Des, RV-15-Des, RV-16-Des, RV-18-Obb, RV-19-Des, RV-22-Obb \rl
-Verbale esterno 21/10 (33) & RF-1-Obb, RF-5-Obb, RF-23-Des, RF-40-Obb, RF-41-Obb, RF-45-Obb, RF-60-Des, RF-61-Des, RF-62-Des, RF-63-Des, RF-66-Des, RF-91-Des, RF-93-Des, RF-94-Des, RF-101-Obb, RF-102-Obb, RF-108-Des, RF-109-Des, RF-130-Obb, RF-131-Obb, RF-132-Obb, RF-135-Obb, RF-139-Opz, RF-165-Obb, RQ-4-Obb, RQ-13-Obb, RQ-16-Des, RV-3-Obb, RV-4-Obb, RV-5-Obb, RV-9-Obb, RV-17-Obb, RV-21-Opz \rl
-Verbale esterno 13/11 (21) & RF-6-Obb, RF-7-Obb, RF-20-Obb, RF-21-Obb, RF-22-Des, RF-23-Des, RF-70-Des, RF-71-Des, RF-72-Opz, RF-103-Obb, RF-133-Des, RF-167-Des, RF-169-Obb, RQ-5-Des, RV-2-Obb, RV-6-Obb, RV-8-Obb, RV-10-Obb, RV-18-Obb, RV-19-Des, RP-3-Obb \rl
-Interna (da confermare) (43) & RF-7-Obb, RF-8-Obb, RF-12-Obb, RF-18-Des, RF-25-Obb, RF-27-Obb, RF-42-Obb, RF-48-Obb, RF-75-Des, RF-120-Obb, RF-121-Obb, RF-142-Obb, RF-143-Des, RF-144-Obb, RF-166-Des, RQ-5-Des, RQ-6-Des, RQ-7-Obb, RQ-8-Obb, RQ-9-Des, RQ-12-Des, RQ-13-Obb, RQ-14-Des, RQ-15-Opz, RQ-18-Des, RQ-19-Des, RQ-22-Obb, RV-12-Obb, RV-13-Obb, RV-20-Obb, RP-1-Des, RP-2-Obb, RP-3-Obb, RP-4-Obb, RP-5-Obb, RP-6-Obb, RP-7-Des, RP-8-Des, RP-9-Des, RP-10-Des, RP-11-Des, RP-12-Obb, RP-13-Opz \rl
+Capitolato (59) & RF-1-Obb, RF-2-Des, RF-4-Obb, RF-5-Obb, RF-9-Obb, RF-10-Obb, RF-11-Obb, RF-13-Obb, RF-26-Obb, RF-40-Obb, RF-44-Obb, RF-50-Des, RF-51-Des, RF-52-Des, RF-54-Des, RF-61-Des, RF-67-Opz, RF-68-Opz, RF-73-Obb, RF-74-Obb, RF-80-Obb, RF-83-Obb, RF-88-Obb, RF-96-Des, RF-100-Obb, RF-105-Des, RF-106-Des, RF-107-Des, RF-108-Des, RF-123-Des, RF-130-Obb, RF-137-Obb, RF-140-Des, RF-150-Obb, RF-153-Obb, RF-154-Des, RF-160-Obb, RF-162-Des, RF-169-Obb, RQ-1-Obb, RQ-2-Obb, RQ-3-Obb, RQ-4-Obb, RQ-10-Obb, RQ-11-Obb, RQ-21-Des, RV-1-Obb, RV-2-Obb, RV-3-Obb, RV-7-Obb, RV-11-Des, RV-12-Obb, RV-14-Des, RV-15-Des, RV-16-Des, RV-18-Obb, RV-19-Des, RV-22-Obb, RV-23-Des \rl
+Verbale esterno 2026-10-21 (34) & RF-1-Obb, RF-5-Obb, RF-23-Des, RF-40-Obb, RF-41-Obb, RF-45-Obb, RF-60-Des, RF-61-Des, RF-62-Des, RF-63-Des, RF-66-Des, RF-91-Des, RF-93-Des, RF-94-Des, RF-101-Obb, RF-102-Obb, RF-108-Des, RF-109-Des, RF-130-Obb, RF-131-Obb, RF-132-Obb, RF-135-Obb, RF-139-Opz, RF-165-Obb, RQ-4-Obb, RQ-13-Obb, RQ-16-Des, RQ-22-Obb, RV-3-Obb, RV-4-Obb, RV-5-Obb, RV-9-Obb, RV-17-Obb, RV-21-Opz \rl
+Verbale esterno 2026-11-13 (21) & RF-6-Obb, RF-7-Obb, RF-20-Obb, RF-21-Obb, RF-22-Des, RF-23-Des, RF-70-Des, RF-71-Des, RF-72-Opz, RF-103-Obb, RF-133-Des, RF-167-Des, RF-169-Obb, RQ-5-Des, RV-2-Obb, RV-6-Obb, RV-8-Obb, RV-10-Obb, RV-18-Obb, RV-19-Des, RP-3-Obb \rl
+Messaggio Mattermost 2026-12-08 (3) & RF-134-Obb, RF-136-Obb, RF-138-Obb \rl
+Interna (da confermare) (42) & RF-7-Obb, RF-8-Obb, RF-12-Obb, RF-18-Des, RF-25-Obb, RF-27-Obb, RF-42-Obb, RF-48-Obb, RF-75-Des, RF-120-Obb, RF-121-Obb, RF-142-Obb, RF-143-Des, RF-144-Obb, RF-166-Des, RQ-5-Des, RQ-6-Des, RQ-7-Obb, RQ-8-Obb, RQ-9-Des, RQ-12-Des, RQ-13-Obb, RQ-14-Des, RQ-15-Opz, RQ-18-Des, RQ-19-Des, RV-12-Obb, RV-13-Obb, RV-20-Obb, RP-1-Des, RP-2-Obb, RP-3-Obb, RP-4-Obb, RP-5-Obb, RP-6-Obb, RP-7-Des, RP-8-Des, RP-9-Des, RP-10-Des, RP-11-Des, RP-12-Obb, RP-13-Opz \rl
 Norme di progetto (1) & RQ-17-Obb \rl
-Solo casi d'uso (52) & RF-3-Obb, RF-14-Obb, RF-15-Obb, RF-16-Obb, RF-17-Obb, RF-24-Obb, RF-28-Obb, RF-29-Des, RF-30-Des, RF-31-Obb, RF-32-Des, RF-33-Des, RF-43-Obb, RF-46-Des, RF-47-Des, RF-49-Obb, RF-53-Des, RF-55-Des, RF-64-Des, RF-65-Des, RF-76-Obb, RF-77-Obb, RF-81-Obb, RF-82-Obb, RF-84-Obb, RF-85-Obb, RF-86-Des, RF-87-Des, RF-89-Des, RF-90-Obb, RF-92-Des, RF-95-Des, RF-97-Des, RF-98-Des, RF-99-Des, RF-104-Des, RF-110-Obb, RF-111-Obb, RF-122-Des, RF-124-Opz, RF-125-Opz, RF-134-Obb, RF-136-Obb, RF-138-Obb, RF-151-Obb, RF-152-Obb, RF-155-Obb, RF-156-Obb, RF-161-Obb, RF-163-Obb, RF-164-Des, RF-168-Opz \rl
+Solo casi d'uso (49) & RF-3-Obb, RF-14-Obb, RF-15-Obb, RF-16-Obb, RF-17-Obb, RF-24-Obb, RF-28-Obb, RF-29-Des, RF-30-Des, RF-31-Obb, RF-32-Des, RF-33-Des, RF-43-Obb, RF-46-Des, RF-47-Des, RF-49-Obb, RF-53-Des, RF-55-Des, RF-64-Des, RF-65-Des, RF-76-Obb, RF-77-Obb, RF-81-Obb, RF-82-Obb, RF-84-Obb, RF-85-Obb, RF-86-Des, RF-87-Des, RF-89-Des, RF-90-Obb, RF-92-Des, RF-95-Des, RF-97-Des, RF-98-Des, RF-99-Des, RF-104-Obb, RF-110-Obb, RF-111-Obb, RF-122-Des, RF-124-Opz, RF-125-Opz, RF-151-Obb, RF-152-Obb, RF-155-Obb, RF-156-Obb, RF-161-Obb, RF-163-Obb, RF-164-Des, RF-168-Opz \rl
 \end{longtable}
 
 
@@ -1919,12 +1921,12 @@ UC8 -- Mute dei microfoni & RF-26-Obb, RF-27-Obb, RF-28-Obb \rl
 UC9 -- Regolazione del volume & RF-30-Des, RF-32-Des, RF-33-Des \rl
 UC9.1 -- Impostazione del volume con i tasti & RF-30-Des \rl
 UC9.2 -- Impostazione del volume a voce & RF-33-Des \rl
-UC10 -- Invocazione di una skill & RF-73-Obb, RF-74-Obb, RF-76-Obb, RF-137-Obb, RF-142-Obb, RF-143-Des, RF-144-Obb \rl
-UC10.1 -- Errore nell'esecuzione di una skill & RF-76-Obb \rl
+UC10 -- Invocazione di una skill & RF-24-Obb, RF-73-Obb, RF-74-Obb, RF-76-Obb, RF-137-Obb, RF-142-Obb, RF-143-Des, RF-144-Obb \rl
+UC10.1 -- Errore nell'esecuzione di una skill & RF-24-Obb, RF-76-Obb \rl
 UC10.2 -- Richiesta di un dato mancante & RF-143-Des \rl
 UC10.3 -- Conferma di un'azione con effetti esterni & RF-142-Obb, RF-144-Obb \rl
 UC11 -- Attività multi-step (agent) & RF-74-Obb, RF-75-Des, RF-140-Des \rl
-UC12 -- Uso di uno strumento MCP & RF-73-Obb, RF-76-Obb, RF-142-Obb, RF-144-Obb, RF-153-Obb \rl
+UC12 -- Uso di uno strumento MCP & RF-24-Obb, RF-73-Obb, RF-76-Obb, RF-142-Obb, RF-144-Obb, RF-153-Obb \rl
 UC13 -- Aggiornamento del contesto a voce & RF-72-Opz \rl
 UC14 -- Chiamata tra dispositivi & RF-29-Des, RF-61-Des, RF-62-Des, RF-63-Des, RF-64-Des, RF-65-Des \rl
 UC14.1 -- Avvio di una chiamata & RF-61-Des \rl
@@ -1967,14 +1969,14 @@ UC30.3 -- Rinomina & RF-161-Obb \rl
 UC30.4 -- Assegnazione a una stanza & RF-97-Des, RF-162-Des \rl
 UC30.5 -- Dissociazione & RF-163-Obb \rl
 UC30.6 -- Aggiunta & RF-43-Obb \rl
-UC31 -- Configurazione del provider AI & RF-100-Obb, RF-101-Obb, RF-102-Obb, RF-103-Obb, RF-104-Des, RF-105-Des, RF-106-Des, RF-107-Des, RF-110-Obb, RF-111-Obb \rl
+UC31 -- Configurazione del provider AI & RF-100-Obb, RF-101-Obb, RF-102-Obb, RF-103-Obb, RF-104-Obb, RF-105-Des, RF-106-Des, RF-107-Des, RF-110-Obb, RF-111-Obb \rl
 UC31.1 -- Scelta da elenco predefinito & RF-101-Obb \rl
 UC31.2 -- Endpoint personalizzato & RF-102-Obb \rl
 UC31.3 -- Chiave API & RF-110-Obb \rl
 UC31.4 -- Scelta del modello & RF-103-Obb \rl
 UC31.5 -- Assegnazione & RF-106-Des, RF-107-Des \rl
-UC31.6 -- Verifica della connessione & RF-104-Des \rl
-UC31.7 -- Verifica del provider non riuscita & RF-104-Des \rl
+UC31.6 -- Verifica della connessione & RF-104-Obb \rl
+UC31.7 -- Verifica del provider non riuscita & RF-104-Obb \rl
 UC31.8 -- Più provider configurati & RF-105-Des \rl
 UC32 -- Configurazione di voce e lingua & RF-77-Obb, RF-122-Des, RF-124-Opz \rl
 UC33 -- Scelta della wake word & RF-125-Opz \rl
@@ -2007,31 +2009,31 @@ Ogni requisito ha almeno una fonte.
 \endfirsthead
 \rowcolor{bfblue}\thc{Requisito} & \thc{Fonti} & \thc{Componente} & \thc{Verifica} \\
 \endhead
-RF-1-Obb & Capitolato, VE 21/10, UC1.1 & D & T \rl
-RF-2-Des & Capitolato, UC1.2 & D, H & D \rl
+RF-1-Obb & Capitolato 1.6.1, VE 2026-10-21, UC1.1 & D & T \rl
+RF-2-Des & Capitolato 1.6.1, UC1.2 & D, H & D \rl
 RF-3-Obb & UC1 & D & D \rl
-RF-4-Obb & Capitolato, UC2.1 & D & T \rl
-RF-5-Obb & Capitolato, VE 21/10, UC2 & D, S & T \rl
-RF-6-Obb & VE 13/11, UC2, UC5 & D, S & T \rl
-RF-7-Obb & VE 13/11, Interna & D, S & T \rl
+RF-4-Obb & Capitolato 1.6.1, UC2.1 & D & T \rl
+RF-5-Obb & Capitolato 1.6.1, VE 2026-10-21, UC2 & D, S & T \rl
+RF-6-Obb & VE 2026-11-13, UC2, UC5 & D, S & T \rl
+RF-7-Obb & VE 2026-11-13, Interna & D, S & T \rl
 RF-8-Obb & UC2.1, Interna & S & T \rl
-RF-9-Obb & Capitolato, UC2 & S & T \rl
-RF-10-Obb & Capitolato, UC2 & S & T \rl
-RF-11-Obb & Capitolato, UC2 & S & T \rl
+RF-9-Obb & Capitolato 1.6.1, UC2 & S & T \rl
+RF-10-Obb & Capitolato 1.6.1, UC2 & S & T \rl
+RF-11-Obb & Capitolato 1.6.1, UC2 & S & T \rl
 RF-12-Obb & UC2.2, Interna & S & T \rl
-RF-13-Obb & Capitolato, UC2 & D & D \rl
+RF-13-Obb & Capitolato 1.6.1, UC2 & D & D \rl
 RF-14-Obb & UC3 & S & T \rl
 RF-15-Obb & UC4 & S & T \rl
 RF-16-Obb & UC7 & S, D & T \rl
 RF-17-Obb & UC7 & D & T \rl
 RF-18-Des & UC2, Interna & S & T \rl
-RF-20-Obb & VE 13/11, UC5 & D & T \rl
-RF-21-Obb & VE 13/11, UC5 & S & T \rl
-RF-22-Des & VE 13/11, UC6 & D, S & T \rl
-RF-23-Des & VE 21/10, VE 13/11 & D, H & T \rl
-RF-24-Obb & UC7 & S & T \rl
+RF-20-Obb & VE 2026-11-13, UC5 & D & T \rl
+RF-21-Obb & VE 2026-11-13, UC5 & S & T \rl
+RF-22-Des & VE 2026-11-13, UC6 & D, S & T \rl
+RF-23-Des & VE 2026-10-21, VE 2026-11-13 & D, H & T \rl
+RF-24-Obb & UC7, UC10.1, UC12 & S & T \rl
 RF-25-Obb & Interna & S & T \rl
-RF-26-Obb & Capitolato, UC1, UC8, UC16 & D, H & D \rl
+RF-26-Obb & Capitolato 1.6.1, UC1, UC8, UC16 & D, H & D \rl
 RF-27-Obb & Interna, UC8 & D, H & D \rl
 RF-28-Obb & UC8 & D & T \rl
 RF-29-Des & UC1.2, UC5, UC14.3 & D, H & D \rl
@@ -2039,154 +2041,155 @@ RF-30-Des & UC9.1 & D, H & D \rl
 RF-31-Obb & UC1, UC7 & D & D \rl
 RF-32-Des & UC9 & D & T \rl
 RF-33-Des & UC9.2 & D, S & D \rl
-RF-40-Obb & Capitolato, VE 21/10, UC16 & D & D \rl
-RF-41-Obb & VE 21/10, UC16 & D & D \rl
+RF-40-Obb & Capitolato 1.6.1, VE 2026-10-21, UC16 & D & D \rl
+RF-41-Obb & VE 2026-10-21, UC16 & D & D \rl
 RF-42-Obb & UC16, Interna (\emph{self-hosted}) & D & T \rl
 RF-43-Obb & UC17, UC30.6 & W, S & T \rl
-RF-44-Obb & Capitolato, UC17 & S, D & T \rl
-RF-45-Obb & VE 21/10, UC16.1 & D & D \rl
+RF-44-Obb & Capitolato 1.6.2, UC17 & S, D & T \rl
+RF-45-Obb & VE 2026-10-21, UC16.1 & D & D \rl
 RF-46-Des & UC18 & D & D \rl
 RF-47-Des & UC19 & D & D \rl
 RF-48-Obb & Interna & D & T \rl
 RF-49-Obb & UC30.1 & D, S & T \rl
-RF-50-Des & Capitolato, UC20 & S & T \rl
-RF-51-Des & Capitolato, UC20 & S, D & T \rl
-RF-52-Des & Capitolato, UC20 & D & T \rl
+RF-50-Des & Capitolato 1.6.2, UC20 & S & T \rl
+RF-51-Des & Capitolato 1.6.2, UC20 & S, D & T \rl
+RF-52-Des & Capitolato 1.6.2, UC20 & D & T \rl
 RF-53-Des & UC20 & D & T \rl
-RF-54-Des & Capitolato, UC20.1 & D & T \rl
+RF-54-Des & Capitolato 1.6.2, UC20.1 & D & T \rl
 RF-55-Des & UC38 & W, S & T \rl
-RF-60-Des & VE 21/10 & S & T \rl
-RF-61-Des & VE 21/10, Capitolato, UC14.1 & S, D & D \rl
-RF-62-Des & VE 21/10, UC14.2 & D & D \rl
-RF-63-Des & VE 21/10, UC14 & S & D \rl
+RF-60-Des & VE 2026-10-21 & S & T \rl
+RF-61-Des & VE 2026-10-21, Capitolato 1.6.2, UC14.1 & S, D & D \rl
+RF-62-Des & VE 2026-10-21, UC14.2 & D & D \rl
+RF-63-Des & VE 2026-10-21, UC14 & S & D \rl
 RF-64-Des & UC14.3 & D & D \rl
 RF-65-Des & UC14.4 & S & T \rl
-RF-66-Des & VE 21/10, UC15 & S, D & D \rl
-RF-67-Opz & Capitolato & S, D & D \rl
-RF-68-Opz & Capitolato & S, D & D \rl
-RF-70-Des & VE 13/11, UC36 & S & T \rl
-RF-71-Des & VE 13/11 & S & T \rl
-RF-72-Opz & VE 13/11, UC13 & S & T \rl
-RF-73-Obb & Capitolato, UC10, UC12 & S & T \rl
-RF-74-Obb & Capitolato, UC10, UC11 & S & T \rl
+RF-66-Des & VE 2026-10-21, UC15 & S, D & D \rl
+RF-67-Opz & Capitolato 1.6.2 & S, D & D \rl
+RF-68-Opz & Capitolato 1.6.2 & S, D & D \rl
+RF-70-Des & VE 2026-11-13, UC36 & S & T \rl
+RF-71-Des & VE 2026-11-13 & S & T \rl
+RF-72-Opz & VE 2026-11-13, UC13 & S & T \rl
+RF-73-Obb & Capitolato 1.6.2, UC10, UC12 & S & T \rl
+RF-74-Obb & Capitolato 1.6.2, UC10, UC11 & S & T \rl
 RF-75-Des & UC11, Interna & S & T \rl
 RF-76-Obb & UC10.1, UC12 & S & T \rl
 RF-77-Obb & UC32 & S & T \rl
-RF-80-Obb & Capitolato, UC21 & W, S & T \rl
+RF-80-Obb & Capitolato 1.6.1, UC21 & W, S & T \rl
 RF-81-Obb & UC21.1 & W, S & T \rl
 RF-82-Obb & UC21.2 & S & T \rl
-RF-83-Obb & Capitolato, UC22 & W, S & T \rl
+RF-83-Obb & Capitolato 1.6.1, UC22 & W, S & T \rl
 RF-84-Obb & UC22.1 & W, S & T \rl
 RF-85-Obb & UC24 & W, S & T \rl
 RF-86-Des & UC23 & W, S & T \rl
 RF-87-Des & UC25 & W, S & T \rl
-RF-88-Obb & Capitolato (GDPR), UC26 & W, S & T \rl
+RF-88-Obb & Capitolato 1.3 (GDPR), UC26 & W, S & T \rl
 RF-89-Des & UC22.1 & S & T \rl
 RF-90-Obb & UC21 & S & T \rl
-RF-91-Des & VE 21/10, UC27.1 & W, S & T \rl
+RF-91-Des & VE 2026-10-21, UC27.1 & W, S & T \rl
 RF-92-Des & UC27.2, UC27.3 & W, S & T \rl
-RF-93-Des & VE 21/10, UC28.1 & W, S & T \rl
-RF-94-Des & VE 21/10, UC28.2 & W, S & T \rl
+RF-93-Des & VE 2026-10-21, UC28.1 & W, S & T \rl
+RF-94-Des & VE 2026-10-21, UC28.2 & W, S & T \rl
 RF-95-Des & UC28.3 & W, S & T \rl
-RF-96-Des & Capitolato, UC29.1, UC29.2, UC29.3 & W, S & T \rl
+RF-96-Des & Capitolato 1.6.2, UC29.1, UC29.2, UC29.3 & W, S & T \rl
 RF-97-Des & UC30.4 & S & T \rl
 RF-98-Des & UC30 & W, S & T \rl
 RF-99-Des & UC26, UC28 & S & T \rl
-RF-100-Obb & Capitolato, UC31 & W, S & T \rl
-RF-101-Obb & VE 21/10, UC31.1 & S & T \rl
-RF-102-Obb & VE 21/10, UC31.2 & W, S & T \rl
-RF-103-Obb & VE 13/11, UC31.4 & W, S & T \rl
-RF-104-Des & UC31.6, UC31.7 & W, S & T \rl
-RF-105-Des & Capitolato, UC31.8 & S & T \rl
-RF-106-Des & Capitolato, UC31.5 & W, S & T \rl
-RF-107-Des & Capitolato, UC31.5 & W, S & T \rl
-RF-108-Des & Capitolato, VE 21/10 & S & D \rl
-RF-109-Des & VE 21/10 & S & D \rl
+RF-100-Obb & Capitolato 1.6.1, UC31 & W, S & T \rl
+RF-101-Obb & VE 2026-10-21, UC31.1 & S & T \rl
+RF-102-Obb & VE 2026-10-21, UC31.2 & W, S & T \rl
+RF-103-Obb & VE 2026-11-13, UC31.4 & W, S & T \rl
+RF-104-Obb & UC31.6, UC31.7 & W, S & T \rl
+RF-105-Des & Capitolato 1.6.2, UC31.8 & S & T \rl
+RF-106-Des & Capitolato 1.6.2, UC31.5 & W, S & T \rl
+RF-107-Des & Capitolato 1.6.2, UC31.5 & W, S & T \rl
+RF-108-Des & Capitolato 1.6.2, VE 2026-10-21 & S & D \rl
+RF-109-Des & VE 2026-10-21 & S & D \rl
 RF-110-Obb & UC31.3 & W, S & T \rl
 RF-111-Obb & UC31 & S & T \rl
 RF-120-Obb & Interna & S & T \rl
 RF-121-Obb & Interna & S & T \rl
 RF-122-Des & UC32 & W, S & T \rl
+RF-123-Des & Capitolato 1.3, 1.6.2 & S & T \rl
 RF-124-Opz & UC32 & W, S & T \rl
 RF-125-Opz & UC33 & W, S, D & D \rl
-RF-130-Obb & VE 21/10, Capitolato & S & T \rl
-RF-131-Obb & VE 21/10, UC34.1, UC34.2 & W, S & T \rl
-RF-132-Obb & VE 21/10 & S & D \rl
-RF-133-Des & VE 13/11 & S & D \rl
-RF-134-Obb & UC34.5 & W, S & T \rl
-RF-135-Obb & VE 21/10, UC34.4 & W, S & T \rl
-RF-136-Obb & UC34.6 & W, S & T \rl
-RF-137-Obb & Capitolato, UC10 & S & T \rl
-RF-138-Obb & UC34.3 & S & T \rl
-RF-139-Opz & VE 21/10, UC34.7 & W, S & D \rl
-RF-140-Des & Capitolato, UC11 & S & D \rl
+RF-130-Obb & VE 2026-10-21, Capitolato 1.6.2 & S & T \rl
+RF-131-Obb & VE 2026-10-21, UC34.1, UC34.2 & W, S & T \rl
+RF-132-Obb & VE 2026-10-21 & S & D \rl
+RF-133-Des & VE 2026-11-13 & S & D \rl
+RF-134-Obb & MM 2026-12-08, UC34.5 & W, S & T \rl
+RF-135-Obb & VE 2026-10-21, UC34.4 & W, S & T \rl
+RF-136-Obb & MM 2026-12-08, UC34.6 & W, S & T \rl
+RF-137-Obb & Capitolato 1.6.2, UC10 & S & T \rl
+RF-138-Obb & MM 2026-12-08, UC34.3 & S & T \rl
+RF-139-Opz & VE 2026-10-21, UC34.7 & W, S & D \rl
+RF-140-Des & Capitolato 1.6.2, UC11 & S & D \rl
 RF-142-Obb & Interna, UC10.3, UC12 & S, D & T \rl
 RF-143-Des & UC10.2, Interna & S, D & D \rl
 RF-144-Obb & Interna, UC10.3, UC12 & S & T \rl
-RF-150-Obb & Capitolato, UC35.1 & W, S & T \rl
+RF-150-Obb & Capitolato 1.6.2, UC35.1 & W, S & T \rl
 RF-151-Obb & UC35.2 & W, S & T \rl
 RF-152-Obb & UC35.2 & W, S & T \rl
-RF-153-Obb & Capitolato, UC12 & S & T \rl
-RF-154-Des & Capitolato & S & D \rl
+RF-153-Obb & Capitolato 1.6.2, UC12 & S & T \rl
+RF-154-Des & Capitolato 1.6.2 & S & D \rl
 RF-155-Obb & UC35.4 & W, S & T \rl
 RF-156-Obb & UC35.3 & W, S & T \rl
-RF-160-Obb & Capitolato, UC30.1 & W, S & T \rl
+RF-160-Obb & Capitolato 1.2, UC30.1 & W, S & T \rl
 RF-161-Obb & UC30.3 & W, S & T \rl
-RF-162-Des & Capitolato, UC30.4 & W, S & T \rl
+RF-162-Des & Capitolato 1.6.2, UC30.4 & W, S & T \rl
 RF-163-Obb & UC30.5 & W, S & T \rl
 RF-164-Des & UC30.2 & W & T \rl
-RF-165-Obb & VE 21/10 & W & D \rl
+RF-165-Obb & VE 2026-10-21 & W & D \rl
 RF-166-Des & Interna, da confermare & W, S & T \rl
-RF-167-Des & VE 13/11, UC36 & W, S & T \rl
+RF-167-Des & VE 2026-11-13, UC36 & W, S & T \rl
 RF-168-Opz & UC37 & W, S & T \rl
-RF-169-Obb & Capitolato (GDPR), VE 13/11, UC37 & W, S & T \rl
-RQ-1-Obb & Capitolato & S, W & A \rl
-RQ-2-Obb & Capitolato & D & I \rl
-RQ-3-Obb & Capitolato & T & D \rl
-RQ-4-Obb & Capitolato, VE 21/10 & T & I \rl
-RQ-5-Des & VE 13/11, Interna & S & I \rl
-RQ-6-Des & Interna & D, H & T \rl
+RF-169-Obb & Capitolato 1.3 (GDPR), VE 2026-11-13, UC37 & W, S & T \rl
+RQ-1-Obb & Capitolato 1.6.2 & S, W & A \rl
+RQ-2-Obb & Capitolato 1.6.2 & D & I \rl
+RQ-3-Obb & Capitolato 1.6 & T & D \rl
+RQ-4-Obb & Capitolato 1.6.2, VE 2026-10-21 & T & I \rl
+RQ-5-Des & VE 2026-11-13, Interna & S & I \rl
+RQ-6-Des & Interna & D, H, S & T \rl
 RQ-7-Obb & Interna & D & T \rl
 RQ-8-Obb & Interna & S & T \rl
 RQ-9-Des & Interna & D & T \rl
-RQ-10-Obb & Capitolato & S & I \rl
-RQ-11-Obb & Capitolato & S & I \rl
+RQ-10-Obb & Capitolato 1.6.1 & S & I \rl
+RQ-11-Obb & Capitolato 1.6.1 & S & I \rl
 RQ-12-Des & Interna & D & I \rl
-RQ-13-Obb & VE 21/10, Interna & T & T \rl
+RQ-13-Obb & VE 2026-10-21, Interna & T & T \rl
 RQ-14-Des & Interna & S, D & I \rl
 RQ-15-Opz & Interna & W & I \rl
-RQ-16-Des & VE 21/10 & T & I \rl
+RQ-16-Des & VE 2026-10-21 & T & I \rl
 RQ-17-Obb & Norme di progetto & T & A \rl
 RQ-18-Des & Interna, UC24 & S, W & T \rl
 RQ-19-Des & Interna & T & I \rl
-RQ-20-Des & Capitolato & T & I \rl
-RQ-21-Des & Capitolato & D, S & I \rl
-RQ-22-Obb & Capitolato, Interna, UC1.1 & D, H & T \rl
-RV-1-Obb & Capitolato & T & I \rl
-RV-2-Obb & Capitolato, VE 13/11 & T & I \rl
-RV-3-Obb & VE 21/10, Capitolato & D & T \rl
-RV-4-Obb & VE 21/10 & T & I \rl
-RV-5-Obb & VE 21/10 & S & I \rl
-RV-6-Obb & VE 13/11 & S & I \rl
-RV-7-Obb & Capitolato & T & I \rl
-RV-8-Obb & VE 13/11 & T & I \rl
-RV-9-Obb & VE 21/10 & H & A \rl
-RV-10-Obb & VE 13/11 & H & I \rl
-RV-11-Des & Capitolato (\emph{hardening}) & T & T \rl
-RV-12-Obb & Capitolato, Interna & S & I \rl
+RQ-21-Des & Capitolato 1.3 & D, S & I \rl
+RQ-22-Obb & VE 2026-10-21, UC1.1 & D, H & T \rl
+RV-1-Obb & Capitolato 1.8 & T & I \rl
+RV-2-Obb & Capitolato 1.1, 1.4, VE 2026-11-13 & T & I \rl
+RV-3-Obb & VE 2026-10-21, Capitolato 1.1 & D & T \rl
+RV-4-Obb & VE 2026-10-21 & T & I \rl
+RV-5-Obb & VE 2026-10-21 & S & I \rl
+RV-6-Obb & VE 2026-11-13 & S & I \rl
+RV-7-Obb & Capitolato 1.3 & T & I \rl
+RV-8-Obb & VE 2026-11-13 & T & I \rl
+RV-9-Obb & VE 2026-10-21 & H & A \rl
+RV-10-Obb & VE 2026-11-13 & H & I \rl
+RV-11-Des & Capitolato 1.6.2 (\emph{hardening}) & T & T \rl
+RV-12-Obb & Capitolato 1.6.2, Interna & S & I \rl
 RV-13-Obb & Interna & S & I \rl
-RV-14-Des & Capitolato & D, S & I \rl
-RV-15-Des & Capitolato & S & I \rl
-RV-16-Des & Capitolato & T & I \rl
-RV-17-Obb & VE 21/10 & H & I \rl
-RV-18-Obb & Capitolato, VE 13/11 & H & I \rl
-RV-19-Des & Capitolato, VE 13/11 & D & I \rl
+RV-14-Des & Capitolato 1.6.2 & D, S & I \rl
+RV-15-Des & Capitolato 1.4 & S & I \rl
+RV-16-Des & Capitolato 1.4 & T & I \rl
+RV-17-Obb & VE 2026-10-21 & H & I \rl
+RV-18-Obb & Capitolato 1.6.1, VE 2026-11-13 & H & I \rl
+RV-19-Des & Capitolato 1.4, VE 2026-11-13 & D & I \rl
 RV-20-Obb & Interna & T & I \rl
-RV-21-Opz & VE 21/10 & S & D \rl
-RV-22-Obb & Capitolato & H & I \rl
+RV-21-Opz & VE 2026-10-21 & S & D \rl
+RV-22-Obb & Capitolato 1.6.1 & H & I \rl
+RV-23-Des & Capitolato 1.6.2 & T & I \rl
 RP-1-Des & Interna & T & T \rl
 RP-2-Obb & Interna & D & T \rl
-RP-3-Obb & VE 13/11, Interna & D & T \rl
+RP-3-Obb & VE 2026-11-13, Interna & D & T \rl
 RP-4-Obb & Interna & S & T \rl
 RP-5-Obb & Interna & S & T \rl
 RP-6-Obb & Interna & S & T \rl
@@ -2198,8 +2201,6 @@ RP-11-Des & Interna & S & T \rl
 RP-12-Obb & Interna & S & T \rl
 RP-13-Opz & Interna & W & T \rl
 \end{longtable}
-
-
 
 
 
@@ -2218,7 +2219,7 @@ Q3 & Formato delle \emph{skill}: va bene un formato ispirato agli \emph{Agent Sk
 Q4 & Linguaggio del \emph{firmware}: il gruppo non ha ancora scelto tra Rust e C++. Rust resta preferenziale per voi anche se le librerie audio per ESP32 sono più mature in C++? & RV-19 \rl
 Q5 & Associazione del dispositivo: un dispositivo nuovo compare nella web app e l'Amministratore lo aggiunge alla casa, poi il dispositivo si autentica con una credenziale propria. Il livello di sicurezza vi sembra sufficiente o vi aspettate altro (ad esempio un codice o una conferma fisica sul dispositivo)? & RF-43, RF-44, UC17 \rl
 Q6 & \emph{Provider}: il sistema deve funzionare per forza con un \emph{provider} locale, per forza con uno remoto o con entrambi? & RF-100 -- RF-108, RV-21 \rl
-Q7 & Prove: quali risultati vi aspettate dalle prove (tempi di risposta, riconoscimento della \emph{wake word}, rumore)? Il gruppo propone di fissarli più avanti, quando avrà misurato il prototipo. & RQ-3, RQ-6, RQ-7, RQ-22, RP-1 -- RP-13, PAR-1 -- PAR-23 \rl
+Q7 & Prove: quali risultati vi aspettate dalle prove (tempi di risposta, rumore, riconoscimento della \emph{wake word}: tasso minimo di riconoscimento e numero massimo di attivazioni spurie per ora di RQ-22)? Il gruppo propone di fissarli più avanti, quando avrà misurato il prototipo. & RQ-3, RQ-6, RQ-7, RQ-22, RP-1 -- RP-13, PAR-01 -- PAR-23 \rl
 \end{longtable}
 
 \end{document}
