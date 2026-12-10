@@ -104,7 +104,7 @@
 
 \vspace{12mm}
 {\large\emph{\textbf{Abstract dei contenuti:}}}\\[1mm]
-\begin{minipage}{150mm}\centering Raccolta organica delle informazioni tecniche sulle tecnologie individuate per la realizzazione del sistema FossDot (Piper, Whisper, openWakeWord, Ollama, Silero VAD, Axum e Tokio), con analisi di funzionamento, linguaggi, distribuzione, integrazione architetturale e criticità emerse.\end{minipage}
+\begin{minipage}{150mm}\centering Raccolta organica delle informazioni tecniche sulle tecnologie individuate per la realizzazione del sistema FossDot (Piper, Whisper, openWakeWord, Ollama, Silero VAD, Axum, Tokio, PostgreSQL e identity provider), con analisi di funzionamento, linguaggi, distribuzione, integrazione architetturale e criticità emerse.\end{minipage}
 \vspace*{6mm}
 \end{titlepage}
 
@@ -126,6 +126,7 @@
   >{\hsize=0.95\hsize\raggedright\arraybackslash}X
   >{\hsize=1.90\hsize\raggedright\arraybackslash}X}
 \rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
+0.2.0 & 2026-12-10 & Filippo Rampazzo & Matteo Wu & Aggiunta di PostgreSQL e identity provider \rl
 0.1.0 & 2026-12-02 & Aldo Toffoli & Matteo Wu & Prima stesura del documento sulle tecnologie del progetto FossDot \rl
 \end{tabularx}
 \end{center}
@@ -136,7 +137,7 @@
 \subsection{Scopo del documento}
 Il presente documento raccoglie e consolida le conoscenze acquisite dal gruppo Bending Forks sulle tecnologie fondamentali individuate per l'architettura di FossDot, sia attraverso l'analisi dei requisiti e i confronti con la \gl{proponente} Uranion EMEA LTD, sia tramite lo studio dei \gl{repository} ufficiali e della documentazione di riferimento.
 
-Per ciascuna delle sette tecnologie analizzate (Piper, Whisper, openWakeWord, Ollama, Silero VAD, Axum e Tokio) vengono approfonditi:
+Per ciascuna delle tecnologie analizzate (Piper, Whisper, openWakeWord, Ollama, Silero VAD, Axum, Tokio, PostgreSQL e identity provider) vengono approfonditi:
 \begin{itemize}
 \tightlist
 \item La funzione svolta nel sistema;
@@ -436,7 +437,6 @@ L'uso di Tokio sul server di \emph{bridging} abilita la concorrenza necessaria a
 % ==========================================================================
 % CAPITOLO 11: POSTGRESQL
 % ==========================================================================
-
 \section{PostgreSQL}
 
 \subsection{Funzione e ruolo}
@@ -485,7 +485,72 @@ Il dispositivo fisico XIAO ESP32-S3 non comunica mai direttamente con PostgreSQL
 \end{itemize}
 
 % ==========================================================================
-% CAPITOLO 11: RIEPILOGO E RIFERIMENTI
+% CAPITOLO 12: IDENTITY PROVIDER
+% ==========================================================================
+\section{Autenticazione Utenti e Identity Provider (IdP)}
+
+\subsection{Funzione e ruolo}
+Nell'architettura di FossDot, l'autenticazione e la gestione delle identità degli utenti costituiscono un pilastro critico per la sicurezza e la riservatezza dei dati personali. Piuttosto che gestire manualmente credenziali e password all'interno della tabella utenti del database applicativo (\texttt{password\_hash}), l'architettura adotta un \textbf{Identity Provider (IdP) dedicato} eseguito in un container separato.
+
+In questo modello, l'IdP centralizza registrazione, login, autenticazione multi-fattore (MFA), gestione delle sessioni e rilascio dei token di sicurezza, mentre il server di bridging e l'interfaccia web delegano la verifica dell'identità tramite protocolli standard aperti, mantenendo nel database PostgreSQL applicativo esclusivamente il riferimento all'identità esterna dell'utente.
+
+\subsection{Architettura, protocolli di sicurezza e funzionamento interno}
+La separazione tra dominio applicativo e gestione delle identità si basa su standard consolidati:
+\begin{itemize}
+    \item \textbf{OpenID Connect (OIDC) e OAuth 2.0:} OIDC estende OAuth 2.0 aggiungendo uno strato standardizzato di autenticazione tramite \textbf{ID Token} (in formato JWT firmato) e endpoint di scoperta (\texttt{/.well-known/openid-configuration}) e profilo utente (\texttt{/userinfo});
+    \item \textbf{Authorization Code Flow con PKCE (\textit{Proof Key for Code Exchange}):} è il flusso raccomandato per l'autenticazione dalla web app. Previene attacchi di intercettazione del codice di autorizzazione vincolando lo scambio del token a una sfida crittografica dinamica (\texttt{code\_verifier} / \texttt{code\_challenge}) generata dal client;
+    \item \textbf{Validazione crittografica dei token (JWKS):} il server Axum verifica ogni richiesta autenticata controllando la firma asimmetrica dei token JWT mediante le chiavi pubbliche esposte dall'endpoint \textbf{JWKS} (\textit{JSON Web Key Set}) dell'IdP, oltre a validare rigorosamente i claim standard: emittente (\texttt{iss}), destinatario (\texttt{aud}), scadenza (\texttt{exp}) e validità temporale (\texttt{nbf});
+    \item \textbf{Sessioni sicure e protezione del trasporto:} tutte le comunicazioni verso l'IdP, la web app e il backend avvengono esclusivamente su canali cifrati \textbf{TLS (HTTPS)}. Qualora si adotti uno schema \textit{Backend-for-Frontend} (BFF), i token vengono incapsulati in cookie di sessione con attributi \texttt{HttpOnly}, \texttt{Secure} e \texttt{SameSite=Lax} (o \texttt{Strict}) per mitigare rischi XSS e CSRF;
+    \item \textbf{Autenticazione forte (MFA / Passkey):} l'adozione di un IdP permette di abilitare nativamente fattori aggiuntivi come \textbf{TOTP} (app authenticator) e \textbf{WebAuthn / FIDO2} (Passkey e chiavi hardware), oltre a politiche di robustezza delle password, hashing resistente (Argon2id/PBKDF2) e protezione anti-brute-force.
+\end{itemize}
+
+\subsection{Soluzioni IdP open source confrontate}
+Per il deployment self-hosted in container sono state valutate tre piattaforme Identity Provider open source consolidate:
+
+\begin{itemize}
+    \item \textbf{Keycloak:} piattaforma Identity and Access Management (IAM) maturissima, sviluppata in Java (basata su Quarkus) e progetto CNCF (\textit{Cloud Native Computing Foundation}). Supporta nativamente OIDC, OAuth 2.0, SAML 2.0, federazione LDAP/Active Directory, WebAuthn e gestione granulare di \textit{realm}, ruoli e client.
+    \begin{itemize}
+        \item \textit{Pro:} estremamente completo, standard industriale consolidato, supporto esteso a protocolli e flussi complessi.
+        \item \textit{Contro:} consumo di RAM più elevato rispetto ad alternative moderne, interfaccia amministrativa densa e curva di apprendimento iniziale più ripida.
+        \item \textit{Licenza:} \textbf{Apache License 2.0} (open source permissiva, pienamente compatibile con i requisiti di progetto).
+    \end{itemize}
+
+    \item \textbf{Authentik:} IdP moderno orientato agli ambienti self-hosted, sviluppato principalmente in Python (Django) e Go. Offre un'interfaccia amministrativa intuitiva e un motore flessibile basato su \textit{flows} e \textit{stages} per personalizzare facilmente login, MFA, enrollment e policy di sicurezza.
+    \begin{itemize}
+        \item \textit{Pro:} ottima usabilità, configurazione visuale chiara, supporto nativo a OIDC, OAuth2, SAML, LDAP e Passkey, eccellente integrazione con stack Docker.
+        \item \textit{Contro:} architettura composta da più componenti (server e worker separati), consumo di risorse non trascurabile e alcune funzionalità enterprise riservate all'edizione commerciale.
+        \item \textit{Licenza:} \textbf{MIT License} (con alcune funzionalità enterprise aggiuntive sotto licenza commerciale proprietaria).
+    \end{itemize}
+
+    \item \textbf{Zitadel:} piattaforma IAM cloud-native moderna scritta in Go, progettata con architettura \textit{event-sourced} e orientata ad alte prestazioni, basso footprint di memoria e multi-tenancy nativa.
+    \begin{itemize}
+        \item \textit{Pro:} binario unico leggero con basso consumo di CPU e RAM, supporto nativo a OIDC, OAuth 2.0, Passkey/WebAuthn e API gRPC/REST moderne.
+        \item \textit{Contro:} ecosistema e comunità leggermente più giovani rispetto a Keycloak, minore flessibilità su casi legacy non standard.
+        \item \textit{Licenza:} \textbf{Apache License 2.0} (open source permissiva).
+    \end{itemize}
+\end{itemize}
+
+\subsection{Modalità di implementazione nel progetto}
+L'IdP scelto viene eseguito come servizio dedicato all'interno dello stack \textbf{Docker Compose} di FossDot:
+\begin{itemize}
+    \item \textbf{Isolamento di rete e persistenza:} il container dell'IdP utilizza un proprio database PostgreSQL (o uno schema/database logicamente isolato rispetto ai dati applicativi di FossDot) montato su volume persistente, ed è raggiungibile dall'esterno esclusivamente tramite reverse proxy HTTPS;
+    \item \textbf{Separazione tra autenticazione utenti e dispositivi:} l'IdP gestisce unicamente le identità degli utenti umani che accedono alla web app di gestione; i dispositivi fisici continuano ad autenticarsi tramite credenziali dedicate per-dispositivo (Device Token salvati sotto forma di hash nel DB applicativo) sul canale WebSocket \texttt{wss://}, evitando di legare il ciclo di vita di un dispositivo embedded alle sessioni interattive dell'utente.
+\end{itemize}
+
+\subsection{Integrazione nel servizio di bridging e con il dispositivo}
+Nel database PostgreSQL applicativo di FossDot, la tabella \texttt{users} non contiene alcuna colonna per password o segreti di login, ma memorizza la coppia univoca composta da \texttt{idp\_issuer} (URL dell'emittente OIDC) e \texttt{idp\_subject} (il claim immutabile \texttt{sub} dell'utente).
+
+Quando un utente accede alla web app, completa l'autenticazione presso l'IdP tramite Authorization Code Flow + PKCE. Nelle successive chiamate alle API REST del server di bridging in Rust (Axum), un middleware dedicato verifica la validità crittografica del token (o della sessione BFF), risolve l'identità \texttt{(iss, sub)} nell'utente interno di FossDot e applica i controlli di autorizzazione (\textit{ownership}) su case, stanze, dispositivi e configurazioni LLM/MCP.
+
+\subsection{Criticità ed elementi di contrasto}
+\begin{itemize}
+    \item \textbf{Overhead infrastrutturale nei deployment minimali:} l'introduzione di un IdP dedicato aumenta l'occupazione di RAM e il numero di container nello stack Docker Compose rispetto a una gestione interna con \texttt{password\_hash}; tale costo è tuttavia giustificato dall'elevato guadagno in termini di sicurezza, isolamento e supporto nativo a MFA/Passkey;
+    \item \textbf{Rigore nella validazione dei token lato Axum:} una verifica incompleta dei JWT (ad esempio mancato controllo di \texttt{aud} o accettazione di algoritmi non attesi) può introdurre vulnerabilità gravi; è necessario affidarsi a crate Rust consolidati (es. \texttt{jsonwebtoken} o \texttt{openidconnect}) con caching controllato delle chiavi JWKS;
+    \item \textbf{Manutenzione e aggiornamenti:} trattandosi del punto d'ingresso per l'identità dell'intero sistema self-hosted, l'immagine Docker dell'IdP deve essere mantenuta costantemente aggiornata per recepire tempestivamente eventuali patch di sicurezza.
+\end{itemize}
+
+% ==========================================================================
+% CAPITOLO 13: RIEPILOGO E RIFERIMENTI
 % ==========================================================================
 \section{Riepilogo comparativo e riferimenti}
 
@@ -503,6 +568,7 @@ Silero VAD & Rilevamento voce & Server di \emph{bridging} & Rust (\texttt{ort} /
 Axum & Server Web / WS & Server di \emph{bridging} & Rust (\texttt{std}) & Richiede \texttt{std}; non utilizzabile su firmware \texttt{no\_std} \rl
 Tokio & Runtime asincrono & Server di \emph{bridging} & Rust (\texttt{std}) & Sconsigliato su ESP32-S3; usare Embassy o ESP-IDF sul dispositivo \rl
 PostgreSQL & DBMS & Container Docker & C (client Rust \texttt{sqlx}) & Persistenza su volume Docker; cifratura applicativa per segreti in \texttt{JSONB} \\
+Identity Provider (Keycloak / Authentik / Zitadel) & Autenticazione utenti (OIDC / OAuth2) & Container Docker & Java / Python+Go / Go & Separazione credenziali dal DB applicativo; supporto MFA/Passkey; validazione JWKS in Axum \\
 \end{tabularx}
 \end{center}
 
@@ -527,6 +593,9 @@ PostgreSQL & DBMS & Container Docker & C (client Rust \texttt{sqlx}) & Persisten
 \item Axum: \url{https://github.com/tokio-rs/axum} (consultato il 2026-12-02);
 \item Tokio: \url{https://github.com/tokio-rs/tokio} (consultato il 2026-12-02).
 \item PostgreSQL: \url{https://www.postgresql.org/docs/} e repository mirror \url{https://github.com/postgres/postgres} (consultati il 2026-12-05);
+\item Keycloak: \url{https://www.keycloak.org} e \url{https://github.com/keycloak/keycloak} (consultati il 2026-12-10);
+\item Authentik: \url{https://goauthentik.io} e \url{https://github.com/goauthentik/authentik} (consultati il 2026-12-10);
+\item Zitadel: \url{https://zitadel.com} e \url{https://github.com/zitadel/zitadel} (consultati il 2026-12-10).
 \end{itemize}
 
 \end{document}
