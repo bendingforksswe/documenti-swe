@@ -92,7 +92,7 @@
 
 \vfill
 \begin{tabular}[t]{r|l}
-\textbf{Versione} & 0.1.0 \\
+\textbf{Versione} & 0.2.0 \\
 \textbf{Tipo} & Documento interno \\
 \textbf{Redattore} & Aldo Toffoli \\
 \textbf{Verificatore} & Matteo Wu \\
@@ -434,7 +434,58 @@ L'uso di Tokio sul server di \emph{bridging} abilita la concorrenza necessaria a
 \end{itemize}
 
 % ==========================================================================
-% CAPITOLO 10: RIEPILOGO E RIFERIMENTI
+% CAPITOLO 11: POSTGRESQL
+% ==========================================================================
+
+\section{PostgreSQL}
+
+\subsection{Funzione e ruolo}
+PostgreSQL è un sistema di gestione di basi di dati relazionale ad oggetti (ORDBMS) open source, maturo e ad alte prestazioni. Nel sistema FossDot funge da livello di persistenza centrale dell'intero ecosistema self-hosted: memorizza i dati strutturati dell'applicazione (account utenti, case, stanze, dispositivi registrati, associazioni e permessi), le configurazioni flessibili dei provider LLM, delle Skill e dei server MCP, il contesto personalizzato per singolo utente (in formato Markdown) e la cronologia delle conversazioni.
+
+\subsection{Architettura e funzionamento interno}
+PostgreSQL adotta un'architettura client-server multi-processo con garanzie transazionali ACID complete e controllo della concorrenza Multi-Version Concurrency Control (MVCC), che consente di eseguire letture senza bloccare le scritture e viceversa.
+
+Sul piano del modello dati, la scelta di un DBMS relazionale rispetto a una soluzione puramente NoSQL deriva dalla natura fortemente gerarchica e relazionata del dominio di FossDot (utenti $\rightarrow$ case $\rightarrow$ stanze $\rightarrow$ dispositivi), dove vincoli di integrità referenziale, unicità e transazioni atomiche evitano stati inconsistenti o dispositivi orfani. Allo stesso tempo, PostgreSQL supera i limiti di rigidità dello schema classico grazie al supporto nativo ai tipi semi-strutturati e testuali:
+\begin{itemize}
+    \item \textbf{Tipo \texttt{JSONB} (Binary JSON):} a differenza del tipo \texttt{JSON} testuale, \texttt{JSONB} memorizza i dati in un formato binario già parsato e strutturato, eliminando spazi superflui, preservando i tipi nativi e velocizzando le interrogazioni. Nel progetto consente di salvare configurazioni eterogenee (parametri specifici dei provider LLM, trasporti e configurazioni dei server MCP, definizioni delle Skill e metadati delle chiamate ai tool) senza proliferazione di tabelle sparse;
+    \item \textbf{Operatori dedicati per \texttt{JSONB}:} PostgreSQL mette a disposizione operatori nativi per estrarre e interrogare campi annidati, tra cui \texttt{->} (estrazione come \texttt{jsonb}), \texttt{->>} (estrazione come testo \texttt{TEXT}), \texttt{\#>} e \texttt{\#>>} (navigazione di percorsi tramite array di chiavi), \texttt{@>} (verifica di contenimento tra strutture JSON) e \texttt{?}, \texttt{?|}, \texttt{?\&} (verifica dell'esistenza di chiavi);
+    \item \textbf{Persistenza del contesto Markdown su colonna \texttt{TEXT}:} il contesto personalizzato di ciascun utente viene salvato direttamente in una colonna \texttt{TEXT} UTF-8 (eventualmente affiancata da una tabella di storico/versionamento), evitando qualsiasi dipendenza dal file system effimero dei container e garantendo transazionalità, backup centralizzati e indicizzazione full-text (\texttt{tsvector});
+    \item \textbf{Strategie di indicizzazione e prestazioni:} per i volumi tipici di un'installazione domestica o di piccolo ufficio le letture per chiave primaria risultano istantanee; qualora si rendano necessarie ricerche frequenti all'interno dei campi \texttt{JSONB}, PostgreSQL supporta sia indici \textbf{GIN} (\textit{Generalized Inverted Index}, ideali per operatori di contenimento \texttt{@>} e presenza chiavi \texttt{?}), sia indici \textbf{B-Tree su espressione} (es. su \texttt{(llm\_config ->> 'provider')}) per accelerare filtri su singoli attributi evitando il sovraccarico in scrittura di un indice GIN completo.
+\end{itemize}
+
+\subsection{Linguaggi e implementazioni disponibili}
+\begin{itemize}
+    \item \textbf{Core del DBMS:} sviluppato interamente in linguaggio C, distribuito con licenza open source permissiva (PostgreSQL License, assimilabile a MIT/BSD);
+    \item \textbf{Ecosystem Rust (lato server di bridging):} supporto asincrono maturo tramite \texttt{sqlx} (con verifica delle query SQL a compile-time e connection pooling integrato su runtime Tokio) oppure tramite \texttt{tokio-postgres} e ORM/query builder come \texttt{SeaORM} o \texttt{Diesel};
+    \item \textbf{Ecosystem Web / Microservizi:} client ufficiali e driver nativi consolidati per TypeScript/Node.js (\texttt{pg}, Prisma, Drizzle) e Python (\texttt{psycopg}, SQLAlchemy).
+\end{itemize}
+
+\subsection{Modalità di implementazione nel progetto}
+In FossDot, PostgreSQL viene distribuito come servizio containerizzato dedicato all'interno dello stack Docker Compose utilizzando l'immagine ufficiale \texttt{postgres} (versione 16 o 17 Alpine/Debian). Per garantire la persistenza e l'isolamento dei dati:
+\begin{itemize}
+    \item La directory dei dati (\texttt{/var/lib/postgresql/data}) è montata su un \textbf{volume Docker persistente} dedicato, evitando la perdita dello stato al riavvio o all'aggiornamento dei container;
+    \item Il container è collegato esclusivamente alla \textbf{rete interna privata} di Docker Compose, senza esporre la porta TCP \texttt{5432} verso la rete locale o esterna (salvo configurazioni esplicite di debug);
+    \item Le credenziali di accesso vengono iniettate tramite variabili d'ambiente o Docker Secrets, applicando il principio del minimo privilegio per l'utenza applicativa del servizio di bridging;
+    \item Qualora in futuro emergesse l'esigenza di archiviare file binari voluminosi (es. registrazioni audio o snapshot), lo stack potrà essere affiancato da un object storage S3-compatibile self-hosted (come Garage o SeaweedFS), lasciando a PostgreSQL i dati transazionali e relazionali.
+\end{itemize}
+
+\subsection{Integrazione nel servizio di bridging e con il dispositivo}
+Il dispositivo fisico XIAO ESP32-S3 non comunica mai direttamente con PostgreSQL, ma interagisce esclusivamente con il server di bridging tramite WebSocket autenticato. Sul server Rust (Axum + Tokio), il pool di connessioni verso PostgreSQL viene condiviso nello stato dell'applicazione (\texttt{Arc<AppState>}) e utilizzato per:
+\begin{enumerate}
+    \item Verificare all'handshake WebSocket la validità e l'eventuale revoca del token univoco del dispositivo (memorizzato esclusivamente sotto forma di hash crittografico);
+    \item Recuperare in tempo reale la configurazione del provider LLM, le Skill abilitate, i server MCP collegati e il contesto Markdown associati al dispositivo e all'utente;
+    \item Persistere in modo asincrono i messaggi della cronologia conversazionale (modellati come singole righe per messaggio anziché come un unico array JSON monolitico, così da favorire paginazione e pulizia storica) e gli aggiornamenti di stato dei dispositivi e delle stanze provenienti dalla web app.
+\end{enumerate}
+
+\subsection{Criticità ed elementi di contrasto}
+\begin{itemize}
+    \item \textbf{Protezione dei segreti applicativi:} il salvataggio di chiavi API di provider esterni (OpenAI, Anthropic, ecc.) o token di server MCP all'interno di colonne \texttt{JSONB} richiede la cifratura a livello applicativo prima della scrittura nel database, poiché la sola persistenza su DB non protegge da eventuali dump non autorizzati;
+    \item \textbf{Uso improprio di \texttt{JSONB} al posto dello schema relazionale:} abusare di \texttt{JSONB} per entità fortemente relazionate o soggette a vincoli di integrità (come l'appartenenza di un dispositivo a una stanza o a un utente) ridurrebbe i benefici dei vincoli SQL e complicherebbe le query; è pertanto necessario riservare \texttt{JSONB} ai soli parametri eterogenei e mantenere colonne tipizzate e chiavi esterne per l'ossatura del dominio;
+    \item \textbf{Gestione delle migrazioni:} l'evoluzione dello schema nel tempo (nuovi campi, indici o tabelle) deve essere governata tramite migrazioni SQL versionate ed eseguite in modo controllato all'avvio del servizio di bridging (es. tramite \texttt{sqlx::migrate!}).
+\end{itemize}
+
+% ==========================================================================
+% CAPITOLO 11: RIEPILOGO E RIFERIMENTI
 % ==========================================================================
 \section{Riepilogo comparativo e riferimenti}
 
@@ -451,6 +502,7 @@ Ollama & LLM locale & Container Docker & Go + C++ (\texttt{llama.cpp}) & Richied
 Silero VAD & Rilevamento voce & Server di \emph{bridging} & Rust (\texttt{ort} / ONNX) & Richiede frame fissi da 512 campioni (32 ms a 16 kHz); non sostituisce la wake word \rl
 Axum & Server Web / WS & Server di \emph{bridging} & Rust (\texttt{std}) & Richiede \texttt{std}; non utilizzabile su firmware \texttt{no\_std} \rl
 Tokio & Runtime asincrono & Server di \emph{bridging} & Rust (\texttt{std}) & Sconsigliato su ESP32-S3; usare Embassy o ESP-IDF sul dispositivo \rl
+PostgreSQL & DBMS & Container Docker & C (client Rust \texttt{sqlx}) & Persistenza su volume Docker; cifratura applicativa per segreti in \texttt{JSONB} \\
 \end{tabularx}
 \end{center}
 
@@ -474,6 +526,7 @@ Tokio & Runtime asincrono & Server di \emph{bridging} & Rust (\texttt{std}) & Sc
 \item Silero VAD: \url{https://github.com/snakers4/silero-vad} (consultato il 2026-12-02);
 \item Axum: \url{https://github.com/tokio-rs/axum} (consultato il 2026-12-02);
 \item Tokio: \url{https://github.com/tokio-rs/tokio} (consultato il 2026-12-02).
+\item PostgreSQL: \url{https://www.postgresql.org/docs/} e repository mirror \url{https://github.com/postgres/postgres} (consultati il 2026-12-05);
 \end{itemize}
 
 \end{document}
