@@ -1,10 +1,10 @@
 flowchart TD
-  A["Wake word rilevata<br/>apertura sessione"] --> B{"Parlato iniziato<br/>entro 4-5 s?"}
+  A["Wake word rilevata<br/>apertura sessione"] --> B{"Parlato iniziato<br/>entro PAR-05?"}
   B -- "no" --> X["Annulla la richiesta<br/>LED spento, nessun invio al provider"]
-  B -- "sì" --> C["Acquisizione in corso<br/>frame da 20-40 ms al server"]
-  C --> D{"Silenzio continuo<br/>di circa 1 s?"}
+  B -- "sì" --> C["Acquisizione in corso<br/>frame audio al server (PAR-07)"]
+  C --> D{"Silenzio continuo<br/>di durata PAR-04?"}
   D -- "sì" --> F["Fine richiesta<br/>chiusura ascolto"]
-  D -- "no" --> E{"Durata totale<br/>oltre 15 s?"}
+  D -- "no" --> E{"Durata totale<br/>oltre PAR-06?"}
   E -- "no" --> C
   E -- "sì" --> F
   F --> G{"Trascrizione<br/>vuota o non valida?"}

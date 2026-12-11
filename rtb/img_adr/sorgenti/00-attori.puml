@@ -1,0 +1,19 @@
+@startuml
+!include _stile.iuml
+top to bottom direction
+rectangle "Attori secondari" {
+  actor "Provider AI" as PAI
+  actor "Server MCP" as SMCP
+  actor "Servizio di\naggiornamento\ndel firmware" as SAF
+  actor "Utente remoto" as UR
+}
+rectangle "Attori primari" {
+  actor "Utente" as U
+  actor "Membro" as M
+  actor "Amministratore" as A
+  actor "Utente non autenticato" as UNA
+}
+M -up-|> U
+A -up-|> M
+UNA -[hidden]right-> PAI
+@enduml

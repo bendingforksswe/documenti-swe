@@ -1,0 +1,46 @@
+@startuml
+!include _stile.iuml
+actor "Amministratore" as A
+actor "Membro" as M
+actor "Server MCP" as SMCP
+rectangle "Fossdot -- web app" {
+  package "UC34 -- Gestione delle skill" {
+    usecase "UC34.1 -- Elenco" as UC341
+    usecase UC342 as "UC34.2 -- Caricamento
+--
+punti di estensione:
+validazione"
+    usecase "UC34.3 -- Formato della\nskill non valido" as UC343
+    usecase "UC34.4 -- Configurazione\ndei parametri" as UC344
+    usecase "UC34.5 -- Abilitazione\nper dispositivo" as UC345
+    usecase "UC34.6 -- Rimozione" as UC346
+    usecase "UC34.7 -- Autorizzazione\nesterna" as UC347
+  }
+  package "UC35 -- Gestione dei server MCP" {
+    usecase "UC35.1 -- Aggiunta" as UC351
+    usecase "UC35.2 -- Visualizzazione\ne selezione degli strumenti" as UC352
+    usecase "UC35.3 -- Rimozione" as UC353
+    usecase "UC35.4 -- Server MCP\nnon raggiungibile" as UC354
+  }
+  usecase "UC36 -- Gestione\ndel contesto" as UC36
+  usecase "UC37 -- Cronologia\ndelle conversazioni" as UC37
+  usecase "UC38 -- Gestione degli\naggiornamenti del firmware" as UC38
+}
+A -- UC341
+A -- UC342
+A -- UC344
+A -- UC345
+A -- UC346
+A -- UC347
+A -- UC351
+A -- UC352
+A -- UC353
+A -- UC36
+A -- UC38
+UC37 -- M
+UC351 -- SMCP
+UC352 -- SMCP
+UC342 <.. UC343 : <<extend>>\n[file non valido]
+UC351 <.. UC354 : <<extend>>\n[server non raggiungibile]
+UC352 <.. UC354 : <<extend>>\n[server non raggiungibile]
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+!include _stile.iuml
+actor "Amministratore" as A
+actor "Membro" as M
+rectangle "Fossdot -- web app" {
+  package "UC29 -- Gestione delle stanze" {
+    usecase "UC29.1 -- Creazione" as UC291
+    usecase "UC29.2 -- Rinomina" as UC292
+    usecase "UC29.3 -- Eliminazione" as UC293
+  }
+  package "UC30 -- Gestione dei dispositivi" {
+    usecase "UC30.1 -- Elenco" as UC301
+    usecase "UC30.2 -- Dettaglio" as UC302
+    usecase "UC30.3 -- Rinomina" as UC303
+    usecase "UC30.4 -- Assegnazione\na una stanza" as UC304
+    usecase "UC30.5 -- Dissociazione" as UC305
+    usecase "UC30.6 -- Aggiunta" as UC306
+  }
+  usecase "UC17 -- Aggiunta del\ndispositivo alla casa" as UC17
+}
+A -- UC291
+A -- UC292
+A -- UC293
+A -- UC303
+A -- UC304
+A -- UC305
+A -- UC306
+UC301 -- M
+UC302 -- M
+UC306 ..> UC17 : <<include>>
+@enduml
