@@ -1,0 +1,331 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{libertinus}
+\usepackage{amssymb}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=22mm,right=22mm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\graphicspath{{../../../assets/}{../../assets/}{../assets/}{assets/}}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Dati del verbale (da impostare una sola volta) ----------
+\newcommand{\vnum}{12}                     % numero progressivo del verbale interno
+\newcommand{\vdata}{2026-12-03}           % data della riunione, formato ISO
+\newcommand{\vdataestesa}{3 dicembre 2026}   % data della riunione per esteso
+
+% Palette colori del gruppo Bending Forks
+\definecolor{bfblue}{HTML}{1B3F9E}
+\definecolor{bfrow}{HTML}{F2F5FC}
+\definecolor{bfline}{HTML}{C9D1E6}
+\definecolor{bfhead}{HTML}{2E6BE6}
+
+% Macro di formattazione interna Bending Forks
+\newcommand{\ph}[1]{\textcolor{red}{[#1]}}                        % segnaposto da completare
+\newcommand{\gl}[1]{\emph{#1}\textsubscript{\scriptsize G}}       % termine del Glossario
+\newcommand{\thc}[1]{\textcolor{white}{\textbf{#1}}}              % cella di intestazione delle tabelle
+\newcommand{\rl}{\arrayrulecolor{bfline}\hline}                   % riga di separazione delle tabelle
+\newcommand{\presente}{$\blacksquare$ & $\square$}                % colonne Presente / Assente
+\newcommand{\assente}{$\square$ & $\blacksquare$}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+
+\setlist{topsep=2pt}
+\setlist[itemize]{leftmargin=1.3em,label=\textbullet}
+\setlist[enumerate]{leftmargin=1.6em}
+\setlength{\parindent}{0pt}
+\sloppy
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.45}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Formattazione titoli sezioni
+\titleformat{\section}{\LARGE\bfseries\color{bfblue}\raggedright}{\thesection.}{0.3em}{}[{\color{bfblue}\vspace{-2pt}\titlerule[0.9pt]}]
+\titleformat{\subsection}{\Large\bfseries\color{bfblue}\raggedright}{\thesubsection.}{0.3em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\raggedright}{\thesubsubsection.}{0.3em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{3pt}
+
+% Indice cliccabile con trattini fino al numero di pagina
+\contentsmargin{2.2em}
+\newcommand{\bfleader}{\titlerule*[0.32em]{\textendash}}
+\titlecontents{section}[0pt]{\addvspace{5pt}\large\bfseries}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+\titlecontents{subsection}[1.2em]{\addvspace{0pt}}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+\titlecontents{subsubsection}[2.4em]{\addvspace{0pt}}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+
+% Intestazione e piè di pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{bfhead}\textls[120]{BENDING FORKS}}
+\fancyhead[R]{\footnotesize\sffamily Verbale interno n. \vnum}
+\fancyfoot[C]{\small Pagina \thepage}
+\renewcommand{\headrulewidth}{0.9pt}
+
+% Colorazione alternata delle righe delle tabelle
+\newcommand{\bftable}{\rowcolors{2}{bfrow}{white}}
+\usepackage{etoolbox}
+\AtBeginEnvironment{tabularx}{\bftable}
+
+\begin{document}
+
+% ---------- Copertina ----------
+\begin{titlepage}
+\centering
+\vspace*{4mm}
+\includegraphics[width=105mm]{logo-bending-forks-trasparente.png}\\[4mm]
+\underline{bending.forks.swe@gmail.com}
+
+\vspace{42mm}
+{\fontsize{24}{28}\selectfont\bfseries Verbale interno n. \vnum\par}
+\vspace{4mm}
+{\Large\color{bfblue} Riunione del \vdataestesa\par}
+
+\vfill
+\begin{tabular}[t]{r|l}
+\textbf{Responsabile} & Luca Stangherlin \\
+\textbf{Segretario} & Aldo Toffoli \\
+\textbf{Verificatore} & \ph{Nome Cognome} \\
+\end{tabular}
+\hspace{14mm}
+\begin{tabular}[t]{r|l}
+\textbf{Versione} & 0.1.0 \\
+\textbf{Tipo} & Verbale interno \\
+\textbf{Destinatari} & \emph{Gruppo Bending Forks} \\
+ & \emph{Prof. Tullio Vardanega} \\
+ & \emph{Prof. Riccardo Cardin} \\
+\end{tabular}
+
+\vspace{12mm}
+{\large\emph{\textbf{Abstract dei contenuti:}}}\\[1mm]
+\begin{minipage}{150mm}\centering Sintesi e decisioni emerse durante la riunione interna del gruppo del \vdataestesa, riguardante l'aggiornamento delle Norme di progetto, le convenzioni su GitHub, l'Analisi delle tecnologie, i rapporti con la proponente e la gestione del Piano di progetto.\end{minipage}
+\vspace*{6mm}
+\end{titlepage}
+
+% ---------- Indice ----------
+\vspace*{2mm}
+{\fontsize{22}{26}\selectfont\bfseries Indice\par}
+\vspace{6mm}
+\makeatletter\@starttoc{toc}\makeatother
+\newpage
+
+% ---------- Registro delle versioni ----------
+% Una riga per versione, dalla più recente alla più vecchia.
+% Versione nel formato X.Y.Z (Norme di progetto, Versionamento dei documenti): la prima stesura
+% è 0.1.0, le correzioni aumentano Z (es. 0.1.1), la verifica con firma porta a 1.0.0.
+\hypertarget{registro-delle-versioni}{%
+\section{Registro delle versioni}}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{
+  >{\hsize=0.60\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.75\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+  >{\hsize=1.95\hsize\raggedright\arraybackslash}X
+}
+\rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
+0.1.0 & 2026-12-13 & Aldo Toffoli & \ph{Verificatore} & Redazione del verbale \\ \rl
+\end{tabularx}
+\end{center}
+
+% ---------- Informazioni generali ----------
+\hypertarget{informazioni-generali}{%
+\section{Informazioni generali}}
+
+\hypertarget{durata-e-luogo}{%
+\subsection{Durata e luogo}}
+
+\begin{itemize}
+\tightlist
+\item \textbf{Data:} \vdata;
+\item \textbf{Inizio:} 15:15;
+\item \textbf{Fine:} 16:31;
+\item \textbf{Luogo / modalità:} in remoto, tramite Discord.
+\end{itemize}
+
+\hypertarget{partecipanti}{%
+\subsection{Partecipanti}}
+
+% Per ogni componente: ruolo in carica nel periodo e \presente oppure \assente.
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{2.2cm}}
+\rowcolor{bfblue}\thc{Nome e cognome} & \thc{Ruolo} & \thc{Presente} & \thc{Assente} \\
+Marco Beltrame & Analista & \presente \\ \rl
+Lorenzo Milanese & Analista & \presente \\ \rl
+Filippo Rampazzo & Progettista & \presente \\ \rl
+Nicholas Salmaso & Progettista & \presente \\ \rl
+Luca Stangherlin & Responsabile & \presente \\ \rl
+Aldo Toffoli & Amministratore & \presente \\ \rl
+Matteo Wu & Verificatore & \assente \\ \rl
+\end{tabularx}
+\end{center}
+
+% ---------- Ordine del giorno ----------
+\hypertarget{ordine-del-giorno}{%
+\section{Ordine del giorno}}
+
+\begin{enumerate}
+\tightlist
+\item \hyperlink{odg-1}{Aggiornamento delle Norme di progetto e flusso su GitHub};
+\item \hyperlink{odg-2}{Presentazione dell'Analisi delle tecnologie};
+\item \hyperlink{odg-3}{Rapporti con la proponente e incontro esterno};
+\item \hyperlink{odg-4}{Diario di bordo, rendicontazione e Piano di progetto};
+\item \hyperlink{varie-ed-eventuali}{Varie ed eventuali}.
+\end{enumerate}
+\newpage
+
+% ---------- Discussione e decisioni ----------
+\hypertarget{discussione-e-decisioni}{%
+\section{Discussione e decisioni}}
+
+\hypertarget{odg-1}{%
+\subsection{Aggiornamento delle Norme di progetto e flusso su GitHub}}
+
+\textbf{Discussione:}\\
+Milanese e Beltrame presentano l'aggiornamento delle Norme di progetto (v0.4.0), redatto per allineare il regolamento alle pratiche operative adottate dal gruppo. Per la gestione delle \emph{issue} su \gl{GitHub}, il gruppo conferma l'uso di due sole \gl{milestone} (\gl{RTB}, con data provvisoria al 2026-01-31, e \gl{PB}), assegnando il periodo corrente tramite \emph{label} (\texttt{P2}), nonché l'uso costante delle colonne della \gl{board} del \gl{GitHub Project} (\emph{Backlog}, \emph{To Do}, \emph{In progress}, \emph{In review}). Viene inoltre richiamato il rispetto delle convenzioni sui titoli delle \emph{issue} e sui nomi dei \gl{branch} (\texttt{issue-<numero>-<breve-descrizione>}), invitando Toffoli a ripresentare la \gl{pull request} per l'\emph{issue}~\#62 sul \emph{branch} conforme dopo la chiusura della precedente.
+
+Beltrame propone di adottare il metodo \emph{squash and merge} al posto del \gl{merge} tradizionale, così da generare un unico \gl{commit} per ciascuna \emph{pull request} sul ramo \texttt{main} ed evitare \emph{commit} di unione superflui. Il gruppo discute inoltre il versionamento dei verbali (che altrimenti resterebbero sempre alla versione \texttt{0.Y.Z}), la responsabilità di redazione e aggiornamento del Piano di progetto e la conferma delle riunioni interne fisse il lunedì e il giovedì. Al termine della riunione Milanese comunica di aver caricato la versione aggiornata delle Norme di progetto e di aver configurato le impostazioni del \gl{repository} abilitando esclusivamente l'unione con \emph{squash and merge}.
+
+\textbf{Decisioni prese:}
+\begin{itemize}
+\tightlist
+\item[$\checkmark$] \textbf{[VI-\vnum-01]} Le \emph{issue} utilizzano esclusivamente le \emph{milestone} \texttt{RTB} e \texttt{PB}, mentre il periodo del Piano di progetto (\texttt{P2}) è indicato tramite \emph{label};
+\item[$\checkmark$] \textbf{[VI-\vnum-02]} Su GitHub si adotta esclusivamente l'unione con \emph{squash and merge}, eseguita dal Verificatore insieme all'eliminazione del \emph{branch};
+\item[$\checkmark$] \textbf{[VI-\vnum-03]} I verbali interni ed esterni passano alla versione \texttt{1.0.0} una volta verificati e firmati; eventuali modifiche successive richieste dalla \gl{proponente} sui verbali esterni incrementano la versione \emph{patch} (\texttt{1.0.1});
+\item[$\checkmark$] \textbf{[VI-\vnum-04]} Le riunioni interne si svolgono regolarmente il lunedì e il giovedì;
+\item[$\checkmark$] \textbf{[VI-\vnum-05]} La stesura iniziale del Piano di progetto è completata da Beltrame e Milanese, mentre gli aggiornamenti periodici successivi spettano al Responsabile.
+\end{itemize}
+
+\textbf{Motivazione:}\\
+Allineare le Norme di progetto al reale modo di operare del gruppo, mantenere ordinata la cronologia dei \emph{commit}, evitare che i verbali approvati risultino in bozza e chiarire la responsabilità sul Piano di progetto.
+
+\textbf{Incaricati:} Beltrame, Milanese, Stangherlin, Toffoli
+
+\hypertarget{odg-2}{%
+\subsection{Presentazione dell'Analisi delle tecnologie}}
+
+\textbf{Discussione:}\\
+Toffoli espone la prima bozza del documento interno Analisi delle tecnologie (\emph{issue}~\#62), redatto con il supporto dell'intelligenza artificiale e verificato rispetto ai \emph{repository} ufficiali delle tecnologie individuate. Per i servizi lato server eseguiti in \emph{container} \gl{Docker} (Piper per il \gl{TTS} e Whisper/Faster Whisper per l'\gl{STT}), Toffoli e Rampazzo ritengono preferibile usare i linguaggi nativi o ufficialmente supportati (Python o C++) comunicanti via HTTP/HTTPS, evitando \emph{wrapper} comunitari in \gl{Rust} o altri linguaggi che aggiungerebbero complessità a fronte di un collo di bottiglia collocato principalmente nell'\gl{LLM} e nel trasferimento in rete.
+
+Per l'STT, Toffoli osserva che Whisper elabora l'audio \gl{PCM} a 16~kHz mono ricevuto via \gl{WebSocket} suddividendolo in finestre da 30 secondi: poiché le richieste vocali durano sensibilmente meno (circa 7--8 secondi, con un limite massimo ipotizzato di 15--20 secondi), gli zeri di riempimento possono causare allucinazioni; si valuta pertanto l'impiego di un secondo \gl{VAD} leggero interno al \emph{container} STT e la scelta del modello in base a RAM, VRAM e CPU del server.
+
+Per la \gl{wake word} sul dispositivo, Toffoli segnala che OpenWakeWord ha una \gl{pipeline} a tre stadi pensata per CPU desktop o \gl{SBC} e risulta troppo onerosa e priva di supporto \texttt{no\_std} in Rust per il microcontrollore \gl{ESP32-S3}; come alternative compatibili emergono MicroWakeWord (modello singolo quantizzato TFLite Micro per ESP32-S3) oppure le librerie ufficiali Espressif (WakeNet in C). Per l'esecuzione locale dell'LLM tramite \gl{Ollama} sul server si stima un fabbisogno indicativo tra 8 e 16~GB di VRAM in base alle dimensioni del modello.
+
+Toffoli stima il documento completo al 65\% circa. Trattandosi di un documento interno di supporto e ritenendo prematuro produrre i diagrammi \gl{UML}, Rampazzo propone che i Progettisti ne assumano il completamento insieme alle prime prove pratiche sulle tecnologie.
+
+\textbf{Decisioni prese:}
+\begin{itemize}
+\tightlist
+\item[$\checkmark$] \textbf{[VI-\vnum-06]} I Progettisti (Rampazzo e Salmaso) prendono in carico il completamento dell'Analisi delle tecnologie e le sperimentazioni pratiche sulle tecnologie descritte;
+\item[$\checkmark$] \textbf{[VI-\vnum-07]} Per i servizi containerizzati lato server (STT e TTS) si privilegiano le implementazioni nei linguaggi nativi o ufficiali (Python/C++) rispetto a \emph{wrapper} comunitari;
+\item[$\checkmark$] \textbf{[VI-\vnum-08]} Sul dispositivo ESP32-S3 si scarta OpenWakeWord a favore della valutazione di MicroWakeWord o delle librerie ufficiali Espressif (WakeNet).
+\end{itemize}
+
+\textbf{Motivazione:}\\
+Contenere la complessità implementativa dei servizi lato server, prevenire criticità prestazionali e di compatibilità su ESP32-S3 e consentire ai Progettisti di validare le tecnologie prima della progettazione UML.
+
+\textbf{Incaricati:} Rampazzo, Salmaso, Toffoli
+
+\hypertarget{odg-3}{%
+\subsection{Rapporti con la proponente e incontro esterno}}
+
+\textbf{Discussione:}\\
+Stangherlin completa l'accesso al canale Mattermost di \emph{Uranion} tramite il collegamento recuperato da Discord. Tuttavia, la proponente non ha ancora risposto né all'email inviata la settimana precedente con il riepilogo dei \gl{casi d'uso} né al messaggio del 2026-12-02 su Mattermost relativo all'incontro previsto per venerdì 2026-12-04. Il gruppo ribadisce la necessità di ottenere conferma sui casi d'uso per rispettare la scadenza del 2026-12-11 dell'\gl{Analisi dei requisiti} (VI-11-05) e di ricevere aggiornamenti sulla consegna dell'\emph{hardware}, inclusa l'eventuale sede per il ritiro. Viene infine confermato che per la gestione operativa delle attività il gruppo continua a usare GitHub in attesa di eventuali sviluppi sullo strumento della proponente.
+
+\textbf{Decisioni prese:}
+\begin{itemize}
+\tightlist
+\item[$\checkmark$] \textbf{[VI-\vnum-09]} Il gruppo attende fino alla mattina del 2026-12-04 l'eventuale invio del link Google Meet da parte di \emph{Uranion}; in assenza di risposta entro l'orario previsto per la chiamata, il Responsabile invia un'email per proporre l'incontro nella settimana successiva (tenendo conto della festività del 2026-12-08) e chiedere aggiornamenti sui componenti \emph{hardware};
+\item[$\checkmark$] \textbf{[VI-\vnum-10]} Il gruppo mantiene GitHub come strumento principale per il tracciamento di \emph{issue} e attività.
+\end{itemize}
+
+\textbf{Motivazione:}\\
+Evitare solleciti superflui prima dell'orario concordato, predisponendo un contatto formale via email per sbloccare l'approvazione dei casi d'uso e verificare lo stato dell'\emph{hardware}.
+
+\textbf{Incaricati:} Stangherlin\\
+\textbf{Scadenza:} 2026-12-04
+
+\hypertarget{odg-4}{%
+\subsection{Diario di bordo, rendicontazione e Piano di progetto}}
+
+\textbf{Discussione:}\\
+Salmaso segnala che dal calendario del corso non è previsto alcun diario di bordo per lunedì 2026-12-07. Il gruppo ricorda inoltre a tutti i componenti di verificare e completare le proprie ore nel file condiviso di rendicontazione (in particolare per il periodo P1, nel quale mancano le ore recenti di Salmaso), così da poter aggiornare correttamente il Piano di progetto. Stangherlin conferma che curerà l'aggiornamento del Piano di progetto relativo al periodo P2 al termine dello \emph{sprint}, con il supporto di Beltrame e Milanese per illustrarne la struttura.
+
+\textbf{Decisioni prese:}
+\begin{itemize}
+\tightlist
+\item[$\checkmark$] \textbf{[VI-\vnum-11]} Non viene preparato alcun diario di bordo per il 2026-12-07;
+\item[$\checkmark$] \textbf{[VI-\vnum-12]} Tutti i componenti controllano e completano la rendicontazione delle ore nel foglio condiviso;
+\item[$\checkmark$] \textbf{[VI-\vnum-13]} Beltrame e Milanese illustrano a Stangherlin la struttura del Piano di progetto in vista dell'aggiornamento di fine periodo P2.
+\end{itemize}
+
+\textbf{Incaricati:}Beltrame, Milanese, Stangherlin
+
+\hypertarget{varie-ed-eventuali}{%
+\subsection{Varie ed eventuali}}
+
+\textbf{Discussione:}\\
+Qualora l'incontro esterno con la proponente del 2026-12-04 non dovesse svolgersi e non emergessero novità urgenti, il gruppo valuta di accorpare gli aggiornamenti nella riunione interna successiva, riportandone la motivazione nel verbale.
+
+\newpage
+
+% ---------- Azioni da intraprendere ----------
+\hypertarget{azioni-da-intraprendere}{%
+\section{Azioni da intraprendere}}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\hsize=2.00\hsize\raggedright\arraybackslash}X >{\hsize=1.00\hsize\raggedright\arraybackslash}X >{\hsize=0.75\hsize\centering\arraybackslash}X >{\hsize=0.65\hsize\centering\arraybackslash}X >{\hsize=0.60\hsize\centering\arraybackslash}X}
+\rowcolor{bfblue}\thc{Descrizione} & \thc{Incaricati} & \thc{Scadenza} & \thc{Priorità} & \thc{Issue} \\
+Riaprire il \emph{branch} e la \emph{pull request} della prima bozza di Analisi delle tecnologie secondo le convenzioni del gruppo & Toffoli & -- & Media & \#62 \\ \rl
+Verificare e completare l'unione della \emph{pull request} di aggiornamento delle Norme di progetto & Beltrame, Wu & -- & Alta & \#65 \\ \rl
+Attendere il riscontro di \emph{Uranion} per l'incontro del 2026-12-04 ed eventualmente inviare un'email per riproporlo e chiedere aggiornamenti sull'\emph{hardware} & Stangherlin & 2026-12-04 & Alta & -- \\ \rl
+Proseguire l'aggiornamento dell'Analisi dei requisiti in vista dell'approvazione da parte della proponente & Beltrame, Milanese & 2026-12-11 & Alta & -- \\ \rl
+Completare l'Analisi delle tecnologie e avviare le sperimentazioni pratiche sulle tecnologie scelte & Rampazzo, Salmaso & -- & Media & -- \\ \rl
+Verificare e completare le ore svolte nel foglio condiviso di rendicontazione & - & -- & Media & -- \\ \rl
+Illustrare la struttura del Piano di progetto al Responsabile per l'aggiornamento di fine periodo P2 & Beltrame, Milanese, Stangherlin & 2026-12-14 & Media & -- \\ \rl
+\end{tabularx}
+\end{center}
+
+% ---------- Prossima riunione ----------
+\hypertarget{prossima-riunione}{%
+\section{Pianificazione della prossima riunione}}
+
+\begin{itemize}
+\tightlist
+\item \textbf{Data proposta:} 2026-12-04 (riunione esterna con la proponente, in attesa di conferma) e 2026-12-07 (riunione interna);
+\item \textbf{Ora prevista:} 15:00 (riunione interna); da definire per l'incontro esterno;
+\item \textbf{Luogo / modalità:} in remoto, tramite Discord (riunione interna) o Google Meet (riunione esterna);
+\item \textbf{Ordine del giorno preliminare:} riscontro della proponente sui casi d'uso e stato dell'Analisi dei requisiti, aggiornamenti sui componenti \emph{hardware}, stato del Piano di progetto e prime prove sulle tecnologie.
+\end{itemize}
+
+% ---------- Firme ----------
+% Le firme si aggiungono dopo la verifica: per ciascun firmatario, subito prima di \rule,
+% inserire la sua immagine della firma presa da assets/ (file firma_<nome>), racchiusa in
+% un makebox largo 0pt, come nei verbali precedenti. Finché le immagini mancano,
+% il sito considera il verbale non firmato.
+\vspace{35pt}
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{Firma Segretario:}\\[18pt]
+\rule{55mm}{0.5pt}\\[2pt]
+\small Aldo Toffoli
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\begin{flushright}
+\textbf{Firma Verificatore:}\\[18pt]
+\rule{55mm}{0.5pt}\\[2pt]
+\small \ph{Nome Cognome}
+\end{flushright}
+\end{minipage}
+
+\end{document}
