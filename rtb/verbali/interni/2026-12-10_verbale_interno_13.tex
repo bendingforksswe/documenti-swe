@@ -1,0 +1,372 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{libertinus}
+\usepackage{amssymb}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=22mm,right=22mm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\graphicspath{{../../../assets/}{../../assets/}{../assets/}{assets/}}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Dati del verbale (da impostare una sola volta) ----------
+\newcommand{\vnum}{13}                     % numero progressivo del verbale interno
+\newcommand{\vdata}{2026-12-10}           % data della riunione, formato ISO
+\newcommand{\vdataestesa}{10 dicembre 2026}   % data della riunione per esteso (es. 19 novembre 2026)
+
+% Palette colori del gruppo Bending Forks
+\definecolor{bfblue}{HTML}{1B3F9E}
+\definecolor{bfrow}{HTML}{F2F5FC}
+\definecolor{bfline}{HTML}{C9D1E6}
+\definecolor{bfhead}{HTML}{2E6BE6}
+
+% Macro di formattazione interna Bending Forks
+\newcommand{\ph}[1]{\textcolor{red}{[#1]}}                        % segnaposto da completare
+\newcommand{\gl}[1]{\emph{#1}\textsubscript{\scriptsize G}}       % termine del Glossario
+\newcommand{\thc}[1]{\textcolor{white}{\textbf{#1}}}              % cella di intestazione delle tabelle
+\newcommand{\rl}{\arrayrulecolor{bfline}\hline}                   % riga di separazione delle tabelle
+\newcommand{\presente}{$\blacksquare$ & $\square$}                % colonne Presente / Assente
+\newcommand{\assente}{$\square$ & $\blacksquare$}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+
+\setlist{topsep=2pt}
+\setlist[itemize]{leftmargin=1.3em,label=\textbullet}
+\setlist[enumerate]{leftmargin=1.6em}
+\setlength{\parindent}{0pt}
+\sloppy
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.45}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Formattazione titoli sezioni
+\titleformat{\section}{\LARGE\bfseries\color{bfblue}\raggedright}{\thesection.}{0.3em}{}[{\color{bfblue}\vspace{-2pt}\titlerule[0.9pt]}]
+\titleformat{\subsection}{\Large\bfseries\color{bfblue}\raggedright}{\thesubsection.}{0.3em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\raggedright}{\thesubsubsection.}{0.3em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{3pt}
+
+% Indice cliccabile con trattini fino al numero di pagina
+\contentsmargin{2.2em}
+\newcommand{\bfleader}{\titlerule*[0.32em]{\textendash}}
+\titlecontents{section}[0pt]{\addvspace{5pt}\large\bfseries}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+\titlecontents{subsection}[1.2em]{\addvspace{0pt}}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+\titlecontents{subsubsection}[2.4em]{\addvspace{0pt}}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+
+% Intestazione e piè di pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{bfhead}\textls[120]{BENDING FORKS}}
+\fancyhead[R]{\footnotesize\sffamily Verbale interno n. \vnum}
+\fancyfoot[C]{\small Pagina \thepage}
+\renewcommand{\headrulewidth}{0.9pt}
+
+% Colorazione alternata delle righe delle tabelle
+\newcommand{\bftable}{\rowcolors{2}{bfrow}{white}}
+\usepackage{etoolbox}
+\AtBeginEnvironment{tabularx}{\bftable}
+
+\begin{document}
+
+% ---------- Copertina ----------
+\begin{titlepage}
+\centering
+\vspace*{4mm}
+\includegraphics[width=105mm]{logo-bending-forks-trasparente.png}\\[4mm]
+\underline{bending.forks.swe@gmail.com}
+
+\vspace{42mm}
+{\fontsize{24}{28}\selectfont\bfseries Verbale interno n. \vnum\par}
+\vspace{4mm}
+{\Large\color{bfblue} Riunione del \vdataestesa\par}
+
+\vfill
+\begin{tabular}[t]{r|l}
+\textbf{Responsabile} & Luca Stangherlin \\
+\textbf{Segretario} & Aldo Toffoli \\
+\textbf{Verificatore} & Matteo Wu \\
+\end{tabular}
+\hspace{14mm}
+\begin{tabular}[t]{r|l}
+\textbf{Versione} & 0.1.0 \\
+\textbf{Tipo} & Verbale interno \\
+\textbf{Destinatari} & \emph{Gruppo Bending Forks} \\
+ & \emph{Prof. Tullio Vardanega} \\
+ & \emph{Prof. Riccardo Cardin} \\
+\end{tabular}
+
+\vspace{12mm}
+{\large\emph{\textbf{Abstract dei contenuti:}}}\\[1mm]
+\begin{minipage}{150mm}\centering Sintesi e decisioni emerse durante la riunione interna del gruppo del \vdataestesa, riguardante l'architettura per \emph{onboarding}, database, persistenza dei dati, autenticazione e interfaccia web, il riscontro della proponente sull'Analisi dei requisiti, la preparazione dell'incontro con Uranion, l'avvio del \emph{repository} del PoC e l'organizzazione delle attività per il periodo natalizio.\end{minipage}
+\vspace*{6mm}
+\end{titlepage}
+
+% ---------- Indice ----------
+\vspace*{2mm}
+{\fontsize{22}{26}\selectfont\bfseries Indice\par}
+\vspace{6mm}
+\makeatletter\@starttoc{toc}\makeatother
+\newpage
+
+% ---------- Registro delle versioni ----------
+% Una riga per versione, dalla più recente alla più vecchia.
+% Versione nel formato X.Y.Z (Norme di progetto, Versionamento dei documenti): la prima stesura
+% è 0.1.0, le correzioni aumentano Z (es. 0.1.1), l'approvazione del Responsabile porta a 1.0.0.
+% La versione in copertina coincide con quella dell'ultima riga del registro.
+% Il Verificatore inserisce il proprio nome nella riga della versione che ha verificato.
+\hypertarget{registro-delle-versioni}{%
+\section{Registro delle versioni}}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{
+  >{\hsize=0.60\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.75\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+  >{\hsize=1.95\hsize\raggedright\arraybackslash}X
+}
+\rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
+0.1.0 & 2026-12-13 & Aldo Toffoli & Matteo Wu & Redazione del verbale \\ \rl
+\end{tabularx}
+\end{center}
+
+% ---------- Informazioni generali ----------
+\hypertarget{informazioni-generali}{%
+\section{Informazioni generali}}
+
+\hypertarget{durata-e-luogo}{%
+\subsection{Durata e luogo}}
+
+\begin{itemize}
+\tightlist
+\item \textbf{Data:} \vdata;
+\item \textbf{Inizio:} 15:10;
+\item \textbf{Fine:} 16:33;
+\item \textbf{Luogo / modalità:} in remoto, tramite Discord.
+\end{itemize}
+
+\hypertarget{partecipanti}{%
+\subsection{Partecipanti}}
+
+% Per ogni componente: ruolo in carica nel periodo e \presente oppure \assente.
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{2.2cm}}
+\rowcolor{bfblue}\thc{Nome e cognome} & \thc{Ruolo} & \thc{Presente} & \thc{Assente} \\
+Marco Beltrame & Analista & \presente \\ \rl
+Lorenzo Milanese & Analista & \presente \\ \rl
+Filippo Rampazzo & Progettista & \presente \\ \rl
+Nicholas Salmaso & Progettista & \presente \\ \rl
+Luca Stangherlin & Responsabile & \presente \\ \rl
+Aldo Toffoli & Amministratore & \presente \\ \rl
+Matteo Wu & Verificatore & \assente \\ \rl
+\end{tabularx}
+\end{center}
+
+% ---------- Ordine del giorno ----------
+\hypertarget{ordine-del-giorno}{%
+\section{Ordine del giorno}}
+
+\begin{enumerate}
+\tightlist
+\item \hyperlink{odg-1}{Aggiornamenti architetturali e scelte tecnologiche};
+\item \hyperlink{odg-2}{Riscontro di Uranion e stato dell'Analisi dei requisiti};
+\item \hyperlink{odg-3}{Preparazione dell'incontro con Uranion dell'11 dicembre 2026};
+\item \hyperlink{odg-4}{Avvio del \emph{repository} del PoC, rotazione dei ruoli e chiarimenti sulla verifica};
+\item \hyperlink{odg-5}{Diario di bordo e pianificazione per il periodo natalizio e la sessione d'esami};
+\item \hyperlink{varie-ed-eventuali}{Varie ed eventuali}.
+\end{enumerate}
+\newpage
+
+% ---------- Discussione e decisioni ----------
+\hypertarget{discussione-e-decisioni}{%
+\section{Discussione e decisioni}}
+
+\hypertarget{odg-1}{%
+\subsection{Aggiornamenti architetturali e scelte tecnologiche}}
+
+\textbf{Discussione:}\\
+Rampazzo illustra gli approfondimenti svolti sulle componenti architetturali ancora da definire:
+\begin{itemize}
+\tightlist
+\item \textbf{Onboarding e autenticazione del dispositivo:} nella fase di \gl{onboarding}, il dispositivo espone una rete Wi-Fi protetta da password stampata sul dispositivo stesso. Collegandosi, l'utente accede tramite \gl{captive portal} a una pagina HTML minimale (inclusa direttamente nel codice del dispositivo, intorno a 1~kB nella prima bozza), in cui inserisce \gl{SSID} e password della rete domestica, URL del server e un codice univoco di associazione generato dalla \gl{web app} (ad es.\ 8 caratteri o 4 cifre). Se uno dei campi non è valido, il dispositivo rimane in modalità \emph{onboarding} e \emph{pairing} fino al reinserimento corretto. Connessosi alla rete domestica, il dispositivo invia il codice al server per associarsi all'account utente e riceve le credenziali future; le successive richieste HTTP e \gl{WebSocket} vengono autenticate mediante \emph{header} \texttt{Bearer} con \gl{token} JWT (\emph{JSON Web Token}), utilizzando le librerie già disponibili in Axum;
+\item \textbf{Database:} confrontando il modello relazionale (PostgreSQL) con quello non relazionale (MongoDB), si rileva che le entità principali del sistema (utenti, dispositivi, case, stanze) hanno struttura rigida e relazioni ben definite, rendendo preferibile il database relazionale. L'unico dato semistrutturato, la configurazione \gl{MCP} in JSON, può essere salvato in PostgreSQL sfruttando colonne di tipo \texttt{JSONB}, che consentono di memorizzare il JSON strutturato ed eseguire interrogazioni su chiavi e array con operatori SQL. Si opta quindi per PostgreSQL in un \emph{container} \gl{Docker} dedicato, rimandando la definizione dello schema ER;
+\item \textbf{Persistenza dei dati e contesto utente:} per archiviare i file di contesto utente destinati alla profilazione (file Markdown ed eventuali allegati audio), Rampazzo confronta tre alternative: una colonna testuale nel database (adatta solo al testo e poco indicata per file voluminosi), un volume persistente Docker montato sul server e mappato nel \emph{container} di Axum (es.\ su \texttt{/files}, evitando la perdita dei dati al riavvio e organizzando i file per utente dietro \gl{endpoint} protetti con gestione della concorrenza) oppure un \emph{object storage} \gl{self-hosted} in un \emph{container} dedicato (es.\ Garage, compatibile S3 e scritto in \gl{Rust}, o SeaweedFS). Ritenendo l'\emph{object storage} sovradimensionato per le esigenze e le risorse del progetto, il gruppo sceglie il volume persistente Docker. Al termine di questo punto Stangherlin lascia anticipatamente la riunione;
+\item \textbf{Autenticazione degli utenti:} per l'accesso alla \emph{web app} si confrontano due soluzioni: gestione interna su PostgreSQL tramite \gl{hash} e \emph{salt} delle password (con moduli quali \texttt{axum-login} e \texttt{tower-sessions}), che comporta maggiori oneri di sicurezza, aggiornamento degli algoritmi e recupero credenziali, oppure impiego di un \emph{identity provider} \gl{open source} e \emph{self-hosted} in un \emph{container} interno non esposto all'esterno (valutando Keycloak, scritto in Java e più pesante ma ampiamente diffuso, rispetto ad Authentik e Zitadel). Il gruppo si orienta verso l'\emph{identity provider} dedicato, rimandando invece eventuali estensioni non previste nei requisiti come l'accesso tramite Google o Apple ID;
+\item \textbf{Interfaccia web:} vengono confrontati i principali \emph{framework} TypeScript: Angular (completo di \emph{client} HTTP, gestione \emph{form}, \emph{routing}, reattività e \emph{dependency injection}, ma con curva di apprendimento più ripida), React con Vite (più leggero per una \emph{Single Page Application} dietro autenticazione) e Next.js (più complesso da configurare e containerizzare per una semplice \emph{dashboard} \emph{self-hosted}). Non emergendo una preferenza definita nel gruppo, si decide di chiedere l'eventuale orientamento della proponente.
+\end{itemize}
+
+\textbf{Decisioni prese:}
+\begin{itemize}
+\tightlist
+\item[$\checkmark$] \textbf{[VI-\vnum-01]} Il \emph{pairing} tra dispositivo e server avviene tramite \emph{captive portal} con codice univoco generato dalla \emph{web app} e successiva autenticazione tramite token JWT nell'\emph{header} \texttt{Bearer};
+\item[$\checkmark$] \textbf{[VI-\vnum-02]} Per il database si adotta PostgreSQL in un \emph{container} Docker dedicato, utilizzando il tipo \texttt{JSONB} per le configurazioni MCP;
+\item[$\checkmark$] \textbf{[VI-\vnum-03]} La persistenza dei file di contesto utente e degli eventuali allegati è affidata a un volume persistente Docker montato sul server, escludendo per ora un \emph{object storage} dedicato;
+\item[$\checkmark$] \textbf{[VI-\vnum-04]} Per l'autenticazione degli utenti si privilegia un \emph{identity provider} \emph{self-hosted} in un \emph{container} interno; l'eventuale supporto a \gl{provider} esterni (es.\ Google o Apple ID) è rimandato;
+\item[$\checkmark$] \textbf{[VI-\vnum-05]} Rampazzo documenta le valutazioni su \emph{onboarding}, database, persistenza, autenticazione e \emph{framework} web nel documento interno di analisi delle tecnologie.
+\end{itemize}
+
+\textbf{Motivazione:}\\
+Privilegiare soluzioni \emph{open source}, containerizzabili e proporzionate alle dimensioni di FossDot riduce i rischi legati alla gestione manuale della sicurezza e limita la complessità infrastrutturale.
+
+\textbf{Incaricati:} Rampazzo\\
+\textbf{Scadenza:} 2026-12-11
+
+\hypertarget{odg-2}{%
+\subsection{Riscontro di Uranion e stato dell'Analisi dei requisiti}}
+
+\textbf{Discussione:}\\
+Toffoli richiama il riscontro ricevuto su Mattermost dalla \gl{proponente} in merito ai casi d'uso e all'\gl{Analisi dei requisiti}, letto poi da Rampazzo. Uranion esprime un giudizio positivo sul lavoro svolto e fornisce tre indicazioni: aumentare la priorità delle \gl{skill}, ritenute un elemento centrale del progetto; aggiungere un \gl{requisito di qualità} specifico con un criterio di accuratezza per dimostrare il rilevamento adeguato della \gl{wake word}; verificare nei casi d'uso l'assenza di flussi interni non rilevanti per l'\gl{attore} (quali interazioni tra componenti e \gl{back-end}), pur precisando che la revisione formale dei casi d'uso spetta ai docenti.
+
+Milanese e Beltrame comunicano di aver già aggiornato i \gl{diagrammi dei casi d'uso} in formato \gl{UML} il 9 dicembre 2026 e di aver applicato le correzioni richieste sull'Analisi dei requisiti, inviando l'ultima versione a Wu per la verifica in vista della scadenza dell'11 dicembre 2026 e invitando gli altri componenti a prenderne visione.
+
+\textbf{Decisioni prese:}
+\begin{itemize}
+\tightlist
+\item[$\checkmark$] \textbf{[VI-\vnum-06]} Si recepiscono nell'Analisi dei requisiti le indicazioni di Uranion aumentando la priorità delle \emph{skill} e inserendo un requisito di qualità specifico per il rilevamento della \emph{wake word};
+\item[$\checkmark$] \textbf{[VI-\vnum-07]} La versione aggiornata dell'Analisi dei requisiti viene completata e verificata in vista della presentazione alla proponente del 2026-12-11.
+\end{itemize}
+
+\textbf{Motivazione:}\\
+Allineare il documento alle priorità tecniche indicate da Uranion e alle osservazioni metodologiche ricevute prima della presentazione ufficiale.
+
+\textbf{Incaricati:} Beltrame, Milanese, Wu\\
+\textbf{Scadenza:} 2026-12-11
+
+\hypertarget{odg-3}{%
+\subsection{Preparazione dell'incontro con Uranion dell'11 dicembre 2026}}
+
+\textbf{Discussione:}\\
+Il gruppo definisce gli argomenti e le domande da sottoporre a Uranion nell'incontro esterno previsto per il giorno seguente. Si concorda di illustrare l'avanzamento dell'analisi delle tecnologie (confermando la convergenza sulle scelte consigliate dall'azienda, il flusso di \emph{pairing}, l'impiego di un \emph{identity provider} dedicato e la comunicazione cifrata su WebSocket Secure) e le integrazioni all'Analisi dei requisiti, chiedendo inoltre alla proponente:
+\begin{itemize}
+\tightlist
+\item se abbia preferenze sul \emph{framework} da adottare per l'interfaccia web (Angular o React);
+\item se per il \gl{PoC} ritenga preferibile iniziare con un modello \gl{LLM} \emph{self-hosted} oppure con un modello commerciale tramite \gl{API};
+\item quale sia lo stato di consegna dell'\emph{hardware} (\gl{ESP32-S3}) e dove effettuarne il ritiro, con disponibilità di Toffoli e Salmaso per il ritiro a Padova o nelle vicinanze.
+\end{itemize}
+Sul piano tecnico, Salmaso segnala inoltre una problematica riscontrata con faster-whisper relativa alla gestione dello \gl{streaming} audio (elaborazione basata su finestre complete anziché continua) e riferisce che è ancora in corso l'approfondimento sul \emph{cancellation token} per la gestione dell'interruzione (\gl{barge-in}). Beltrame conferma infine che il server del PoC basato su Docker Compose può essere avviato e provato inizialmente in ambiente locale.
+
+\textbf{Decisioni prese:}
+\begin{itemize}
+\tightlist
+\item[$\checkmark$] \textbf{[VI-\vnum-08]} Nell'incontro con Uranion del 2026-12-11 si presentano gli aggiornamenti su analisi delle tecnologie, \emph{pairing} e cifratura WSS, e si richiede un riscontro su \emph{framework} dell'interfaccia web, modello LLM iniziale per il PoC e consegna dell'\emph{hardware};
+\item[$\checkmark$] \textbf{[VI-\vnum-09]} Per i primi test del PoC il server basato su Docker Compose viene eseguito in ambiente locale, rimandando la scelta di un eventuale \emph{hosting} remoto.
+\end{itemize}
+
+\textbf{Motivazione:}\\
+Chiarire le ultime scelte aperte con la proponente e organizzare l'approvvigionamento dell'\emph{hardware} necessario allo sviluppo del PoC.
+
+\textbf{Incaricati:} Nicholas Salmaso per gli approfondimenti su faster-whisper e \emph{cancellation token}\\
+\textbf{Scadenza:} 2026-12-11
+
+\hypertarget{odg-4}{%
+\subsection{Avvio del \emph{repository} del PoC, rotazione dei ruoli e chiarimenti sulla verifica}}
+
+\textbf{Discussione:}\\
+Il gruppo ritiene di essere pronto ad avviare la scrittura di codice e test per il PoC, pur essendo ancora in attesa dell'\emph{hardware} fisico. Rampazzo propone di dedicare la riunione interna di lunedì 14 dicembre 2026 — data in cui scadono anche i ruoli del secondo periodo — alla configurazione collettiva degli ambienti di sviluppo, dell'emulatore \emph{hardware} e del server locale, creando il \gl{repository} dedicato al PoC per sincronizzare codice e prove. Essendo assenti Stangherlin e Wu, si concorda di rinviare la rotazione dei ruoli alla medesima riunione.
+
+Toffoli chiede inoltre dove debbano essere definiti i test destinati a verificare il soddisfacimento delle scelte tecnologiche nella fase di risalita del modello a V: Rampazzo e Beltrame chiariscono che i test automatici (di unità, di integrazione e con librerie di \emph{mocking}) vanno implementati nel codice, mentre la loro specifica formale e le relative metriche trovano posto nel Piano di qualifica.
+
+\textbf{Decisioni prese:}
+\begin{itemize}
+\tightlist
+\item[$\checkmark$] \textbf{[VI-\vnum-10]} La rotazione dei ruoli per il prossimo periodo è rinviata alla riunione interna del 2026-12-14;
+\item[$\checkmark$] \textbf{[VI-\vnum-11]} Nella riunione del 2026-12-14 il gruppo configura collettivamente gli ambienti locali, l'emulatore \emph{hardware} e il \emph{repository} dedicato al PoC;
+\item[$\checkmark$] \textbf{[VI-\vnum-12]} La definizione formale dei test e delle metriche di qualità è collocata nel Piano di qualifica, mentre i test automatici sono implementati nel codice.
+\end{itemize}
+
+\textbf{Motivazione:}\\
+Consentire a tutti i componenti di operare su un ambiente condiviso per il PoC e assegnare i nuovi ruoli in presenza dell'intero gruppo.
+
+\textbf{Incaricati:} Luca Stangherlin\\
+\textbf{Scadenza:} 2026-12-14
+
+\hypertarget{odg-5}{%
+\subsection{Diario di bordo e pianificazione per il periodo natalizio e la sessione d'esami}}
+
+\textbf{Discussione:}\\
+In vista del diario di bordo di lunedì 14 dicembre 2026 (a carico di Stangherlin), Toffoli ricorda l'indicazione del Prof.\ Vardanega di presentare prima delle festività un piano organizzativo per il periodo natalizio (24 dicembre 2026 -- 6 gennaio 2027). Il gruppo concorda di sospendere le chiamate sincrone ordinarie durante le feste, mantenendo le comunicazioni asincrone via messaggio ed eventuali chiamate solo per urgenze, e di assegnare attività individuali e indipendenti per ciascun ruolo — eventualmente supportate da strumenti di intelligenza artificiale sotto supervisione, con verifica formale e consolidamento al rientro — i cui dettagli verranno definiti nella settimana successiva in base allo stato d'avanzamento. Si ritiene utile anticipare già nel diario di bordo del 14 dicembre 2026 questa impostazione per ricevere un eventuale riscontro dal docente.
+
+Per la successiva sessione d'esami invernale (a partire da metà gennaio, in vista del completamento del PoC a fine gennaio), il gruppo decide di non interrompere le attività, ma di calibrare i carichi individuali in base al calendario degli appelli di ciascun componente.
+
+\textbf{Decisioni prese:}
+\begin{itemize}
+\tightlist
+\item[$\checkmark$] \textbf{[VI-\vnum-13]} Dal 2026-12-24 al 2026-01-06 si sospendono le riunioni ordinarie (salvo urgenze) e si procede con attività individuali per ruolo, da verificare e consolidare al rientro;
+\item[$\checkmark$] \textbf{[VI-\vnum-14]} La proposta di organizzazione per il periodo natalizio viene inclusa già nel diario di bordo del 2026-12-14 per raccogliere un riscontro preliminare del Prof.\ Vardanega;
+\item[$\checkmark$] \textbf{[VI-\vnum-15]} Durante la sessione d'esami i carichi di lavoro vengono modulati in base agli esami sostenuti dai singoli componenti, mantenendo la continuità verso il PoC.
+\end{itemize}
+
+\textbf{Motivazione:}\\
+Evitare blocchi completi o riunioni improduttive durante le festività natalizie, mantenendo un margine temporale adeguato in vista della consegna del PoC.
+
+\textbf{Incaricati:} Stangherlin (diario di bordo)\\
+\textbf{Scadenza:} 2026-12-14
+
+\hypertarget{varie-ed-eventuali}{%
+\subsection{Varie ed eventuali}}
+
+\textbf{Discussione:}\\
+Nessun argomento ulteriore.
+
+\newpage
+
+% ---------- Azioni da intraprendere ----------
+% Una riga per ogni attività assegnata durante la riunione. Priorità: Alta, Media o Bassa.
+\hypertarget{azioni-da-intraprendere}{%
+\section{Azioni da intraprendere}}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\hsize=2.05\hsize\raggedright\arraybackslash}X >{\hsize=1.05\hsize\raggedright\arraybackslash}X >{\hsize=0.80\hsize\centering\arraybackslash}X >{\hsize=0.60\hsize\centering\arraybackslash}X >{\hsize=0.50\hsize\centering\arraybackslash}X}
+\rowcolor{bfblue}\thc{Descrizione} & \thc{Incaricati} & \thc{Scadenza} & \thc{Priorità} & \thc{Issue} \\
+Completare l'Analisi dei requisiti recependo i suggerimenti della proponente ed eseguirne la verifica & Beltrame, Milanese, Wu & 2026-12-11 & Alta & -- \\ \rl
+Aggiornare il documento interno di analisi delle tecnologie con le scelte su database, persistenza, autenticazione, \emph{onboarding} e interfaccia web & Rampazzo & 2026-12-11 & Media & -- \\ \rl
+Partecipare all'incontro con Uranion ponendo le domande su interfaccia web, modello LLM e consegna dell'\emph{hardware} & Rampazzo & 2026-12-11 & Alta & -- \\ \rl
+Proseguire l'approfondimento su \emph{streaming} di faster-whisper e gestione del \emph{cancellation token} & Salmaso & 2026-12-14 & Media & -- \\ \rl
+Preparare il diario di bordo includendo la proposta organizzativa per il periodo natalizio & Stangherlin & 2026-12-14 & Alta & -- \\ \rl
+Configurare collettivamente gli ambienti di sviluppo, l'emulatore \emph{hardware} e il \emph{repository} del PoC, ed effettuare la rotazione dei ruoli & Toffoli, Beltrame, Milanese, Rampazzo & 2026-12-14 & Media & -- \\ \rl
+\end{tabularx}
+\end{center}
+
+% ---------- Prossima riunione ----------
+\hypertarget{prossima-riunione}{%
+\section{Pianificazione della prossima riunione}}
+
+\begin{itemize}
+\tightlist
+\item \textbf{Data proposta:} 2026-12-14 (preceduta dalla riunione esterna con Uranion del 2026-12-11);
+\item \textbf{Ora prevista:} da definire;
+\item \textbf{Luogo / modalità:} in remoto, tramite Discord;
+\item \textbf{Ordine del giorno preliminare:} rotazione dei ruoli, configurazione collettiva degli ambienti di sviluppo, dell'emulatore \emph{hardware} e del \emph{repository} del PoC, organizzazione delle attività natalizie.
+\end{itemize}
+
+% ---------- Firme ----------
+% Le firme si aggiungono dopo la verifica: per ciascun firmatario, subito prima di \rule,
+% inserire la sua immagine della firma presa da assets/ (file firma_<nome>), racchiusa in
+% un makebox largo 0pt, come nei verbali precedenti. Finché le immagini mancano,
+% il sito considera il verbale non firmato.
+\vspace{35pt}
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\textbf{Firma Segretario:}\\[18pt]
+\rule{55mm}{0.5pt}\\[2pt]
+\small Aldo Toffoli
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\begin{flushright}
+\textbf{Firma Verificatore:}\\[18pt]
+\rule{55mm}{0.5pt}\\[2pt]
+\small \ph{Nome Cognome}
+\end{flushright}
+\end{minipage}
+
+\end{document}
