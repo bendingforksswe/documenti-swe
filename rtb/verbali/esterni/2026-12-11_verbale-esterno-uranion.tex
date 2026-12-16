@@ -1,0 +1,341 @@
+%! con: Uranion
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{libertinus}
+\usepackage{amssymb}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=22mm,right=22mm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\graphicspath{{../../../assets/}{../../assets/}{../assets/}{assets/}}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Dati del verbale (da impostare una sola volta) ----------
+\newcommand{\vnum}{6}                          % numero progressivo del verbale esterno
+\newcommand{\vdata}{2026-12-11}                % data della riunione, formato ISO
+\newcommand{\vdataestesa}{11 dicembre 2026}    % data della riunione per esteso
+\newcommand{\vazienda}{Uranion}                % nome breve dell'azienda
+\newcommand{\vragione}{Uranion EMEA LTD}       % ragione sociale tra i destinatari
+
+% Palette colori del gruppo Bending Forks
+\definecolor{bfblue}{HTML}{1B3F9E}
+\definecolor{bfrow}{HTML}{F2F5FC}
+\definecolor{bfline}{HTML}{C9D1E6}
+\definecolor{bfhead}{HTML}{2E6BE6}
+
+% Macro di formattazione interna Bending Forks
+\newcommand{\ph}[1]{\textcolor{red}{[#1]}}                        % segnaposto da completare
+\newcommand{\gl}[1]{\emph{#1}\textsubscript{\scriptsize G}}       % termine del Glossario
+\newcommand{\thc}[1]{\textcolor{white}{\textbf{#1}}}              % cella di intestazione delle tabelle
+\newcommand{\rl}{\arrayrulecolor{bfline}\hline}                   % riga di separazione delle tabelle
+\newcommand{\presente}{$\blacksquare$ & $\square$}                % colonne Presente / Assente
+\newcommand{\assente}{$\square$ & $\blacksquare$}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+
+\setlist{topsep=2pt}
+\setlist[itemize]{leftmargin=1.3em,label=\textbullet}
+\setlist[enumerate]{leftmargin=1.6em}
+\setlength{\parindent}{0pt}
+\sloppy
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.45}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Formattazione titoli sezioni
+\titleformat{\section}{\LARGE\bfseries\color{bfblue}\raggedright}{\thesection.}{0.3em}{}[{\color{bfblue}\vspace{-2pt}\titlerule[0.9pt]}]
+\titleformat{\subsection}{\Large\bfseries\color{bfblue}\raggedright}{\thesubsection.}{0.3em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\raggedright}{\thesubsubsection.}{0.3em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{3pt}
+
+% Indice cliccabile con trattini fino al numero di pagina
+\contentsmargin{2.2em}
+\newcommand{\bfleader}{\titlerule*[0.32em]{\textendash}}
+\titlecontents{section}[0pt]{\addvspace{5pt}\large\bfseries}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+\titlecontents{subsection}[1.2em]{\addvspace{0pt}}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+\titlecontents{subsubsection}[2.4em]{\addvspace{0pt}}{\thecontentslabel.\ }{}{\hspace{0.4em}\bfleader\contentspage}
+
+% Intestazione e piè di pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{bfhead}\textls[120]{BENDING FORKS}}
+\fancyhead[R]{\footnotesize\sffamily Verbale esterno n. \vnum}
+\fancyfoot[C]{\small Pagina \thepage}
+\renewcommand{\headrulewidth}{0.9pt}
+
+% Colorazione alternata delle righe delle tabelle
+\newcommand{\bftable}{\rowcolors{2}{bfrow}{white}}
+\usepackage{etoolbox}
+\AtBeginEnvironment{tabularx}{\bftable}
+
+\begin{document}
+
+% ---------- Copertina ----------
+\begin{titlepage}
+\centering
+\vspace*{4mm}
+\includegraphics[width=105mm]{logo-bending-forks-trasparente.png}\\[4mm]
+\underline{bending.forks.swe@gmail.com}
+
+\vspace{42mm}
+{\fontsize{24}{28}\selectfont\bfseries Verbale esterno n. \vnum\par}
+\vspace{4mm}
+{\Large\color{bfblue} Riunione con \vazienda{} del \vdataestesa\par}
+
+\vfill
+\begin{tabular}[t]{r|l}
+\textbf{Responsabile} & Luca Stangherlin \\
+\textbf{Segretario} & Aldo Toffoli \\
+\textbf{Verificatore} & Matteo Wu \\
+\end{tabular}
+\hspace{14mm}
+\begin{tabular}[t]{r|l}
+\textbf{Versione} & 0.1.0 \\
+\textbf{Tipo} & Verbale esterno \\
+\textbf{Destinatari} & \emph{\vragione} \\
+ & \emph{Prof. Tullio Vardanega} \\
+ & \emph{Prof. Riccardo Cardin} \\
+\end{tabular}
+
+\vspace{12mm}
+{\large\emph{\textbf{Abstract dei contenuti:}}}\\[1mm]
+\begin{minipage}{150mm}\centering Resoconto della riunione esterna tra il gruppo Bending Forks e l'azienda \vazienda{} del \vdataestesa, dedicata allo stato di consegna dell'\emph{hardware}, al riscontro sull'Analisi dei requisiti, alle scelte tecnologiche e di sicurezza per il \emph{Proof of Concept} e alla pianificazione delle attività fino alle festività natalizie.\end{minipage}
+\vspace*{6mm}
+\end{titlepage}
+
+% ---------- Indice ----------
+\vspace*{2mm}
+{\fontsize{22}{26}\selectfont\bfseries Indice\par}
+\vspace{6mm}
+\makeatletter\@starttoc{toc}\makeatother
+\newpage
+
+% ---------- Registro delle versioni ----------
+\hypertarget{registro-delle-versioni}{%
+\section{Registro delle versioni}}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{
+  >{\hsize=0.60\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.75\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+  >{\hsize=1.95\hsize\raggedright\arraybackslash}X
+}
+\rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
+0.1.0 & 2026-12-13 & Aldo Toffoli & Matteo Wu & Redazione del verbale \\ \rl
+\end{tabularx}
+\end{center}
+
+% ---------- Informazioni generali ----------
+\hypertarget{informazioni-generali}{%
+\section{Informazioni generali}}
+
+\hypertarget{durata-e-luogo}{%
+\subsection{Durata e luogo}}
+
+\begin{itemize}
+\tightlist
+\item \textbf{Data:} \vdata;
+\item \textbf{Inizio:} 15:02;
+\item \textbf{Fine:} 15:39;
+\item \textbf{Luogo / modalità:} in remoto, tramite Google Meet.
+\end{itemize}
+
+Il seguente documento contiene il resoconto della riunione esterna del gruppo \emph{Bending Forks} con l'azienda \emph{\vazienda}. L'incontro è stato fissato per fare il punto sullo stato della spedizione dell'\emph{hardware}, raccogliere riscontri sui casi d'uso e sull'\gl{Analisi dei requisiti} e presentare le scelte tecnologiche e architetturali definite in vista dell'avvio del \gl{PoC}.
+
+\hypertarget{partecipanti}{%
+\subsection{Partecipanti}}
+
+\subsubsection{Interni}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{2.2cm}}
+\rowcolor{bfblue}\thc{Nome e cognome} & \thc{Ruolo} & \thc{Presente} & \thc{Assente} \\
+Marco Beltrame & Analista & \presente \\ \rl
+Lorenzo Milanese & Analista & \assente \\ \rl
+Filippo Rampazzo & Progettista & \presente \\ \rl
+Nicholas Salmaso & Progettista & \presente \\ \rl
+Luca Stangherlin & Responsabile & \presente \\ \rl
+Aldo Toffoli & Amministratore & \presente \\ \rl
+Matteo Wu & Verificatore & \presente \\ \rl
+\end{tabularx}
+\end{center}
+
+\subsubsection{Esterni}
+
+\begin{itemize}
+\tightlist
+\item (\emph{\vazienda}).
+\end{itemize}
+
+\newpage
+
+% ---------- Contenuto della riunione ----------
+\hypertarget{contenuto-della-riunione}{%
+\section{Contenuto della riunione}}
+
+\hypertarget{ordine-del-giorno}{%
+\subsection{Ordine del giorno}}
+
+\begin{enumerate}
+\tightlist
+\item \hyperlink{odg-1}{Stato della spedizione dell'\emph{hardware}};
+\item \hyperlink{odg-2}{Riscontro sui casi d'uso e sull'Analisi dei requisiti};
+\item \hyperlink{odg-3}{Scelte tecnologiche e flusso di \emph{onboarding} e \emph{pairing}};
+\item \hyperlink{odg-4}{Sicurezza delle credenziali, \emph{WebSocket Secure} e ambiente locale};
+\item \hyperlink{odg-5}{Ripristino alle impostazioni di fabbrica e associazione utenti-dispositivi};
+\item \hyperlink{odg-6}{\emph{Identity provider} e scelta del database};
+\item \hyperlink{odg-7}{\emph{Framework} per l'interfaccia web};
+\item \hyperlink{odg-8}{Pre-colloquio con il Prof.\ Cardin, festività e prossimo incontro};
+\item \hyperlink{odg-9}{Andamento del progetto, documentazione e gestione dei compiti};
+\item \hyperlink{varie-ed-eventuali}{Varie ed eventuali}.
+\end{enumerate}
+
+\hypertarget{odg-1}{%
+\subsection{\texorpdfstring{Stato della spedizione dell'\emph{hardware}}{Stato della spedizione dell'hardware}}}
+
+Il referente di \vazienda{} ha comunicato che gli \emph{speaker} sono già arrivati, mentre per i microcontrollori (\gl{ESP32-S3}) — ordinati tramite un altro fornitore — l'ordine risulta ancora ``in spedizione'', probabilmente a causa dei rallentamenti logistici di dicembre. Non appena il materiale sarà consegnato, il referente si è reso disponibile a incontrare un componente del gruppo a Padova per la consegna a mano.
+
+
+Il referente ha precisato di non avere una data esatta di consegna, avendo ricevuto solo un'indicazione generica per il mese di dicembre; ha tuttavia assicurato che, qualora i tempi si allungassero ulteriormente, procederà a ordinare i componenti da un altro fornitore per non compromettere la tabella di marcia.
+
+\hypertarget{odg-2}{%
+\subsection{Riscontro sui casi d'uso e sull'Analisi dei requisiti}}
+
+Il referente di \vazienda{} ha espresso un giudizio positivo sul lavoro svolto sui casi d'uso, ricordando di aver già condiviso su Mattermost le proprie osservazioni.
+Il gruppo ha ringraziato per i suggerimenti e ha comunicato che avrebbe rivisto subito dopo l'incontro gli ultimi dettagli dei casi d'uso, così da completare sostanzialmente l'Analisi dei requisiti entro la settimana o quella successiva e passare poi allo sviluppo effettivo.
+
+\hypertarget{odg-3}{%
+\subsection{\texorpdfstring{Scelte tecnologiche e flusso di \emph{onboarding} e \emph{pairing}}{Scelte tecnologiche e flusso di onboarding e pairing}}}
+
+Il referente ha invitato il gruppo a riepilogare le attività e le scelte svolte nelle ultime settimane. Rampazzo ha confermato l'adozione delle tecnologie principali suggerite nel \gl{Capitolato d'appalto}: Piper per il \gl{TTS}, Faster-Whisper per lo \gl{STT}, MicroWakeWord per la \gl{wake word} e Silero per il \gl{VAD}.
+
+Ha quindi descritto la procedura pensata per l'\gl{onboarding} del dispositivo: all'accensione, in assenza di configurazione, il dispositivo espone una propria rete Wi-Fi protetta da password (stampata sul dispositivo stesso); l'utente vi si collega con telefono o computer e apre la pagina di configurazione.
+
+
+Rampazzo ha dettagliato i tre campi richiesti dal modulo sul dispositivo:
+\begin{enumerate}
+\tightlist
+\item le credenziali della rete Wi-Fi domestica (nome della rete e password);
+\item l'URL o l'indirizzo IP (locale o remoto) a cui raggiungere il server;
+\item un codice OTP generato dall'interfaccia web dell'account utente per associare il dispositivo all'account.
+\end{enumerate}
+Inseriti i dati, il dispositivo tenta la connessione alla rete e al server; se l'operazione fallisce, resta nella modalità iniziale di configurazione.
+
+\textbf{Domanda dell'azienda:} Chi si è occupato di questo?
+
+Rampazzo ha confermato di aver seguito direttamente questa parte. Il referente ha giudicato il flusso lo standard più diffuso per questa tipologia di dispositivi (analogo a quello usato su schede Arduino), suggerendo di mostrare nella schermata successiva eventuali messaggi di errore in caso di fallimento.
+
+\textbf{Domanda dell'azienda:} Cosa succede alla password del Wi-Fi salvata sul dispositivo?
+
+Rampazzo ha spiegato che la password viene salvata in chiaro nella memoria permanente del dispositivo, poiché cifrarla con una chiave memorizzata localmente non offrirebbe protezione reale contro un eventuale accesso fisico. Il referente ha concordato che per questo tipo di prodotto il salvataggio in chiaro è accettabile, raccomandando tuttavia di riportare nella documentazione alcune considerazioni di sicurezza sul tema per mostrare ai docenti che il rischio è stato valutato.
+
+\hypertarget{odg-4}{%
+\subsection{\texorpdfstring{Sicurezza delle credenziali, \emph{WebSocket Secure} e ambiente locale}{Sicurezza delle credenziali, WebSocket Secure e ambiente locale}}}
+
+\textbf{Domanda dell'azienda:} Ci sono altre chiavi che vengono salvate? Connessione al server, OpenAI, Gemini, Claude, eccetera?
+
+Rampazzo ha chiarito che tutte le chiavi dei \gl{provider} \gl{LLM} risiedono esclusivamente sul server, mentre il dispositivo gestisce soltanto microfono, \emph{speaker} e comunicazione verso il server.
+
+\textbf{Domanda dell'azienda:} Come si autentica col server?
+
+Rampazzo ha illustrato che la prima chiamata del dispositivo verso il server avviene in HTTPS (con certificati gestibili, ad esempio, tramite Let's Encrypt), seguita dall'\emph{upgrade} a \gl{WebSocket} cifrato (WebSocket Secure, WSS); al termine del \emph{pairing} iniziale, il server trasmette al dispositivo un identificativo (\emph{Device ID}) e un segreto (\texttt{secret}) per le autenticazioni successive.
+
+\textbf{Domanda dell'azienda:} Avete pensato di fare in modo che tutto funzioni in locale o che funzioni a livello di distribuzione su internet? O una soluzione a \emph{two-step}?
+
+Rampazzo ha spiegato che il \gl{PoC} verrà sviluppato ed eseguito inizialmente in rete locale — con il server avviato sulla macchina di sviluppo e il dispositivo accanto — ma che l'architettura prevede comunque traffico cifrato e autenticato, risultando così estendibile anche su internet configurando un dominio e il necessario \emph{networking}. Il referente ha confermato che partire in locale è la scelta più pratica, segnalando però che, qualora i \emph{framework} dovessero creare eccessivi ostacoli o avvisi con l'HTTP in locale, l'azienda potrebbe mettere a disposizione un dominio e gli strumenti per operare direttamente in HTTPS.
+
+\textbf{Domanda dell'azienda:} Il segreto viene scritto in chiaro sul dispositivo?
+
+Rampazzo ha confermato che anche il segreto di autenticazione è salvato in chiaro nella memoria del dispositivo, assumendo l'assenza di accesso remoto alla memoria stessa e accettando il solo limite di un eventuale furto fisico. Il referente ha ricordato l'esistenza di moduli \emph{hardware} dedicati con memoria protetta non estraibile o \emph{Device ID} univoci, sconsigliandone però l'adozione perché introducono complessità elevata o blocchi irreversibili della memoria \emph{flash}; ha invece suggerito di prevedere lato server la possibilità per l'utente di segnalare il furto di un dispositivo e disabilitarne le credenziali, documentando queste misure nella valutazione dei rischi (\emph{risk assessment}) per evitare abusi su crediti dei \emph{provider} esterni o dati di rete.
+
+\hypertarget{odg-5}{%
+\subsection{Ripristino alle impostazioni di fabbrica e associazione utenti-dispositivi}}
+
+Un componente del gruppo ha ipotizzato un controllo legato al cambio di rete Wi-Fi, riconoscendo però insieme al referente che impedirebbe il normale spostamento del dispositivo su un'altra rete. Rampazzo ha chiarito che, qualora il dispositivo non riesca a connettersi alla rete configurata, la password risulti errata, il server non sia raggiungibile oppure rifiuti l'autenticazione (ad esempio perché il dispositivo è stato bloccato dall'utente), il dispositivo torna automaticamente in modalità di configurazione iniziale (\emph{out of the box}), esponendo nuovamente la propria rete Wi-Fi per consentire la riconfigurazione.
+
+\textbf{Domanda dell'azienda:} Un utente è associato a un dispositivo? Un dispositivo può essere associato a più utenti? Più utenti possono essere associati a più dispositivi?
+
+Rampazzo ha indicato che il modello scelto prevede che un utente possa possedere più dispositivi, mentre ogni singolo dispositivo è associato a un solo utente per semplicità progettuale e di associazione (come descritto nella gestione dei dispositivi dell'Analisi dei requisiti). Un altro componente del gruppo ha aggiunto che l'eventuale riconoscimento vocale di più utenti sul medesimo dispositivo era già stato discusso internamente e scartato per i limiti fisici della qualità audio raggiungibile e per l'elevato onere implementativo. Il referente ha approvato la semplificazione, invitando il gruppo a motivarla esplicitamente nella documentazione.
+
+\hypertarget{odg-6}{%
+\subsection{\texorpdfstring{\emph{Identity provider} e scelta del database}{Identity provider e scelta del database}}}
+
+Rampazzo ha esposto la scelta di non gestire direttamente le password degli utenti, delegando l'autenticazione a un \emph{identity provider} \gl{open source} eseguito in un \emph{container} \gl{Docker} dedicato all'interno del perimetro server (valutando Keycloak e Zitadel), così da gestire l'accesso alla \gl{web app} mediante \gl{token} \emph{Bearer}. Il referente ha comunicato che \vazienda{} utilizza internamente Zitadel e ha giudicato l'approccio formativo e valido.
+
+\textbf{Domanda dell'azienda:} Vi sono delle chiamate HTTP a Zitadel?
+
+Rampazzo ha precisato che il server sarà collocato dietro un \emph{reverse proxy}, lasciando esposto solo il \emph{web server} senza accesso diretto dall'esterno all'\emph{identity provider}. Il referente ha segnalato possibili criticità di \emph{networking} in contesti locali meno restrittivi e ha offerto il supporto di uno specialista cloud di \vazienda{} qualora il gruppo incontrasse difficoltà nella configurazione di Zitadel. Rampazzo ha accolto positivamente l'offerta, rilevando anche la licenza permissiva di Zitadel rispetto a Keycloak.
+
+Per il database, Rampazzo ha confermato la scelta di PostgreSQL al posto di MongoDB: pur avendo le configurazioni \gl{MCP} una struttura JSON, il gruppo sfrutterà il tipo di dato \texttt{JSONB} offerto da PostgreSQL, valorizzando la già acquisita familiarità universitaria con i database relazionali.
+
+\hypertarget{odg-7}{%
+\subsection{\texorpdfstring{\emph{Framework} per l'interfaccia web}{Framework per l'interfaccia web}}}
+
+\textbf{Domanda del gruppo:} Riguardo l'interfaccia web: Le opzioni sono Angular e React, e allora volevamo chiedervi se avevate delle preferenze in questo senso per \emph{framework}, quindi React (in caso Next.js) o Angular.
+
+Il referente ha spiegato che \vazienda{} ha abbandonato Angular e React da circa due anni, orientandosi su uno stack web in \gl{Rust} basato su Dioxus abbinato a DaisyUI su Tailwind per realizzare interfacce rapide e manutenibili.
+
+\textbf{Domanda dell'azienda:} Voi intendete fare tutto da web, corretto? Non intendete fare applicazioni e cose del genere?
+
+Rampazzo ha confermato che il progetto prevede esclusivamente una \emph{web app}. Il referente ha quindi chiarito che ulteriori soluzioni multipiattaforma con \emph{core} condiviso in Rust e \emph{bridge} nativi verso Kotlin e Swift non sono necessarie nel caso di FossDot.
+
+\textbf{Domanda del gruppo:} E quindi ci consigliate di usarlo?
+
+Il referente ha ribadito che la soluzione nativa non serve per una sola \emph{web app} e ha lasciato piena libertà di scelta al gruppo tra React, Angular oppure Dioxus con DaisyUI, sottolineando che ogni tecnologia è lecita e che sperimentare gli strumenti usati da \vazienda{} può essere utile ma non vincolante.
+
+
+
+\hypertarget{varie-ed-eventuali}{%
+\subsection{Varie ed eventuali}}
+
+Nessun argomento ulteriore. Il gruppo ha concordato di aggiornare l'azienda su Mattermost entro il 2026-12-14 per confermare l'eventuale data del prossimo incontro tra il 2026-12-18 e il 2026-12-22.
+
+% ---------- Decisioni e azioni ----------
+\hypertarget{decisioni-e-azioni}{%
+\section{Decisioni e azioni}}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\hsize=0.511\hsize\raggedright\arraybackslash}X>{\hsize=1.675\hsize\raggedright\arraybackslash}X>{\hsize=0.814\hsize\raggedright\arraybackslash}X}
+\rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Assegnatario} \\
+VE-\vnum-01 & Documentare le considerazioni di sicurezza e valutazione dei rischi sul salvataggio in chiaro delle credenziali sul dispositivo e sulla revoca lato server in caso di furto & Filippo Rampazzo \\ \rl
+VE-\vnum-02 & Documentare e motivare la scelta dell'associazione esclusiva di ciascun dispositivo a un solo utente & Filippo Rampazzo \\ \rl
+VE-\vnum-03 & Scegliere il \emph{framework} per l'interfaccia web (Angular, React oppure Dioxus con DaisyUI) e valutare l'impiego di Zitadel come \emph{identity provider} & Filippo Rampazzo, Nicholas Salmaso \\ \rl
+VE-\vnum-04 & Comunicare su Mattermost entro il 2026-12-14 la disponibilità del gruppo per il prossimo incontro tra il 2026-12-18 e il 2026-12-22 & Filippo Rampazzo \\ \rl
+VE-\vnum-05 & Consegnare microcontrollori \gl{ESP32-S3} e \emph{speaker} a Padova all'arrivo della spedizione, oppure riordinarli da altro fornitore in caso di ritardo & \ph{Nome Cognome} (\emph{\vazienda}) \\ \rl
+VE-\vnum-06 & Inviare il presente verbale all'azienda via email, in PDF, per la firma & Luca Stangherlin, Aldo Toffoli \\ \rl
+\end{tabularx}
+\end{center}
+
+\newpage
+
+% ---------- Conclusioni ----------
+\hypertarget{conclusioni}{%
+\section{Conclusioni}}
+
+L'incontro ha confermato la validità complessiva dell'architettura e delle scelte tecnologiche per il \emph{Proof of Concept} (\gl{pipeline} vocale, flusso di \emph{onboarding} via \gl{captive portal}, cifratura HTTPS/WSS, PostgreSQL con \texttt{JSONB} e delega dell'autenticazione a un \emph{identity provider} \gl{self-hosted} come Zitadel). L'azienda ha inoltre fornito indicazioni pratiche per la documentazione dei rischi di sicurezza e della semplificazione utente-dispositivo, lasciando aperta la scelta del \emph{framework} web e offrendo supporto per eventuale configurazione di rete di Zitadel o dominio HTTPS.
+
+Le priorità per il gruppo fino al prossimo incontro sono il completamento finale dell'Analisi dei requisiti in vista di un pre-colloquio con il Prof.\ Cardin intorno al 2026-12-20, la conferma della prossima chiamata su Mattermost entro il 2026-12-14 e l'avvio dello sviluppo del codice lato server per il \emph{PoC} in attesa della consegna dell'\emph{hardware}.
+
+I componenti del gruppo \emph{Bending Forks} ringraziano \emph{\vazienda} per la disponibilità.
+
+% ---------- Firma dell'azienda ----------
+\vspace{35pt}
+\begin{flushright}
+\textbf{Firma del referente dell'azienda:}\\[18pt]
+\rule{60mm}{0.5pt}\\[2pt]
+\small \ph{Nome Cognome} (\emph{\vazienda})
+\end{flushright}
+
+\end{document}

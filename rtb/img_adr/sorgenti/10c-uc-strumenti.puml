@@ -1,0 +1,30 @@
+@startuml
+!include _stile.iuml
+actor "Utente" as U
+actor "Provider AI" as PAI
+actor "Server MCP" as SMCP
+rectangle "Fossdot" {
+  usecase "UC2 -- Richiesta vocale\ncon risposta" as UC2
+  usecase UC10 as "UC10 -- Invocazione\ndi una skill
+--
+punti di estensione:
+passo 2: parametri
+passo 3: esecuzione"
+  usecase "UC10.1 -- Errore\nnell'esecuzione\ndi una skill" as UC101
+  usecase "UC10.2 -- Richiesta di\nun dato mancante" as UC102
+  usecase "UC10.3 -- Conferma di\nun'azione con\neffetti esterni" as UC103
+  usecase "UC11 -- Attività\nmulti-step (agent)" as UC11
+  usecase "UC12 -- Uso di uno\nstrumento MCP" as UC12
+  usecase "UC13 -- Aggiornamento\ndel contesto a voce" as UC13
+}
+U -- UC2
+UC2 -- PAI
+UC12 -- SMCP
+UC2 <|-- UC10
+UC2 <|-- UC11
+UC2 <|-- UC12
+UC10 <.. UC101 : <<extend>>\n[la skill fallisce]\n(passo 3)
+UC10 <.. UC102 : <<extend>>\n[mancano parametri]\n(passo 2)
+UC10 <.. UC103 : <<extend>>\n[strumento da confermare]\n(passo 3)
+UC10 <|-- UC13
+@enduml

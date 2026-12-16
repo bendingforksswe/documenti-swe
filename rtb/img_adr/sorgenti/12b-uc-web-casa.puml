@@ -1,0 +1,22 @@
+@startuml
+!include _stile.iuml
+actor "Amministratore" as A
+rectangle "Fossdot -- web app" {
+  package "UC27 -- Gestione delle case" {
+    usecase "UC27.1 -- Creazione" as UC271
+    usecase "UC27.2 -- Modifica" as UC272
+    usecase "UC27.3 -- Eliminazione" as UC273
+  }
+  package "UC28 -- Gestione dei membri" {
+    usecase "UC28.1 -- Invito" as UC281
+    usecase "UC28.2 -- Cambio di ruolo" as UC282
+    usecase "UC28.3 -- Rimozione" as UC283
+  }
+}
+A -- UC271
+A -- UC272
+A -- UC273
+A -- UC281
+A -- UC282
+A -- UC283
+@enduml

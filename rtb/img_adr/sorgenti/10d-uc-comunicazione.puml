@@ -1,0 +1,24 @@
+@startuml
+!include _stile.iuml
+actor "Utente" as U
+actor "Utente remoto" as UR
+rectangle "Fossdot" {
+  usecase UC14 as "UC14 -- Chiamata\ntra dispositivi
+--
+punti di estensione:
+passo 1: scelta del destinatario"
+  usecase "UC14.1 -- Avvio\ndi una chiamata" as UC141
+  usecase "UC14.2 -- Ricezione\ndi una chiamata" as UC142
+  usecase "UC14.3 -- Termine\ndella chiamata" as UC143
+  usecase "UC14.4 -- Dispositivo da\nchiamare non disponibile" as UC144
+  usecase "UC15 -- Messaggio vocale\nverso un altro dispositivo" as UC15
+}
+U -- UC14
+U -- UC15
+UC14 -- UR
+UC15 -- UR
+UC14 ..> UC141 : <<include>>
+UC14 ..> UC142 : <<include>>
+UC14 ..> UC143 : <<include>>
+UC14 <.. UC144 : <<extend>>\n[il dispositivo richiesto\nnon esiste o non è connesso]\n(passo 1)
+@enduml

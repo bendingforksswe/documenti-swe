@@ -1,0 +1,18 @@
+@startuml
+!include _stile.iuml
+actor "Utente" as U
+rectangle "Fossdot" {
+  usecase "UC5 -- Interruzione della\nrisposta con «Ehi Fossdot»" as UC5
+  usecase "UC6 -- Sostituzione della\nrichiesta in corso" as UC6
+  usecase "UC8 -- Mute dei microfoni" as UC8
+  usecase "UC9 -- Regolazione\ndel volume" as UC9
+  usecase "UC9.1 -- Impostazione del\nvolume con i tasti" as UC91
+  usecase "UC9.2 -- Impostazione del\nvolume a voce" as UC92
+}
+U -- UC5
+U -- UC6
+U -- UC8
+U -- UC9
+UC9 <|-- UC91
+UC9 <|-- UC92
+@enduml

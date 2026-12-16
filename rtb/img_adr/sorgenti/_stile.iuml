@@ -1,0 +1,21 @@
+skinparam dpi 220
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam monochrome false
+skinparam backgroundColor white
+skinparam actorStyle default
+skinparam ActorBorderColor #1B3F9E
+skinparam ActorBackgroundColor white
+skinparam UsecaseBorderColor #1B3F9E
+skinparam UsecaseBackgroundColor #F2F5FC
+skinparam UsecaseFontSize 15
+skinparam RectangleBorderColor #1B3F9E
+skinparam RectangleFontStyle bold
+skinparam PackageBorderColor #7A8BB8
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 14
+skinparam packageStyle rectangle
+left to right direction
+skinparam nodesep 18
+skinparam ranksep 50
