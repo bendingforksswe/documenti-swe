@@ -87,7 +87,7 @@
 
 \vfill
 \begin{tabular}[t]{r|l}
-\textbf{Versione} & 0.4.0 \\
+\textbf{Versione} & 0.5.0 \\
 \textbf{Tipo} & Documento interno \\
 \textbf{Destinatari} & \emph{Gruppo Bending Forks} \\
  & \emph{Prof.\ Tullio Vardanega} \\
@@ -120,6 +120,7 @@
   >{\hsize=1.95\hsize\raggedright\arraybackslash}X
 }
 \rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
+0.5.0 & 2026-12-16 & Matteo Wu & -- & Aggiunte le norme di codifica del PoC (lingua, Rust, Python, Docker, SQL, configurazione, controlli automatici, \emph{checklist} del codice), la gestione della \emph{repository} \texttt{poc-dot} (struttura, CI, protezione di \texttt{main}, ambiti dei \emph{commit} per il codice) e il calcolo dell'indice di Gulpease; aggiornati \emph{Proof of Concept}, analisi dinamica, infrastruttura e riferimenti \\ \rl
 0.4.0 & 2026-12-06 & Lorenzo Milanese, Marco Beltrame & Matteo Wu & Recepite le decisioni dei verbali VI-6 -- VI-11, VE-4 e VE-5 e quelle prese in riunione fino al 2026-12-06; aggiunte le norme su verbali esterni, Glossario, aggiornamento del Piano di progetto, gestione dei rischi, \emph{label}, \emph{push} diretti e unione con \emph{squash}. La verifica copre anche le versioni 0.1.0, 0.2.0 e 0.3.1 \\ \rl
 0.3.1 & 2026-11-26 & Marco Beltrame & -- & Aggiunte la sigla DdB e la regola sulle \emph{issue} nel Project \\ \rl
 0.3.0 & 2026-11-16 & Marco Beltrame & Lorenzo Milanese & Definite le sigle delle \emph{issue}, i codici delle decisioni e il titolo delle \emph{pull request} \\ \rl
@@ -137,7 +138,7 @@ Questo documento descrive il \gl{way of working} del gruppo Bending Forks: le re
 Le norme sono vincolanti per tutti i componenti del gruppo. Chi trova una norma poco chiara, sbagliata o superata lo segnala all'Amministratore, che ne propone la modifica nella riunione successiva (vedi \hyperref[sec:miglioramento]{Processo di miglioramento}).
 
 \subsection{Natura incrementale}
-Le Norme di progetto sono un documento \textbf{incrementale}: crescono insieme al progetto. La versione attuale copre le attività necessarie a raggiungere la \emph{Requirements and Technology Baseline} (\gl{RTB}): \gl{analisi dei requisiti}, \emph{Proof of Concept} (\gl{PoC}), documentazione, verifica e gestione del progetto. Le norme sulla progettazione di dettaglio, sulla codifica e sui test del \emph{Minimum Viable Product} (\gl{MVP}) verranno completate in vista della \emph{Product Baseline} (\gl{PB}). Le parti ancora da decidere sono segnalate in \ph{rosso tra parentesi quadre}.
+Le Norme di progetto sono un documento \textbf{incrementale}: crescono insieme al progetto. La versione attuale copre le attività necessarie a raggiungere la \emph{Requirements and Technology Baseline} (\gl{RTB}): \gl{analisi dei requisiti}, \emph{Proof of Concept} (\gl{PoC}), documentazione, verifica e gestione del progetto. Dalla versione 0.5.0 comprende anche le norme di codifica del PoC (§\ref{sec:codifica}). Le norme sulla progettazione di dettaglio e quelle di codifica e test specifiche del \emph{Minimum Viable Product} (\gl{MVP}) verranno completate in vista della \emph{Product Baseline} (\gl{PB}). Le parti ancora da decidere sono segnalate in \ph{rosso tra parentesi quadre}.
 
 \subsection{Scopo del prodotto}
 Il gruppo realizza il \gl{capitolato d'appalto} \textbf{C3 -- FossDot}, proposto dalla \gl{proponente} \textbf{Uranion EMEA LTD}: uno \gl{smart speaker} \gl{open source}, estensibile e rispettoso della \emph{privacy}, che lascia al proprietario la scelta del \gl{provider} di intelligenza artificiale. Il sistema si compone di quattro parti: il dispositivo, con la scheda audio \gl{reSpeaker XVF3800} e il microcontrollore \gl{XIAO ESP32-S3}; il \gl{firmware}, che riconosce in locale la \gl{wake word} e scambia l'audio con il server; il \gl{servizio di bridging}, installato dall'utente, che trascrive la richiesta (\gl{STT}), la elabora con un modello linguistico (\gl{LLM}) e sintetizza la risposta (\gl{TTS}); la \gl{web app} di gestione. La descrizione completa del prodotto si trova nell'Analisi dei requisiti.
@@ -180,11 +181,17 @@ Per evitare ambiguità, i termini tecnici o specifici del dominio sono raccolti 
 \end{itemize}
 \item R.\ Cardin, \emph{Diagrammi dei casi d'uso}: \url{https://www.math.unipd.it/~rcardin/swea/2022/Diagrammi%20Use%20Case.pdf} (consultato il 2026-12-02);
 \item \gl{Conventional Commits} v1.0.0: \url{https://www.conventionalcommits.org/it/v1.0.0/} (consultato il 2026-12-02);
-\item Analisi dei requisiti v0.3.1;
+\item \emph{Rust API Guidelines} -- \emph{Naming}: \url{https://rust-lang.github.io/api-guidelines/naming.html} (consultato il 2026-12-16);
+\item Documentazione di Clippy: \url{https://doc.rust-lang.org/clippy/} (consultata il 2026-12-16);
+\item PEP 8 -- \emph{Style Guide for Python Code}: \url{https://peps.python.org/pep-0008/} (consultato il 2026-12-16);
+\item Documentazione di Ruff: \url{https://docs.astral.sh/ruff/} (consultata il 2026-12-16);
+\item Indice di Gulpease: P.\ Lucisano, M.\ E.\ Piemontese, \emph{GULPEASE: una formula per la predizione della difficoltà dei testi in lingua italiana}, Scuola e Città, 1988;
+\item Analisi dei requisiti v0.4.0;
 \item Bill of Materials (\gl{BOM}) v0.2.1;
 \item Piano di progetto v0.2.0;
+\item Piano di qualifica v0.1.0;
 \item Glossario v0.3.0;
-\item Verbali interni: 2026-11-04 (VI-6) v0.1.1, 2026-11-12 (VI-7) v0.1.1, 2026-11-13 (VI-8) v0.1.1, 2026-11-19 (VI-9) v0.1.1, 2026-11-23 (VI-10) v0.1.0 e 2026-11-27 (VI-11) v0.1.1;
+\item Verbali interni: 2026-11-04 (VI-6) v0.1.1, 2026-11-12 (VI-7) v0.1.1, 2026-11-13 (VI-8) v0.1.1, 2026-11-19 (VI-9) v0.1.1, 2026-11-23 (VI-10) v0.1.0, 2026-11-27 (VI-11) v0.1.1 e 2026-12-10 (VI-13) v0.1.0;
 \item Verbali esterni con Uranion: 2026-11-13 (VE-4) v0.1.0 e 2026-11-20 (VE-5) v0.1.0.
 \end{itemize}
 
@@ -264,8 +271,8 @@ L'analisi dei requisiti individua cosa il prodotto deve fare, a partire dal capi
 
 \paragraph{Casi d'uso}
 Ogni caso d'uso è identificato dal codice:
-\begin{center}\texttt{UC[Numero].[Sottocaso] -- [Titolo]}\end{center}
-dove \texttt{[Numero]} identifica il caso d'uso principale, \texttt{[Sottocaso]} (facoltativo, anche su più livelli) identifica un caso d'uso derivato e \texttt{[Titolo]} riassume l'azione (es.\ \texttt{UC2 -- Richiesta vocale con risposta}, \texttt{UC2.1 -- Acquisizione della richiesta e rilevamento della fine}).
+\begin{center}\texttt{UC[Numero].[Sottocaso] -{}- [Titolo]}\end{center}
+dove \texttt{[Numero]} identifica il caso d'uso principale, \texttt{[Sottocaso]} (facoltativo, anche su più livelli) identifica un caso d'uso derivato e \texttt{[Titolo]} riassume l'azione (es.\ \texttt{UC2 -{}- Richiesta vocale con risposta}, \texttt{UC2.1 -{}- Acquisizione della richiesta e rilevamento della fine}).
 
 Ogni caso d'uso riporta: l'\gl{attore} primario e gli eventuali attori secondari, precondizioni, postcondizioni, scenario principale, eventuali inclusioni, estensioni e generalizzazioni, e le fonti. I casi d'uso sono illustrati con i \gl{diagrammi dei casi d'uso} in \gl{UML}, che seguono le indicazioni del Prof.\ Cardin (VI-11-04). Per ogni caso d'uso l'Analisi dei requisiti indica anche la priorità (\texttt{Obb}, \texttt{Des} o \texttt{Opz}, con lo stesso significato dei requisiti) e la fase in cui il gruppo prevede di realizzarlo: PoC o MVP.
 
@@ -332,16 +339,93 @@ Il PoC verifica le tecnologie (VI-10-01): deve mostrare che l'\emph{hardware} de
 \paragraph{Norme}
 \begin{itemize}
 \tightlist
-\item Il PoC si sviluppa in una \gl{repository} dedicata dell'account del gruppo (§\ref{sec:repository}), accessibile ai committenti e alla proponente;
-\item La \emph{repository} contiene un file \texttt{README.md} che spiega cosa dimostra il PoC, quali tecnologie usa e come avviarlo;
-\item Il codice del PoC passa comunque dalla verifica tramite \gl{pull request}, anche se il ruolo di Programmatore non è assegnato (VI-11-11).
+\item Il PoC si sviluppa nella \gl{repository} \texttt{bendingforksswe/poc-dot} dell'account del gruppo (§\ref{sec:repopoc}), accessibile ai committenti e alla proponente;
+\item La \emph{repository} contiene un file \texttt{README.md} che spiega cosa dimostra il PoC, quali tecnologie usa e come avviarlo, e una cartella \path{docs/} con la documentazione tecnica: architettura, protocollo tra dispositivo e server, API dei servizi, configurazione, database, sviluppo e verifica, limiti noti;
+\item Il codice del PoC segue le norme di codifica (§\ref{sec:codifica}) e passa comunque dalla verifica tramite \gl{pull request}, anche se il ruolo di Programmatore non è assegnato (VI-11-11);
+\item I limiti del PoC rispetto ai requisiti dell'Analisi dei requisiti si annotano in \path{docs/07-limiti-e-problemi-noti.md}, con il requisito interessato, così che non vadano persi nella progettazione dell'MVP.
 \end{itemize}
 
 \subsubsection{Progettazione}
 \ph{Da redigere prima dell'inizio della progettazione (PB): notazione dei diagrammi (UML), livelli di progettazione, \emph{design pattern}, convenzioni per la Specifica tecnica.}
 
 \subsubsection{Codifica}\label{sec:codifica}
-\ph{Da redigere prima dell'inizio dello sviluppo del PoC: lingua del codice, convenzioni sui nomi, formattazione, analisi statica, test e controlli automatici, per il server e per il \emph{firmware}.}
+Le norme di codifica valgono per tutto il codice del PoC: il server di \emph{bridging} in Rust, i microservizi e il simulatore in Python, i file Docker e gli \emph{script} SQL. Lo scopo è che il codice di chiunque sia leggibile da tutti e che i controlli più ripetitivi li faccia uno strumento e non il Verificatore. Le stesse norme varranno per l'MVP, con le aggiunte che emergeranno dalla progettazione. \ph{Norme specifiche per il \emph{firmware} in Rust sull'ESP32-S3 (\texttt{no\_std}, accesso all'\emph{hardware}, test su PC) da aggiungere quando il \emph{firmware} entra nella \emph{repository}.}
+
+\paragraph{Lingua}
+\begin{itemize}
+\tightlist
+\item \textbf{Identificatori} (variabili, funzioni, tipi, moduli, colonne del database) in \textbf{inglese}, come le librerie usate;
+\item \textbf{Commenti di documentazione} (\texttt{///} in Rust, \emph{docstring} in Python) e \textbf{messaggi di log} in inglese; i commenti esplicativi brevi possono essere in italiano, purché la lingua sia la stessa in tutto il file;
+\item \textbf{Documentazione} della \emph{repository} (\texttt{README.md}, \path{docs/}) e messaggi di \emph{commit} in \textbf{italiano};
+\item \textbf{Testi rivolti all'utente} (risposte vocali, \emph{prompt} predefiniti, pagine della \emph{web app}) in italiano (RV-20).
+\end{itemize}
+
+\paragraph{Rust}
+\begin{itemize}
+\tightlist
+\item Edizione 2021 e \emph{toolchain} \texttt{stable}; le dipendenze sono in \texttt{Cargo.toml} e il file \texttt{Cargo.lock} si versiona, così che tutti compilino le stesse versioni;
+\item \textbf{Formattazione} con \texttt{rustfmt} nella configurazione predefinita: il codice non formattato non entra in \texttt{main};
+\item \textbf{Analisi statica} con Clippy: \texttt{cargo clippy -{}-all-targets -{}- -D warnings} non deve produrre avvisi. Un avviso si disattiva solo localmente, con \texttt{\#[allow(...)]} e un commento che spiega il motivo;
+\item \textbf{Nomi} secondo le \emph{Rust API Guidelines}: \texttt{snake\_case} per funzioni, variabili e moduli, \texttt{UpperCamelCase} per tipi e \emph{trait}, \texttt{SCREAMING\_SNAKE\_CASE} per costanti;
+\item \textbf{Errori}: le funzioni che possono fallire restituiscono \texttt{Result} e propagano l'errore con \texttt{?}; \texttt{unwrap()} ed \texttt{expect()} si usano solo all'avvio del programma, quando un errore lo deve fermare (es.\ indirizzo non valido), e nei test;
+\item \textbf{Codice asincrono}: dentro una funzione \texttt{async} non si usano operazioni bloccanti (\texttt{std::thread::sleep}, lettura sincrona di file o \emph{socket}); si usano le alternative di Tokio;
+\item \textbf{Log} con la libreria \texttt{tracing}, mai con \texttt{println!}. I log non contengono audio, trascrizioni delle richieste, chiavi o password (RQ-14), nemmeno al livello \texttt{debug};
+\item \textbf{Test di unità} nello stesso file del codice, in un modulo \texttt{\#[cfg(test)] mod tests}; i test di integrazione nella cartella \path{tests/} del \emph{crate}.
+\end{itemize}
+
+\paragraph{Python}
+\begin{itemize}
+\tightlist
+\item Python 3.11; le dipendenze di ogni servizio sono in un \texttt{requirements.txt} con la versione fissata (\texttt{pacchetto==versione});
+\item \textbf{Stile} PEP 8, controllato con \textbf{Ruff} secondo il file \texttt{ruff.toml} nella radice della \emph{repository}: righe di al massimo 100 caratteri, regole \texttt{E}, \texttt{W}, \texttt{F}, \texttt{I}, \texttt{B} e \texttt{UP}. \texttt{ruff check} non deve segnalare errori e \texttt{ruff format -{}-check} non deve trovare file da riformattare. La versione di Ruff è la stessa in locale e nella CI;
+\item \textbf{Nomi}: \texttt{snake\_case} per funzioni, variabili e moduli, \texttt{PascalCase} per le classi, \texttt{UPPER\_CASE} per le costanti; le funzioni e variabili interne al modulo iniziano con \texttt{\_};
+\item Annotazioni di tipo su parametri e valori di ritorno delle funzioni; \emph{docstring} su ogni modulo e su ogni \emph{endpoint};
+\item Gli \emph{endpoint} rispondono con i codici HTTP corretti (\texttt{400} per un input non valido, \texttt{503} se il modello non è ancora caricato) e ogni servizio espone \texttt{GET /health}.
+\end{itemize}
+
+\paragraph{Docker e Docker Compose}
+\begin{itemize}
+\tightlist
+\item Ogni servizio ha la propria cartella con il proprio \texttt{Dockerfile}; le immagini di base hanno un'etichetta di versione esplicita (es.\ \texttt{python:3.11-slim}), e un'etichetta \texttt{latest} va motivata con un commento;
+\item Ogni servizio in \texttt{docker-compose.yml} ha la politica \texttt{restart: unless-stopped} (RQ-8); i servizi da cui ne dipendono altri hanno anche un controllo di salute (\texttt{healthcheck}), e chi li usa li attende con \texttt{condition: service\_healthy};
+\item Le porte dei servizi interni si espongono solo su \texttt{127.0.0.1}; su tutte le interfacce si espone solo il server, che il dispositivo deve raggiungere;
+\item Modelli e dati persistenti stanno in volumi con nome, non nelle immagini.
+\end{itemize}
+
+\paragraph{SQL}
+\begin{itemize}
+\tightlist
+\item Parole chiave SQL in maiuscolo, nomi di tabelle e colonne in \texttt{snake\_case} inglese, tabelle al plurale (es.\ \texttt{devices});
+\item Chiavi primarie \texttt{UUID}, salvo i dati ad alto volume (es.\ messaggi) che usano \texttt{BIGSERIAL}; date e ore in \texttt{TIMESTAMPTZ}; dati semistrutturati in \texttt{JSONB} (VI-13-02);
+\item Gli \emph{script} di inizializzazione stanno in \path{postgres/init/} e si eseguono in ordine alfabetico; i dati di esempio usano identificativi fissi e \texttt{ON CONFLICT DO NOTHING}, e dopo un inserimento con id espliciti si riallinea la sequenza.
+\end{itemize}
+
+\paragraph{Configurazione e segreti}
+\begin{itemize}
+\tightlist
+\item La configurazione passa solo da variabili d'ambiente; ogni variabile nuova si aggiunge a \texttt{.env.example}, con un commento e il valore predefinito, e in \texttt{docker-compose.yml};
+\item Chiavi API, password e \emph{token} non si scrivono mai nel codice e il file \texttt{.env} non si versiona (RV-12). Chi aggiunge per errore un segreto a un \emph{commit} lo segnala subito all'Amministratore, che fa revocare la chiave: rimuoverla dalla cronologia non basta.
+\end{itemize}
+
+\paragraph{Documentazione del codice}
+Una \emph{pull request} che cambia il comportamento visibile del PoC (protocollo WebSocket, \emph{endpoint}, variabili d'ambiente, schema del database, comandi di avvio) aggiorna nello stesso ramo il \texttt{README.md} o il documento di \path{docs/} interessato (RQ-5).
+
+\paragraph{Controlli automatici}\label{sec:controlli}
+Prima di aprire una \emph{pull request} il redattore lancia in locale gli stessi controlli che la CI ripete su GitHub Actions (§\ref{sec:repopoc}):
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\hsize=0.55\hsize\raggedright\arraybackslash}X>{\hsize=1.45\hsize\raggedright\arraybackslash}X}
+\rowcolor{bfblue}\thc{Ambito} & \thc{Comando} \\
+Formattazione Rust & \texttt{cargo fmt -{}-all -{}- -{}-check} (in \path{server/}) \\ \rl
+Analisi statica Rust & \texttt{cargo clippy -{}-all-targets -{}- -D warnings} \\ \rl
+Test Rust & \texttt{cargo test} \\ \rl
+Analisi statica Python & \texttt{ruff check vad stt tts simulator} \\ \rl
+Formattazione Python & \texttt{ruff format -{}-check vad stt tts simulator} \\ \rl
+Docker Compose & \texttt{docker compose config -{}-quiet} \\ \rl
+Prova \emph{end-to-end} & \texttt{docker compose up -{}-build} e le tre prove del simulatore (\texttt{-{}-text-tts}, \texttt{-{}-input}, \texttt{-{}-silence}) \\ \rl
+\end{tabularx}
+\end{center}
+La specifica dei test, il loro codice (§\ref{sec:analisidinamica}) e il loro stato si tengono nel Piano di qualifica; i test automatici si scrivono nel codice (VI-13-12).
 
 % =====================================================================
 \section{Processi di supporto}\label{sec:supporto}
@@ -426,6 +510,7 @@ La posizione e il nome del file determinano come il documento appare sul sito. L
 \path{diario-di-bordo/AAAA-MM-GG-diario-di-bordo.pdf} & Diari di bordo \\ \rl
 \texttt{assets/} & Loghi del gruppo e immagini delle firme \\ \rl
 \path{scripts/glossary/} & Sorgente JSON e \emph{script} del Glossario (§\ref{sec:glossario}) \\ \rl
+\path{scripts/metriche/} & \emph{Script} di calcolo delle metriche del Piano di qualifica (es.\ indice di Gulpease) \\ \rl
 \path{template/template_<documento>.tex} & \emph{Template} dei documenti, senza data nel nome (es.\ \path{template_verbale_interno.tex}, \path{template_verbale_esterno.tex}) \\ \rl
 \path{template/email/} & Modello delle email e firma del gruppo \\ \rl
 \end{tabularx}
@@ -486,8 +571,33 @@ La gestione della configurazione serve a tenere traccia di ogni versione di docu
 \tightlist
 \item \texttt{bendingforksswe/documenti-swe}: sorgenti di tutta la documentazione;
 \item \texttt{bendingforksswe/bendingforksswe.github.io}: sito del gruppo, che pubblica i documenti;
-\item \texttt{bendingforksswe/\ph{nome}}: codice del PoC (§\ref{sec:poc}), comprese la simulazione del dispositivo e le prove lato server;
+\item \texttt{bendingforksswe/poc-dot}: codice del PoC (§\ref{sec:poc}), comprese la simulazione del dispositivo e le prove lato server (§\ref{sec:repopoc});
 \item La \emph{repository} dell'MVP verrà creata all'inizio della PB.
+\end{itemize}
+
+\paragraph{\emph{Repository} del PoC}\label{sec:repopoc}
+La \emph{repository} \texttt{poc-dot} è stata creata il 2026-12-14, nella riunione dedicata alla configurazione degli ambienti di sviluppo (VI-13-11). La sua struttura è:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\hsize=0.62\hsize\raggedright\arraybackslash}X>{\hsize=1.38\hsize\raggedright\arraybackslash}X}
+\rowcolor{bfblue}\thc{Percorso} & \thc{Contenuto} \\
+\path{server/} & Server di \emph{bridging} in Rust (Axum, Tokio) \\ \rl
+\path{vad/}, \path{stt/}, \path{tts/} & Microservizi Python, uno per cartella, ciascuno con \texttt{app.py}, \texttt{Dockerfile} e \texttt{requirements.txt} \\ \rl
+\path{simulator/} & Simulatore del dispositivo \\ \rl
+\path{postgres/init/} & \emph{Script} SQL di inizializzazione e dati di esempio \\ \rl
+\path{docs/} & Documentazione tecnica del PoC (§\ref{sec:poc}) \\ \rl
+\path{.github/workflows/ci.yml} & Controlli automatici (CI) \\ \rl
+\texttt{docker-compose.yml}, \texttt{.env.example}, \texttt{ruff.toml} & Definizione dello \emph{stack}, configurazione d'esempio, regole di Ruff \\ \rl
+\end{tabularx}
+\end{center}
+
+\begin{itemize}
+\tightlist
+\item \textbf{CI}: il \emph{workflow} di GitHub Actions in \path{.github/workflows/ci.yml} esegue su ogni \emph{pull request} verso \texttt{main}, e su ogni \emph{push} su \texttt{main}, i controlli automatici della §\ref{sec:controlli} tranne la prova \emph{end-to-end}, che fa il Verificatore. Una \emph{pull request} con un controllo fallito non si unisce;
+\item \textbf{Protezione di \texttt{main}}: l'Amministratore configura su GitHub la protezione del ramo \texttt{main}, che richiede una \emph{pull request} approvata e la CI superata, e abilita solo l'unione con \emph{squash and merge}, come nella \emph{repository} dei documenti;
+\item \textbf{Nessun \emph{push} diretto}: le deroghe della §\ref{sec:pr} valgono solo per la \emph{repository} dei documenti; nella \emph{repository} del PoC ogni modifica, anche alla sola documentazione, passa da una \emph{pull request};
+\item \textbf{\emph{Issue}}: le attività sul codice si aprono come \emph{issue} nella \emph{repository} \texttt{poc-dot}, con le stesse regole della §\ref{sec:issue}; il titolo usa al posto della sigla del documento l'ambito del \emph{commit} (es.\ \texttt{[server] timeout sulle chiamate al provider});
+\item \textbf{Licenza}: la \emph{repository} contiene un file \texttt{LICENSE} con la licenza Apache 2.0 o MIT (RV-1). \ph{Licenza da scegliere in riunione.}
 \end{itemize}
 
 \subsubsection{\emph{Issue}}\label{sec:issue}
@@ -551,7 +661,22 @@ Indica la natura della modifica ed è scelto tra:
 \end{itemize}
 
 \paragraph{Ambito}
-Indica cosa viene modificato. Per i documenti, i verbali e i diari di bordo è la sigla usata nel titolo delle \emph{issue}, scritta in minuscolo (es.\ \texttt{ndp}, \texttt{adr}, \texttt{bom}, \texttt{gls}, \texttt{vi}, \texttt{ve}, \texttt{ddb}). Per i file che non sono documenti si usa il nome della cartella: \texttt{template}, \texttt{assets}, \texttt{scripts}. L'ambito può essere omesso solo se la modifica riguarda l'intera \emph{repository}. \ph{Ambiti per il codice da definire insieme alla struttura della \emph{repository} del PoC.}
+Indica cosa viene modificato. Per i documenti, i verbali e i diari di bordo è la sigla usata nel titolo delle \emph{issue}, scritta in minuscolo (es.\ \texttt{ndp}, \texttt{adr}, \texttt{bom}, \texttt{gls}, \texttt{vi}, \texttt{ve}, \texttt{ddb}). Per i file che non sono documenti si usa il nome della cartella: \texttt{template}, \texttt{assets}, \texttt{scripts}. L'ambito può essere omesso solo se la modifica riguarda l'intera \emph{repository}.
+
+Nella \emph{repository} del PoC l'ambito è la parte del codice modificata:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\hsize=0.4\hsize\raggedright\arraybackslash}X>{\hsize=1.6\hsize\raggedright\arraybackslash}X}
+\rowcolor{bfblue}\thc{Ambito} & \thc{Parte modificata} \\
+\texttt{server} & Server di \emph{bridging} in Rust (\path{server/}) \\ \rl
+\texttt{vad}, \texttt{stt}, \texttt{tts} & Il microservizio con lo stesso nome \\ \rl
+\texttt{db} & Schema e dati di esempio (\path{postgres/init/}) e codice di accesso al database \\ \rl
+\texttt{sim} & Simulatore del dispositivo (\path{simulator/}) \\ \rl
+\texttt{docker} & \texttt{docker-compose.yml}, \texttt{Dockerfile}, \texttt{.env.example} \\ \rl
+\texttt{ci} & \emph{Workflow} di GitHub Actions e configurazione degli strumenti di controllo (es.\ \texttt{ruff.toml}) \\ \rl
+\end{tabularx}
+\end{center}
+Le modifiche alla sola documentazione (\texttt{README.md}, \path{docs/}) usano il tipo \texttt{docs} con l'ambito della parte descritta, oppure senza ambito se riguardano tutta la \emph{repository}. Per esempio: \texttt{feat(server): aggiunto timeout sulle chiamate al provider}, \texttt{fix(db): riallineata la sequenza dei messaggi di esempio}, \texttt{chore(ci): aggiunto il controllo di Ruff}, \texttt{docs(server): descritto il protocollo WebSocket}, \texttt{docs: aggiunta la documentazione tecnica del PoC}.
 
 \paragraph{Descrizione}
 \begin{itemize}
@@ -598,6 +723,17 @@ Ogni metrica del Piano di qualifica è identificata dal codice \texttt{MPC-[Nume
 \item Le metriche fuori dal valore accettabile vengono discusse nella retrospettiva di fine periodo e generano azioni di miglioramento (§\ref{sec:miglioramento}).
 \end{enumerate}
 
+\subsubsection{Calcolo dell'indice di Gulpease}
+L'indice di Gulpease misura la leggibilità di un testo in italiano su una scala da 0 a 100: sotto 80 un testo è difficile per chi ha la licenza elementare, sotto 60 per chi ha la licenza media, sotto 40 per chi ha un diploma superiore. Il gruppo lo calcola sul PDF di ogni documento con lo \emph{script} \path{scripts/metriche/gulpease.py} della \emph{repository} dei documenti:
+\begin{itemize}
+\tightlist
+\item Si estrae il testo con \texttt{pdftotext}, togliendo intestazione e piè di pagina;
+\item Le \textbf{lettere} sono i caratteri alfabetici, comprese le lettere accentate;
+\item Le \textbf{parole} sono le sequenze di lettere e cifre;
+\item Le \textbf{frasi} sono i segmenti chiusi da punto, punto esclamativo, punto interrogativo, punto e virgola o due punti seguiti da uno spazio, escluse le abbreviazioni più comuni (es., ecc., pp.).
+\end{itemize}
+Tabelle, codici e indice rientrano nel calcolo.
+
 \subsection{Verifica}
 La verifica controlla che ogni prodotto (documento o codice) sia corretto e rispetti le norme: risponde alla domanda ``stiamo costruendo il prodotto nel modo giusto?''.
 
@@ -620,6 +756,35 @@ Il Verificatore legge le parti modificate e controlla:
 \item Che il documento compili senza errori e non contenga segnaposto se destinato alla consegna.
 \end{itemize}
 Se trova errori, li segnala al redattore in un unico commento alla \emph{pull request}, con il codice della \emph{checklist} per ogni errore (VI-9-22); il redattore corregge e la verifica si ripete.
+
+\subsubsection{Verifica del codice}\label{sec:verificacodice}
+Il Verificatore di una \emph{pull request} sul codice:
+\begin{enumerate}
+\tightlist
+\item Controlla che la CI sia superata (§\ref{sec:repopoc});
+\item Fa il \emph{checkout} del ramo, avvia lo \emph{stack} con \texttt{docker compose up -{}-build} e controlla che \texttt{GET /health} risponda \texttt{200};
+\item Ripete le prove \emph{end-to-end} con il simulatore e, se la modifica tocca il database, ricrea il volume e controlla gli \emph{endpoint} di prova;
+\item Legge il codice modificato con la \emph{checklist} del codice e segnala gli errori in un unico commento, con il codice di ogni controllo (es.\ \texttt{CC-05});
+\item Approva e unisce con \emph{squash and merge}.
+\end{enumerate}
+
+\paragraph{\emph{Checklist} del codice}\label{sec:checklistcodice}
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\hsize=0.3\hsize\raggedright\arraybackslash}X>{\hsize=1.7\hsize\raggedright\arraybackslash}X}
+\rowcolor{bfblue}\thc{Codice} & \thc{Controllo} \\
+CC-01 & La CI è superata: formattazione, analisi statica e test senza errori \\ \rl
+CC-02 & Lo \emph{stack} si avvia con \texttt{docker compose up -{}-build} e le prove con il simulatore danno l'esito atteso \\ \rl
+CC-03 & Il \emph{commit} non contiene segreti né il file \texttt{.env} \\ \rl
+CC-04 & Le variabili d'ambiente nuove sono in \texttt{.env.example} e in \texttt{docker-compose.yml}, con un valore predefinito \\ \rl
+CC-05 & Nessun \texttt{unwrap()} o \texttt{expect()} fuori dall'avvio e dai test; gli errori arrivano al client con un messaggio comprensibile \\ \rl
+CC-06 & I log non contengono audio, trascrizioni, chiavi o password (RQ-14) \\ \rl
+CC-07 & La logica nuova ha i suoi test, registrati nel Piano di qualifica \\ \rl
+CC-08 & \texttt{README.md} e \path{docs/} sono aggiornati se cambiano protocollo, \emph{endpoint}, configurazione o comandi \\ \rl
+CC-09 & Le dipendenze nuove hanno la versione fissata e \texttt{Cargo.lock} è aggiornato \\ \rl
+CC-10 & Gli identificatori sono in inglese e seguono le convenzioni sui nomi (§\ref{sec:codifica}) \\ \rl
+CC-11 & Nome del ramo, titolo della \emph{pull request} e ambito del \emph{commit} rispettano queste norme \\ \rl
+\end{tabularx}
+\end{center}
 
 \subsubsection{Analisi statica}
 L'analisi statica verifica un prodotto \textbf{senza eseguirlo}. Si applica sia ai documenti sia al codice, con due metodi di lettura:
@@ -656,7 +821,7 @@ LC-16 & I termini nuovi sono stati segnalati nel canale ``glossario'' (VI-10-07)
 \end{center}
 La \emph{checklist} viene aggiornata dall'Amministratore quando nelle verifiche emergono errori ricorrenti non ancora presenti.
 
-\subsubsection{Analisi dinamica}
+\subsubsection{Analisi dinamica}\label{sec:analisidinamica}
 L'analisi dinamica verifica il codice \textbf{eseguendolo}, tramite test. I test devono essere \textbf{ripetibili} (stesso risultato a parità di codice) e, dove possibile, \textbf{automatici}. Si distinguono:
 \begin{itemize}
 \tightlist
@@ -671,6 +836,8 @@ L'analisi dinamica verifica il codice \textbf{eseguendolo}, tramite test. I test
 Ogni test è identificato dal codice:
 \begin{center}\texttt{T[Tipo]-[Numero]}\end{center}
 dove \texttt{[Tipo]} vale \texttt{U} (unità), \texttt{I} (integrazione), \texttt{S} (sistema) o \texttt{A} (accettazione) e \texttt{[Numero]} è un progressivo univoco all'interno del tipo. I test di regressione non hanno un codice proprio, perché consistono nella ripetizione di test già esistenti.
+
+Il Piano di qualifica collega ogni codice al test automatico che lo realizza, indicandone il nome e il file (es.\ \texttt{config::tests::auto\_mode\_uses\_mock\_when\_key\_empty} in \path{server/src/config.rs}); i test che non sono automatici, come le prove con il simulatore, vi sono descritti con i passi e l'esito atteso. Nel PoC i test di regressione sono quelli che la CI ripete a ogni \emph{pull request}.
 
 \paragraph{Stato dei test}
 Ogni test si trova in uno dei seguenti stati: \textbf{NI} (non implementato), \textbf{I} (implementato, non ancora eseguito), \textbf{S} (superato), \textbf{NS} (non superato).
@@ -779,7 +946,7 @@ Strumenti adottati dal gruppo:
 \rowcolor{bfblue}\thc{Strumento} & \thc{Utilizzo} \\
 GitHub & Versionamento di documenti e codice, \emph{issue}, \emph{pull request} \\ \rl
 GitHub Project & Bacheca delle attività e dei loro stati (§\ref{sec:attivita}) \\ \rl
-\gl{GitHub Actions} & Compilazione e pubblicazione automatica dei documenti sul sito \\ \rl
+\gl{GitHub Actions} & Compilazione e pubblicazione automatica dei documenti sul sito; controlli automatici del codice del PoC (§\ref{sec:repopoc}) \\ \rl
 GitHub Pages & Pubblicazione dei documenti sul sito del gruppo \\ \rl
 VS Code e Overleaf & Scrittura e compilazione dei documenti \LaTeX \\ \rl
 Discord & Riunioni interne, lavoro sincrono e canale ``glossario'' (VI-10-07) \\ \rl
@@ -791,7 +958,10 @@ Google Sheets & File di rendicontazione delle ore (§\ref{sec:ore}) \\ \rl
 Google Meet & Incontri con la proponente \\ \rl
 Mattermost & Comunicazioni rapide con la proponente (VI-10-05) \\ \rl
 PlantUML & Diagrammi UML dei documenti (§\ref{sec:adr}) \\ \rl
-Python & \emph{Script} di generazione del Glossario (§\ref{sec:glossario}) \\ \rl
+Python & \emph{Script} di generazione del Glossario (§\ref{sec:glossario}); microservizi e simulatore del PoC \\ \rl
+Docker e Docker Compose & Avvio dello \emph{stack} del PoC in locale (VI-13-09) \\ \rl
+Rust (\texttt{rustup}, \texttt{rustfmt}, Clippy) & Compilazione, formattazione e analisi statica del server (§\ref{sec:codifica}) \\ \rl
+Ruff & Analisi statica e formattazione del codice Python (§\ref{sec:codifica}) \\ \rl
 Strumento di \emph{project management} di Uranion & Uso facoltativo, in valutazione (VE-5-04) \\ \rl
 \end{tabularx}
 \end{center}
@@ -807,6 +977,29 @@ Il gruppo migliora il proprio modo di lavorare con il ciclo \gl{PDCA} (\emph{Pla
 \item Nel periodo successivo si controlla, anche tramite le metriche del Piano di qualifica, se la modifica ha funzionato.
 \end{enumerate}
 
+\newpage
+\subsubsection{Valutazioni per il miglioramento}
+Ogni metrica fuori soglia nel Piano di qualifica, e ogni problema organizzativo o tecnico emerso durante le rilevazioni, genera un'azione di miglioramento da discutere nella retrospettiva di fine periodo e da verificare nel periodo successivo.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{
+  >{\hsize=1.05\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.45\hsize\raggedright\arraybackslash}X
+  >{\hsize=1.75\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.75\hsize\raggedright\arraybackslash}X
+}
+\rowcolor{bfblue}\thc{Problema} & \thc{Metrica} & \thc{Azione proposta} & \thc{Chi} \\
+Il consuntivo delle ore di P1 e P2 non è nel Piano di progetto, quindi EV, AC e gli indici di costo e tempo non si possono calcolare & MPC-2 -- MPC-10 & Riportare nel Piano di progetto il consuntivo di P1 e P2 dal registro delle ore; segnare in ogni \emph{issue} chiusa le ore previste (\emph{Estimate}), necessarie per l'EV & Redattori del Piano di progetto, Responsabile \\ \rl
+L'Analisi dei requisiti v0.4.0 ha rinumerato i requisiti: i codici citati prima di quella versione indicano requisiti diversi & MPC-11 & Considerare definitivi i codici della v0.4.0 e da ora non riusare né spostare i numeri; controllare nei documenti successivi alla v0.4.0 (Piano di progetto, verbali) che i codici citati siano quelli nuovi, con il controllo LC-15 & Analisti, Verificatore \\ \rl
+\texttt{process\_utterance} ha complessità 19 & MPD-7 & Dividere la funzione in un passo per servizio (VAD, STT, LLM, TTS) con un unico punto di gestione degli errori, quando si introduce lo \emph{streaming} (RF-12) & Chi sviluppa il server \\ \rl
+Fino al 2026-12-16 la \emph{repository} del PoC non aveva la CI promessa nel \texttt{README.md} e Clippy falliva & MPD-6, MPC-14 & CI aggiunta; l'Amministratore configura la protezione di \texttt{main} con la CI obbligatoria (§\ref{sec:repopoc}) & Amministratore \\ \rl
+La copertura del codice è bassa e i test di integrazione sono manuali & MPD-4, MPD-5 & Scrivere TU-3 -- TU-11 e TI-12 nei periodi P3 -- P4 e aggiungere alla CI il \emph{report} di copertura (\texttt{cargo-tarpaulin}) & Chi sviluppa il PoC \\ \rl
+Il Glossario è il documento meno leggibile & MPD-16 & Definizioni più brevi, una frase per concetto, esempi solo dove servono & Incaricato del Glossario \\ \rl
+Le soglie della \emph{wake word} non sono fissate & MPD-12, MPD-13 & Chiedere a \emph{Uranion} le soglie di RQ-22 nel prossimo incontro & Responsabile \\ \rl
+\end{tabularx}
+\end{center}
+
 \subsection{Formazione}
 Ogni componente studia in autonomia gli strumenti e le tecnologie adottate; tutti studiano il linguaggio Rust (VI-11-09). Quando il gruppo adotta una tecnologia nuova, chi la conosce meglio la presenta agli altri in una breve sessione su Discord. Chi assume un ruolo per la prima volta si confronta con chi lo ha ricoperto in precedenza. Lo sviluppo del PoC è il momento principale di formazione sulle tecnologie scelte.
 
@@ -819,6 +1012,8 @@ Risorse di studio (consultate il 2026-12-02):
 \item \emph{Rust by Example}: \url{https://doc.rust-lang.org/rust-by-example/};
 \item Tutorial di Tokio: \url{https://tokio.rs/tokio/tutorial};
 \item Documentazione di Axum: \url{https://docs.rs/axum};
+\item Documentazione di Docker Compose: \url{https://docs.docker.com/compose/} (consultata il 2026-12-16);
+\item Documentazione di Ruff: \url{https://docs.astral.sh/ruff/} (consultata il 2026-12-16);
 \item \emph{The Rust on ESP Book}: \url{https://docs.esp-rs.org/book/};
 \item PlantUML: \url{https://plantuml.com}.
 \end{itemize}
