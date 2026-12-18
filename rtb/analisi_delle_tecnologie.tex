@@ -92,7 +92,7 @@
 
 \vfill
 \begin{tabular}[t]{r|l}
-\textbf{Versione} & 0.2.0 \\
+\textbf{Versione} & 0.3.0 \\
 \textbf{Tipo} & Documento interno \\
 \textbf{Redattore} & Aldo Toffoli \\
 \textbf{Verificatore} & Matteo Wu \\
@@ -126,6 +126,7 @@
   >{\hsize=0.95\hsize\raggedright\arraybackslash}X
   >{\hsize=1.90\hsize\raggedright\arraybackslash}X}
 \rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
+0.3.0 & 2026-12-18 & Nicholas Salmaso & Luca Stangherlin & Aggiunta di tecnologie per l'interfaccia web \rl
 0.2.0 & 2026-12-10 & Filippo Rampazzo & Matteo Wu & Aggiunta di PostgreSQL e identity provider \rl
 0.1.0 & 2026-12-02 & Aldo Toffoli & Matteo Wu & Prima stesura del documento sulle tecnologie del progetto FossDot \rl
 \end{tabularx}
@@ -550,12 +551,55 @@ Quando un utente accede alla web app, completa l'autenticazione presso l'IdP tra
 \end{itemize}
 
 % ==========================================================================
-% CAPITOLO 13: RIEPILOGO E RIFERIMENTI
+% CAPITOLO 13: INTERFACCIA WEB
+% ==========================================================================
+\section{Interfaccia Web: Angular / Vue / Next.js (React)}
+
+\subsection{Funzione e ruolo}
+Nel sistema FossDot, l'interfaccia web funge da console centrale di amministrazione e monitoraggio dell'ecosistema. Essa consente agli utenti autenticati di gestire case, stanze e dispositivi associati, configurare i provider LLM, le Skill e i server MCP, modificare il contesto personalizzato in formato Markdown e consultare la cronologia delle conversazioni (con la possibilità di integrare in futuro una chat testuale in tempo reale verso i dispositivi).
+
+Avendo già individuato Rust e Axum come unico backend applicativo per API REST, connessioni WebSocket e accesso al database, è stata esclusa l'adozione di framework full-stack basati su runtime Node.js server (come Next.js in modalità SSR/BFF), poiché introdurrebbero un secondo ambiente di esecuzione server, una maggiore complessità operativa nei deployment self-hosted e una superficie d'attacco più ampia senza reali benefici per una dashboard protetta da autenticazione. La scelta è ricaduta pertanto su una \textbf{Single Page Application (SPA)} compilata in artefatti statici, confrontando \textbf{Angular} con \textbf{Vue 3} e valutando l'impatto di \textbf{React} tramite il framework \textbf{Next.js}.
+
+\subsection{Architettura e funzionamento interno}
+Confrontando le soluzioni sul piano architetturale e della sicurezza applicativa emerge quanto segue:
+\begin{itemize}
+    \item \textbf{Angular (scelta di riferimento):} framework \textit{opinionated} e completo basato obbligatoriamente su \textbf{TypeScript} e con controllo rigoroso dei tipi anche sui template. Offre nativamente un sistema di \textit{Dependency Injection} gerarchica, \textit{route guard} per il controllo della navigazione, \textit{interceptor} HTTP, gestione strutturata di form complessi (\textit{Reactive Forms}) e meccanismi di sicurezza integrati: i valori inseriti nei template sono trattati come inaffidabili per impostazione predefinita (sanitizzazione contestuale tramite \texttt{DomSanitizer}, con esplicita richiesta di API \texttt{bypassSecurityTrust*} solo per contenuti fidati) e il framework supporta nativamente \textit{Content Security Policy} (CSP) con \texttt{nonce} e \textit{Trusted Types}.
+    \item \textbf{Vue 3 (alternativa leggera):} framework progressivo più snello, basato sulla \textit{Composition API} e con supporto a TypeScript (via \texttt{<script setup lang="ts">}). Offre escaping automatico nell'interpolazione dei template (\texttt{\{\{ \}\}}), ma richiede maggiore composizione di librerie esterne dell'ecosistema (es. Vue Router, Pinia, librerie di validazione per form complessi) e maggiore disciplina del team per mantenere convenzioni uniformi. La community di Vue è matura e consolidata, pur avendo una scala e un'adozione enterprise inferiori rispetto ad Angular, che si distingue inoltre per un ciclo di rilasci semestrale formale e piani di supporto/LTS prevedibili.
+    \item \textbf{React con Next.js (scartato):} React è una libreria UI molto diffusa, ma l'adozione tramite il framework \textbf{Next.js} porta il progetto verso un modello full-stack orientato a \textit{Server-Side Rendering} (SSR), \textit{React Server Components}, \textit{Server Actions} e \textit{Route Handlers} su runtime \textbf{Node.js}. Per una console \textit{self-hosted} priva di requisiti SEO o SSR pubblico e già servita da un backend dedicato in Rust/Axum, Next.js comporterebbe un secondo ambiente server da mantenere aggiornato e protetto, una maggiore complessità di orchestrazione e configurazione nei deployment containerizzati e la necessità di presidiare con particolare attenzione i confini tra esecuzione server e client.
+\end{itemize}
+
+\subsection{Linguaggi e implementazioni disponibili}
+\begin{itemize}
+    \item \textbf{Linguaggio principale:} TypeScript (compilato in JavaScript ES standard per il browser), con HTML/SCSS per template e stili;
+    \item \textbf{Toolchain e librerie principali (Angular):} Angular CLI, RxJS per flussi reattivi, client HTTP integrato (\texttt{HttpClient}) e supporto nativo a \textit{lazy loading} per moduli e rotte.
+\end{itemize}
+
+\subsection{Modalità di implementazione nel progetto}
+L'interfaccia web viene realizzata come \textit{Single Page Application} (SPA) in TypeScript con Angular e distribuita all'interno dello stack containerizzato del sistema (Docker / Docker Compose) come servizio dedicato di presentazione. In fase di build viene generato il bundle statico dell'applicazione, servito via HTTP/HTTPS in modo da interfacciarsi con il servizio di bridging (Axum) per le operazioni di gestione e con l'Identity Provider per l'autenticazione degli utenti.
+
+Le comunicazioni tra browser, web app, Identity Provider e server di bridging avvengono su canali cifrati TLS, mantenendo isolati i servizi interni non esposti e delegando al backend Rust la validazione delle richieste e l'accesso ai dati persistenti.
+
+\subsection{Integrazione nel servizio di bridging e con il dispositivo}
+L'interfaccia web non comunica mai direttamente con il database né con i microservizi interni AI (Piper, Whisper, Ollama) o con i dispositivi fisici: ogni interazione transita esclusivamente attraverso il server di bridging in Axum.
+\begin{enumerate}
+    \item \textbf{Autenticazione:} la web app si autentica presso l'Identity Provider (OIDC) e invia le richieste alle API REST di Axum tramite gli \textit{interceptor};
+    \item \textbf{Configurazione e stato:} le modifiche a stanze, dispositivi, configurazioni LLM/MCP e contesto Markdown vengono validate e persistite da Axum su database;
+    \item \textbf{Interazioni in tempo reale (estensione futura):} la dashboard può aprire una connessione WebSocket autenticata dedicata verso Axum per ricevere aggiornamenti di stato in tempo reale e inoltrare messaggi testuali nelle conversazioni con i dispositivi.
+\end{enumerate}
+
+\subsection{Criticità ed elementi di contrasto}
+\begin{itemize}
+    \item \textbf{Autorizzazione lato client vs. lato server:} le \textit{route guard} di Angular migliorano l'esperienza utente impedendo l'accesso visivo a schermate non autorizzate, ma non sostituiscono la sicurezza; ogni controllo di identità e permessi (\textit{ownership} su case, stanze e dispositivi) deve essere sempre verificato rigorosamente sul server Axum;
+    \item \textbf{Gestione sicura dei token nel browser:} memorizzare token sensibili in \texttt{localStorage} esporrebbe la sessione in caso di vulnerabilità XSS; è preferibile adottare sessioni basate su cookie sicuri (\texttt{HttpOnly}, \texttt{Secure}, \texttt{SameSite}) oppure strategie di gestione in memoria coordinate con il flusso OIDC;
+    \item \textbf{Curva di apprendimento iniziale:} l'architettura strutturata di Angular (DI, RxJS, configurazione strict) richiede un investimento formativo iniziale leggermente superiore rispetto a Vue, compensato però da maggiore uniformità e manutenibilità nel lungo periodo.
+\end{itemize}
+
+% ==========================================================================
+% CAPITOLO 14: RIEPILOGO E RIFERIMENTI
 % ==========================================================================
 \section{Riepilogo comparativo e riferimenti}
 
 \subsection{Matrice riepilogativa}
-La tabella seguente sintetizza la collocazione architetturale, il linguaggio adottato e le principali attenzioni progettuali per ciascuna tecnologia esaminata.
 
 \begin{center}
 \begin{tabularx}{\linewidth}{L{2.5cm}L{2.2cm}L{2.7cm}L{2.8cm}X}
@@ -568,7 +612,8 @@ Silero VAD & Rilevamento voce & Server di \emph{bridging} & Rust (\texttt{ort} /
 Axum & Server Web / WS & Server di \emph{bridging} & Rust (\texttt{std}) & Richiede \texttt{std}; non utilizzabile su firmware \texttt{no\_std} \rl
 Tokio & Runtime asincrono & Server di \emph{bridging} & Rust (\texttt{std}) & Sconsigliato su ESP32-S3; usare Embassy o ESP-IDF sul dispositivo \rl
 PostgreSQL & DBMS & Container Docker & C (client Rust \texttt{sqlx}) & Persistenza su volume Docker; cifratura applicativa per segreti in \texttt{JSONB} \\
-Identity Provider (Keycloak / Authentik / Zitadel) & Autenticazione utenti (OIDC / OAuth2) & Container Docker & Java / Python+Go / Go & Separazione credenziali dal DB applicativo; supporto MFA/Passkey; validazione JWKS in Axum \\
+Identity Provider & Autenticazione utenti (OIDC / OAuth2) & Container Docker & Java / Python+Go / Go & Separazione credenziali dal DB applicativo; supporto MFA/Passkey; validazione JWKS in Axum \\
+Angular (vs. Vue 3 / React-Next.js) & Web UI / Dashboard SPA & Container Docker & TypeScript & Nessun runtime Node.js in produzione; sanitizzazione XSS/CSP integrata; autorizzazione sempre lato Axum \\
 \end{tabularx}
 \end{center}
 
@@ -585,17 +630,22 @@ Identity Provider (Keycloak / Authentik / Zitadel) & Autenticazione utenti (OIDC
 \subsubsection{Riferimenti informativi e repository ufficiali}
 \begin{itemize}
 \tightlist
-\item Piper: \url{https://github.com/OHF-Voice/piper1-gpl} e repository storico \url{https://github.com/rhasspy/piper} (consultati il 2026-12-02);
-\item Whisper e faster-whisper: \url{https://github.com/openai/whisper}, \url{https://github.com/SYSTRAN/faster-whisper} (consultati il 2026-12-02);
-\item openWakeWord e microWakeWord: \url{https://github.com/dscripka/openWakeWord}, \url{https://github.com/kahrendt/microWakeWord} (consultati il 2026-12-02);
+\item Piper: \url{https://github.com/OHF-Voice/piper1-gpl} e repository storico \url{https://github.com/rhasspy/piper} (consultato il 2026-12-02);
+\item Whisper e faster-whisper: \url{https://github.com/openai/whisper}, \url{https://github.com/SYSTRAN/faster-whisper} (consultato il 2026-12-02);
+\item openWakeWord e microWakeWord: \url{https://github.com/dscripka/openWakeWord}, \url{https://github.com/kahrendt/microWakeWord} (consultato il 2026-12-02);
 \item Ollama: \url{https://github.com/ollama/ollama} (consultato il 2026-12-02);
 \item Silero VAD: \url{https://github.com/snakers4/silero-vad} (consultato il 2026-12-02);
 \item Axum: \url{https://github.com/tokio-rs/axum} (consultato il 2026-12-02);
 \item Tokio: \url{https://github.com/tokio-rs/tokio} (consultato il 2026-12-02).
-\item PostgreSQL: \url{https://www.postgresql.org/docs/} e repository mirror \url{https://github.com/postgres/postgres} (consultati il 2026-12-05);
-\item Keycloak: \url{https://www.keycloak.org} e \url{https://github.com/keycloak/keycloak} (consultati il 2026-12-10);
-\item Authentik: \url{https://goauthentik.io} e \url{https://github.com/goauthentik/authentik} (consultati il 2026-12-10);
-\item Zitadel: \url{https://zitadel.com} e \url{https://github.com/zitadel/zitadel} (consultati il 2026-12-10).
+\item PostgreSQL: \url{https://www.postgresql.org/docs/} e repository mirror \url{https://github.com/postgres/postgres} (consultato il 2026-12-05);
+\item Keycloak: \url{https://www.keycloak.org} e \url{https://github.com/keycloak/keycloak} (consultato il 2026-12-10);
+\item Authentik: \url{https://goauthentik.io} e \url{https://github.com/goauthentik/authentik} (consultato il 2026-12-10);
+\item Zitadel: \url{https://zitadel.com} e \url{https://github.com/zitadel/zitadel} (consultato il 2026-12-10).
+\item Angular (Security Guide): \url{https://angular.dev/best-practices/security} (consultato il 2026-12-17);
+\item Vue.js: \url{https://vuejs.org} (consultato il 2026-12-17);
+\item Next.js: \url{https://nextjs.org/docs} (consultato il 2026-12-17);
+\item DevPages -- \url{https://devpages.io/compare/angular/nextjs} (consultato il 2026-12-17);
+\item Kanopy Labs -- \textit{Angular vs React vs Vue: Enterprise Frontend Choice in 2026}: \url{https://kanopylabs.com/blog/angular-vs-react-vs-vue-enterprise-apps} (consultato il 2026-12-17);
 \end{itemize}
 
 \end{document}
