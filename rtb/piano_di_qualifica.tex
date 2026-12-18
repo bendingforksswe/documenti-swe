@@ -19,6 +19,7 @@
 \usepackage{enumitem}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
+\usepackage{pgf-pie}
 \usepackage[hidelinks]{hyperref}
 % I percorsi scritti con \path possono andare a capo anche dopo _ - e .
 \def\UrlBreaks{\do\/\do\_\do\-\do\.}
@@ -110,7 +111,7 @@
 
 \vfill
 \begin{tabular}[t]{r|l}
-\textbf{Versione} & 0.1.0 \\
+\textbf{Versione} & 0.2.0 \\
 \textbf{Tipo} & Documento esterno \\
 \textbf{Destinatari} & \emph{Uranion EMEA LTD} \\
  & \emph{Prof.\ Tullio Vardanega} \\
@@ -119,7 +120,7 @@
 
 \vspace{12mm}
 {\large\emph{\textbf{Abstract dei contenuti:}}}\\[1mm]
-\begin{minipage}{150mm}\centering Obiettivi di qualità di processo e di prodotto del gruppo Bending Forks per il capitolato \emph{FossDot}: metriche con valori accettabili e ottimali, strategia di verifica, specifica e stato dei test, cruscotto con i valori misurati e azioni di miglioramento.\end{minipage}
+\begin{minipage}{150mm}\centering Obiettivi di qualità di processo e di prodotto del gruppo Bending Forks per il capitolato \emph{FossDot}: metriche con valori accettabili e ottimali, strategia di verifica, specifica e stato dei test, cruscotto con i valori misurati, retrospettive.\end{minipage}
 \vspace*{6mm}
 \end{titlepage}
 
@@ -150,7 +151,8 @@
   >{\hsize=2.00\hsize\raggedright\arraybackslash}X
 }
 \rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
-0.1.0 & 2026-12-16 & Matteo Wu & -- & Prima stesura: introduzione, metriche di processo e di prodotto con le soglie, strategia di verifica, specifica dei test del PoC, cruscotto con i valori misurati al 2026-12-16 e prime azioni di miglioramento \rl
+0.2.0 & 2026-12-18 & Matteo Wu & -- & Correzioni della verifica: versione delle Norme di progetto nei riferimenti; soglie di MPC-4, MPC-6 e MPC-8 coerenti con il preventivo, che non si può sforare; colonna del tipo di processo nelle metriche MPC, con riferimento a ISO/IEC 12207:1995; distinzione tra i codici di stato dei requisiti e dei test; grafici a torta e a barre nel cruscotto; sezione Retrospettive con le azioni di miglioramento \rl
+0.1.0 & 2026-12-16 & Matteo Wu & -- & Prima stesura: introduzione, metriche di processo e di prodotto con le soglie, strategia di verifica, specifica dei test del PoC, cruscotto con i valori misurati \rl
 \end{tabularx}
 \end{center}
 
@@ -161,26 +163,27 @@
 Il Piano di qualifica stabilisce come il gruppo Bending Forks garantisce la qualità del proprio lavoro e del prodotto \emph{FossDot}. Per farlo:
 \begin{itemize}
 \tightlist
-\item Fissa gli \textbf{obiettivi di qualità} del processo e del prodotto, ciascuno con una \textbf{metrica}, un valore \textbf{accettabile} e un valore \textbf{ottimale} (Norme di progetto, Accertamento della qualità);
+\item Fissa gli \textbf{obiettivi di qualità} del processo e del prodotto, ciascuno con una \textbf{metrica}, un valore \textbf{accettabile} e un valore \textbf{ottimale};
 \item Descrive la \textbf{strategia di verifica}, cioè quali controlli si applicano a documenti e codice;
 \item \textbf{Specifica i test} del \gl{PoC} e, in seguito, dell'\gl{MVP}, con il loro codice, i requisiti che verificano e il loro stato;
-\item Raccoglie nel \textbf{cruscotto di valutazione} i valori misurati periodo dopo periodo;
-\item Riporta le \textbf{azioni di miglioramento} che nascono dalle metriche fuori soglia.
+\item Raccoglie nel \textbf{cruscotto di valutazione}, con tabelle e grafici, i valori misurati periodo dopo periodo;
+\item Riporta in coda le \textbf{retrospettive} di fine periodo, con le azioni di miglioramento che ne derivano;
+\item Evidenzia le \textbf{metriche fuori soglia} che alimentano le azioni di miglioramento nelle Norme di progetto.
 \end{itemize}
 Serve al gruppo per accorgersi in tempo dei problemi, ai committenti per valutare la qualità del lavoro e a \emph{Uranion} per conoscere i criteri con cui il prodotto verrà collaudato.
 
 \subsection{Natura incrementale}
-Il Piano di qualifica è un documento \textbf{incrementale}: l'Amministratore aggiorna il cruscotto a ogni fine periodo e aggiunge i test man mano che il prodotto cresce. Questa prima stesura copre le metriche, i test del PoC e i valori misurabili al 2026-12-16, durante il periodo P3, in vista della \gl{RTB}. Le soglie sono una proposta dell'Amministratore e vanno confermate in riunione; le parti ancora da decidere sono segnalate \ph{in rosso tra parentesi quadre}.
+Il Piano di qualifica è un documento \textbf{incrementale}: l'Amministratore aggiorna il cruscotto a ogni fine periodo e aggiunge i test man mano che il prodotto cresce. Il documento copre le metriche, i test del PoC e i valori misurabili in vista della \gl{RTB}.
 
 \subsection{Glossario}
-I termini tecnici sono definiti nel Glossario. La prima occorrenza di un termine del Glossario è scritta in corsivo con una G a pedice, così: \gl{parola}.
+I termini tecnici e le sigle usati nel documento sono definiti nel \emph{Glossario} del gruppo. Come previsto dalle Norme di progetto, la prima occorrenza nel testo di un termine presente nel Glossario è scritta in corsivo con una G a pedice, ad esempio \gl{wake word}.
 
 \subsection{Riferimenti}
 
 \subsubsection{Riferimenti normativi}
 \begin{itemize}
 \tightlist
-\item Norme di progetto v0.5.0;
+\item Norme di progetto v0.4.0;
 \item \gl{Capitolato d'appalto} C3 -- \emph{FossDot}: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C3-Fossdot.pdf} (consultato il 2026-12-02);
 \item Regolamento del progetto didattico: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf} (consultato il 2026-12-02).
 \end{itemize}
@@ -200,6 +203,7 @@ I termini tecnici sono definiti nel Glossario. La prima occorrenza di un termine
 \item T09 -- Verifica e validazione: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T09.pdf};
 \item T10 -- Verifica e validazione: analisi statica: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T10.pdf};
 \end{itemize}
+\item Standard ISO/IEC 12207:1995: \url{https://www.math.unipd.it/~tullio/IS-1/2009/Approfondimenti/ISO_12207-1995.pdf} (consultato il 2026-12-02);
 \item Indice di Gulpease: P.\ Lucisano, M.\ E.\ Piemontese, \emph{GULPEASE: una formula per la predizione della difficoltà dei testi in lingua italiana}, Scuola e Città, 1988.
 \end{itemize}
 
@@ -207,14 +211,15 @@ I termini tecnici sono definiti nel Glossario. La prima occorrenza di un termine
 \section{Obiettivi e metriche}\label{sec:metriche}
 
 \subsection{Come si legge una metrica}
-Ogni metrica ha un codice \texttt{MPC-[Numero]} se misura un \textbf{processo} e \texttt{MPD-[Numero]} se misura un \textbf{prodotto} (Norme di progetto). Per ognuna il documento indica:
+Ogni metrica ha un codice \texttt{MPC-[Numero]} se misura un \textbf{processo} e \texttt{MPD-[Numero]} se misura un \textbf{prodotto}. Per ognuna il documento indica:
 \begin{itemize}
 \tightlist
 \item \textbf{Formula o metodo}: come si calcola e con quale strumento, così che chiunque ottenga lo stesso valore;
-\item \textbf{Valore accettabile}: sotto questa soglia la metrica è fuori controllo e genera un'azione di miglioramento (§\ref{sec:miglioramento});
+\item \textbf{Valore accettabile}: al di fuori di questa soglia la metrica è fuori controllo e genera un'azione di miglioramento (Norme di progetto, Miglioramento);
 \item \textbf{Valore ottimale}: l'obiettivo a cui il gruppo tende.
 \end{itemize}
-Le metriche di prodotto seguono le caratteristiche di qualità del modello ISO/IEC 25010:2023. Quando una soglia vale solo da una certa fase in poi (per esempio la copertura dei test, richiesta per l'MVP), la tabella lo indica: prima di quella fase il valore si misura per seguirne l'andamento, ma non genera azioni.
+Per le metriche di processo la colonna \textbf{Processo} indica il processo del ciclo di vita misurato e il suo tipo, secondo la classificazione dello standard ISO/IEC 12207:1995 adottata nelle Norme di progetto: \textbf{primari} (fornitura, sviluppo), \textbf{di supporto} (verifica, accertamento della qualità) e \textbf{organizzativi} (gestione). Poiché il preventivo non si può sforare, le soglie delle metriche di costo (MPC-4, MPC-6, MPC-8) non ammettono una previsione di spesa superiore al BAC.
+Le metriche di prodotto seguono le caratteristiche di qualità del modello ISO/IEC 25010:2023. Quando una soglia non è ancora attiva, la tabella ne indica le condizioni di validità: nel frattempo la metrica resta comunque tracciata nel cruscotto per osservarne l'andamento generale, senza generare azioni di miglioramento né in assenza di dati né in presenza di rilevazioni preliminari.
 
 \subsection{Qualità di processo}
 
@@ -223,47 +228,45 @@ Il gruppo controlla costi e tempi con l'\textbf{analisi del valore guadagnato} (
 \begin{itemize}
 \tightlist
 \item \textbf{BAC} (\emph{Budget at Completion}): il costo complessivo preventivato, 13.230,00 € (Piano di progetto);
-\item \textbf{PV} (\emph{Planned Value}): il costo preventivato delle attività pianificate fino al periodo considerato, sommando le colonne ``Costo'' del preventivo per periodo;
+\item \textbf{PV} (\emph{Planned Value}): il costo preventivato delle attività pianificate fino al periodo considerato.
 \item \textbf{AC} (\emph{Actual Cost}): il costo delle ore effettivamente svolte, dal registro delle ore moltiplicato per il costo orario di ogni ruolo;
-\item \textbf{EV} (\emph{Earned Value}): il valore del lavoro completato, cioè la somma delle ore preventivate delle \emph{issue} chiuse (campo \emph{Estimate} del \gl{GitHub Project}) moltiplicate per il costo orario del ruolo.
+\item \textbf{EV} (\emph{Earned Value}): il valore del lavoro completato, cioè la somma delle ore preventivate delle \emph{issue} chiuse moltiplicate per il costo orario del ruolo.
 \end{itemize}
 
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\linewidth}{L{1.4cm}L{3.4cm}YC{1.9cm}C{1.9cm}}
-\rowcolor{bfblue}\thc{Codice} & \thc{Metrica} & \thc{Formula o metodo} & \thc{Accettabile} & \thc{Ottimale} \\
-MPC-1 & \emph{Planned Value} (PV) & Costo preventivato cumulato fino al periodo & \multicolumn{2}{c}{grandezza di riferimento} \rl
-MPC-2 & \emph{Earned Value} (EV) & Valore cumulato delle \emph{issue} chiuse & \multicolumn{2}{c}{grandezza di riferimento} \rl
-MPC-3 & \emph{Actual Cost} (AC) & Costo cumulato delle ore svolte & \multicolumn{2}{c}{grandezza di riferimento} \rl
-MPC-4 & \emph{Cost Variance} (CV\%) & $(\mathrm{EV} - \mathrm{AC}) / \mathrm{EV}$ & $\geq -10\%$ & $\geq 0\%$ \rl
-MPC-5 & \emph{Schedule Variance} (SV\%) & $(\mathrm{EV} - \mathrm{PV}) / \mathrm{PV}$ & $\geq -10\%$ & $\geq 0\%$ \rl
-MPC-6 & \emph{Cost Performance Index} (CPI) & $\mathrm{EV} / \mathrm{AC}$ & $\geq 0{,}90$ & $\geq 1{,}00$ \rl
-MPC-7 & \emph{Schedule Performance Index} (SPI) & $\mathrm{EV} / \mathrm{PV}$ & $\geq 0{,}90$ & $\geq 1{,}00$ \rl
-MPC-8 & \emph{Estimate at Completion} (EAC) & $\mathrm{BAC} / \mathrm{CPI}$ & $\leq$ 13.891,50 € (BAC + 5\%) & $\leq$ 13.230,00 € \rl
-MPC-9 & \emph{Estimate to Complete} (ETC) & $\mathrm{EAC} - \mathrm{AC}$ & \multicolumn{2}{c}{informativa} \rl
-MPC-10 & Scostamento delle ore per ruolo & Differenza, in valore assoluto, tra ore svolte e ore preventivate di un ruolo nel periodo, divisa per le ore preventivate & $\leq 10\%$ & $\leq 5\%$ \rl
+\begin{tabularx}{\linewidth}{L{1.5cm}L{2.4cm}L{2.0cm}YC{2.3cm}C{2.3cm}}
+\rowcolor{bfblue}\thc{Codice} & \thc{Metrica} & \thc{Processo} & \thc{Formula o metodo} & \thc{Accettabile} & \thc{Ottimale} \\
+MPC-1 & \emph{Planned Value} (PV) & Fornitura (primario) & Costo preventivato cumulato fino al periodo & \multicolumn{2}{c}{grandezza di riferimento} \rl
+MPC-2 & \emph{Earned Value} (EV) & Fornitura (primario) & Valore cumulato delle \emph{issue} chiuse & \multicolumn{2}{c}{grandezza di riferimento} \rl
+MPC-3 & \emph{Actual Cost} (AC) & Fornitura (primario) & Costo cumulato delle ore svolte & \multicolumn{2}{c}{grandezza di riferimento} \rl
+MPC-4 & \emph{Cost Variance} (CV\%) & Fornitura (primario) & $(\mathrm{EV} - \mathrm{AC}) / \mathrm{EV}$ & $\geq 0\%$ & $\geq 5\%$ \rl
+MPC-5 & \emph{Schedule Variance} (SV\%) & Fornitura (primario) & $(\mathrm{EV} - \mathrm{PV}) / \mathrm{PV}$ & $\geq -10\%$ & $\geq 0\%$ \rl
+MPC-6 & \emph{Cost Performance Index} (CPI) & Fornitura (primario) & $\mathrm{EV} / \mathrm{AC}$ & $\geq 1{,}00$ & $\geq 1{,}05$ \rl
+MPC-7 & \emph{Schedule Performance Index} (SPI) & Fornitura (primario) & $\mathrm{EV} / \mathrm{PV}$ & $\geq 0{,}90$ & $\geq 1{,}00$ \rl
+MPC-8 & \emph{Estimate at Completion} (EAC) & Fornitura (primario) & $\mathrm{BAC} / \mathrm{CPI}$; il preventivo non si può sforare & $\leq$ 13.230,00 € (BAC) & $\leq$ 12.600,00 € (BAC$/1{,}05$) \rl
+MPC-9 & \emph{Estimate to Complete} (ETC) & Fornitura (primario) & $\mathrm{EAC} - \mathrm{AC}$ & \multicolumn{2}{c}{informativa} \rl
+MPC-10 & Scostamento delle ore per ruolo & Gestione (organizzativo) & Differenza, in valore assoluto, tra ore svolte e ore preventivate di un ruolo nel periodo, divisa per le ore preventivate & $\leq 10\%$ & $\leq 5\%$ \rl
 \end{tabularx}
-\caption{Metriche di processo: costi e tempi}
+\rowcolor{white}\caption{Metriche di processo: costi e tempi}
 \label{tab:mpc-costi}
 \end{table}
-
-La soglia di MPC-10 riprende quella del rischio RO-5 del Piano di progetto, che fa intervenire il gruppo quando un ruolo supera di oltre il 10\% le ore previste.
 
 \subsubsection{Sviluppo, verifica e gestione}
 
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\linewidth}{L{1.4cm}L{3.4cm}YC{1.9cm}C{1.9cm}}
-\rowcolor{bfblue}\thc{Codice} & \thc{Metrica} & \thc{Formula o metodo} & \thc{Accettabile} & \thc{Ottimale} \\
-MPC-11 & Indice di stabilità dei requisiti (ISR) & $(N - M - R) / N$, dove $N$ sono i requisiti della versione precedente dell'\gl{Analisi dei requisiti}, $M$ quelli modificati nel testo o nella priorità e $R$ quelli rimossi; i requisiti aggiunti si riportano a parte. Vale dalla versione approvata dalla \gl{proponente} & $\geq 70\%$ & $\geq 90\%$ \rl
-MPC-12 & Rischi non previsti & Rischi occorsi nel periodo che non comparivano nell'analisi dei rischi del Piano di progetto & $\leq 1$ & $0$ \rl
-MPC-13 & Metriche soddisfatte & Metriche con un valore misurato e almeno accettabile, sul totale delle metriche misurate con una soglia attiva & $\geq 80\%$ & $100\%$ \rl
-MPC-14 & Esecuzioni della CI superate & Esecuzioni del \emph{workflow} \texttt{ci.yml} superate sul totale, nel periodo (pagina \emph{Actions} di \gl{GitHub}) & $\geq 70\%$ & $\geq 90\%$ \rl
-MPC-15 & Tempo di verifica & Giorni medi tra l'apertura e l'unione di una \gl{pull request}, nel periodo & $\leq 3$ & $\leq 1$ \rl
+\begin{tabularx}{\linewidth}{L{1.5cm}L{2.4cm}L{2.2cm}YC{2.0cm}C{2.0cm}}
+\rowcolor{bfblue}\thc{Codice} & \thc{Metrica} & \thc{Processo} & \thc{Formula o metodo} & \thc{Accettabile} & \thc{Ottimale} \\
+MPC-11 & Indice di stabilità dei requisiti (ISR) & Sviluppo (primario) & $(N - M - R) / N$, dove $N$ sono i requisiti della versione precedente dell'\gl{Analisi dei requisiti}, $M$ quelli modificati nel testo o nella priorità e $R$ quelli rimossi; i requisiti aggiunti si riportano a parte. Vale dalla versione approvata dalla \gl{proponente} & $\geq 70\%$ & $\geq 90\%$ \rl
+MPC-12 & Rischi non previsti & Gestione (organizzativo) & Rischi occorsi nel periodo che non comparivano nell'analisi dei rischi del Piano di progetto & $\leq 1$ & $0$ \rl
+MPC-13 & Metriche soddisfatte & Accertamento della qualità (di supporto) & Metriche con un valore misurato e almeno accettabile, sul totale delle metriche misurate con una soglia attiva & $\geq 80\%$ & $100\%$ \rl
+MPC-14 & Esecuzioni della CI superate & Verifica (di supporto) & Esecuzioni del \emph{workflow} \texttt{ci.yml} superate sul totale, nel periodo & $\geq 70\%$ & $\geq 90\%$ \rl
+MPC-15 & Tempo di verifica & Verifica (di supporto) & Giorni medi tra l'apertura e l'unione di una \gl{pull request}, nel periodo & $\leq 3$ & $\leq 1$ \rl
 \end{tabularx}
-\caption{Metriche di processo: sviluppo, verifica e gestione}
+\rowcolor{white}\caption{Metriche di processo: sviluppo, verifica e gestione}
 \label{tab:mpc-altro}
 \end{table}
 
@@ -273,7 +276,7 @@ MPC-15 & Tempo di verifica & Giorni medi tra l'apertura e l'unione di una \gl{pu
 
 \begingroup\small
 \begin{longtable}{L{1.4cm}L{3.3cm}>{\raggedright\arraybackslash}p{5.1cm}C{2.0cm}C{2.0cm}}
-\caption{Metriche di prodotto: \emph{software}}\label{tab:mpd-sw}\\
+
 \rowcolor{bfblue}\thc{Codice} & \thc{Metrica} & \thc{Formula o metodo} & \thc{Accettabile} & \thc{Ottimale} \\
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Metrica} & \thc{Formula o metodo} & \thc{Accettabile} & \thc{Ottimale} \\
@@ -283,7 +286,7 @@ MPD-1 & Requisiti obbligatori soddisfatti & Requisiti \texttt{Obb} con tutti i t
 MPD-2 & Requisiti desiderabili soddisfatti & Come MPD-1, per i requisiti \texttt{Des} & $\geq 0\%$ & 100\% \rl
 MPD-3 & Requisiti opzionali soddisfatti & Come MPD-1, per i requisiti \texttt{Opz} & $\geq 0\%$ & 100\% \rl
 \multicolumn{5}{l}{\cellcolor{white}\textbf{Affidabilità}} \rl
-MPD-4 & Copertura del codice & Righe eseguite dai test sul totale delle righe, con \texttt{cargo-tarpaulin} per \gl{Rust} e \texttt{coverage.py} per Python; il \emph{report} si genera nella CI (RQ-1) & $\geq 80\%$ dall'MVP & $\geq 90\%$ \rl
+MPD-4 & Copertura del codice & Righe eseguite dai test sul totale delle righe & $\geq 80\%$ dall'MVP & $\geq 90\%$ \rl
 MPD-5 & Test superati & Test in stato S sul totale dei test eseguiti (§\ref{sec:test}) & $\geq 90\%$ & 100\% \rl
 \multicolumn{5}{l}{\cellcolor{white}\textbf{Manutenibilità}} \rl
 MPD-6 & Avvisi dell'analisi statica & Avvisi di \texttt{cargo clippy -{}-all-targets -{}- -D warnings} più errori di \texttt{ruff check} con le regole di \texttt{ruff.toml} (RQ-17) & 0 & 0 \rl
@@ -299,10 +302,11 @@ MPD-13 & Attivazioni spurie & Attivazioni senza \emph{wake word} per ora di audi
 \multicolumn{5}{l}{\cellcolor{white}\textbf{Capacità di interazione e sicurezza}} \rl
 MPD-14 & Tempo di \gl{onboarding} & Tempo impiegato da un utente non esperto a configurare il dispositivo seguendo la guida (RQ-13) & $\leq 10$ min (PAR-16) & $\leq 5$ min \rl
 MPD-15 & Segreti nel codice & Chiavi, password o \gl{token} trovati nelle \gl{repository} con l'ispezione e la ricerca di \emph{pattern} (RV-12) & 0 & 0 \rl
+
+\rowcolor{white}\caption{Metriche di prodotto: \emph{software}}\label{tab:mpd-sw}\\
+
 \end{longtable}
 \endgroup
-
-Le soglie di MPD-11 e quelle ottimali di MPD-9, MPD-10 e MPD-14 sono proposte interne; quelle di MPD-12 e MPD-13 vanno fissate con la proponente, come prevede RQ-22.
 
 \subsubsection{Documenti}
 
@@ -311,25 +315,14 @@ Le soglie di MPD-11 e quelle ottimali di MPD-9, MPD-10 e MPD-14 sono proposte in
 \small
 \begin{tabularx}{\linewidth}{L{1.4cm}L{3.4cm}YC{1.9cm}C{1.9cm}}
 \rowcolor{bfblue}\thc{Codice} & \thc{Metrica} & \thc{Formula o metodo} & \thc{Accettabile} & \thc{Ottimale} \\
-MPD-16 & Indice di Gulpease & $89 + (300 \cdot F - 10 \cdot L) / P$, con $F$ frasi, $L$ lettere e $P$ parole del documento (§\ref{sec:gulpease}) & $\geq 40$ & $\geq 60$ \rl
+MPD-16 & Indice di Gulpease & $89 + (300 \cdot F - 10 \cdot L) / P$, con $F$ frasi, $L$ lettere e $P$ parole del documento (Norme di progetto, Accertamento della qualità)& $\geq 40$ & $\geq 60$ \rl
 MPD-17 & Errori ortografici residui & Errori di ortografia (controllo LC-11) trovati nella verifica di un documento già unito in \texttt{main} & 0 & 0 \rl
 \end{tabularx}
-\caption{Metriche di prodotto: documenti}
+\rowcolor{white}\caption{Metriche di prodotto: documenti}
 \label{tab:mpd-doc}
 \end{table}
 
-\paragraph{Come si calcola l'indice di Gulpease}\label{sec:gulpease}
-L'indice di Gulpease misura la leggibilità di un testo in italiano su una scala da 0 a 100: sotto 80 un testo è difficile per chi ha la licenza elementare, sotto 60 per chi ha la licenza media, sotto 40 per chi ha un diploma superiore. Il gruppo lo calcola sul PDF di ogni documento con lo \emph{script} \path{scripts/metriche/gulpease.py} della \emph{repository} dei documenti:
-\begin{itemize}
-\tightlist
-\item Si estrae il testo con \texttt{pdftotext}, togliendo intestazione e piè di pagina;
-\item Le \textbf{lettere} sono i caratteri alfabetici, comprese le lettere accentate;
-\item Le \textbf{parole} sono le sequenze di lettere e cifre;
-\item Le \textbf{frasi} sono i segmenti chiusi da punto, punto esclamativo, punto interrogativo, punto e virgola o due punti seguiti da uno spazio, escluse le abbreviazioni più comuni (es., ecc., pp.). Il punto e virgola conta perché le Norme di progetto chiudono così le voci degli elenchi.
-\end{itemize}
-Tabelle, codici e indice rientrano nel calcolo, quindi i valori servono soprattutto a confrontare un documento con sé stesso nel tempo.
 
-% =====================================================================
 \section{Strategia di verifica}\label{sec:strategia}
 
 La verifica segue le Norme di progetto. Questa sezione riassume quali controlli si applicano a ogni prodotto e chi li esegue.
@@ -344,13 +337,12 @@ Codice del PoC & Formattazione (\texttt{rustfmt}, \texttt{ruff format}), analisi
 Requisiti & Tracciamento requisito → test (§\ref{sec:tracciamento}); validazione con la proponente & Analisti e Verificatore; proponente negli incontri \rl
 Processo & Metriche MPC a fine periodo e retrospettiva & Amministratore e Responsabile, nella riunione che chiude il periodo \rl
 \end{tabularx}
-\caption{Controlli per tipo di prodotto}
+\rowcolor{white}\caption{Controlli per tipo di prodotto}
 \label{tab:strategia}
 \end{table}
 
-Il gruppo segue il \textbf{modello a V}: a ogni livello di specifica corrisponde un livello di test. I requisiti dell'Analisi dei requisiti si verificano con i test di sistema; le interfacce tra server, microservizi e dispositivo con i test di integrazione; le singole funzioni con i test di unità. Come deciso in VI-13-12, la specifica dei test e il loro stato stanno in questo documento, mentre i test automatici sono scritti nel codice.
+Il gruppo segue il \textbf{modello a V}: a ogni livello di specifica corrisponde un livello di test. I requisiti dell'Analisi dei requisiti si verificano con i test di sistema; le interfacce tra server, microservizi e dispositivo con i test di integrazione; le singole funzioni con i test di unità.
 
-% =====================================================================
 \section{Specifica dei test}\label{sec:test}
 
 I test usano i codici delle Norme di progetto, \texttt{T[Tipo]-[Numero]}, e uno di questi stati: \textbf{NI} (non implementato), \textbf{I} (implementato, non ancora eseguito), \textbf{S} (superato), \textbf{NS} (non superato). Per i test automatici la colonna ``Dove'' indica il file e il nome del test; per gli altri, la procedura. I test di integrazione indicati come manuali sono stati eseguiti il 2026-12-16 sul server del PoC, con PostgreSQL ma senza i microservizi Python.
@@ -359,7 +351,6 @@ I test usano i codici delle Norme di progetto, \texttt{T[Tipo]-[Numero]}, e uno 
 
 \begingroup\small
 \begin{longtable}{L{1.2cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{5.2cm}C{1.1cm}}
-\caption{Test di unità}\label{tab:tu}\\
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Dove} & \thc{Stato} \\
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Dove} & \thc{Stato} \\
@@ -375,6 +366,7 @@ TU-8 & Lo STT decodifica PCM grezzo e WAV 16 bit mono, e risponde 400 a un WAV s
 TU-9 & Il \gl{TTS} costruisce gli indirizzi della voce da un identificativo valido e rifiuta un identificativo malformato & \path{tts/app.py}, \texttt{\_voice\_urls} & NI \rl
 TU-10 & Il simulatore ricampiona da 48.000 a 16.000 Hz con il numero di campioni atteso e senza superare i limiti a 16 bit & \path{simulator/simulate.py}, \texttt{\_resample\_mono\_i16} & NI \rl
 TU-11 & Il simulatore converte un WAV stereo in mono & \path{simulator/simulate.py}, \texttt{\_wav\_to\_pcm16k} & NI \rl
+\rowcolor{white}\caption{Test di unità}\label{tab:tu}\\
 \end{longtable}
 \endgroup
 
@@ -382,7 +374,6 @@ TU-11 & Il simulatore converte un WAV stereo in mono & \path{simulator/simulate.
 
 \begingroup\small
 \begin{longtable}{L{1.2cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{5.2cm}C{1.1cm}}
-\caption{Test di integrazione}\label{tab:ti}\\
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Dove} & \thc{Stato} \\
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Dove} & \thc{Stato} \\
@@ -399,6 +390,7 @@ TI-9 & Dopo i dati di esempio, un messaggio inserito senza id riceve un id liber
 TI-10 & Il server gestisce ogni risposta anomala dei servizi (HTTP 500, JSON non valido, risposta vuota del modello) con il messaggio \texttt{error} corretto & Da automatizzare con servizi simulati (es.\ \texttt{wiremock}) & NI \rl
 TI-11 & Con lo \emph{stack} completo \texttt{GET /health} risponde 200 con \texttt{status} \texttt{ok} & \texttt{docker compose up}, \texttt{curl} & I \rl
 TI-12 & I test TI-1 -- TI-6 sono automatizzati in un test di integrazione Rust che avvia il server & \path{server/tests/} & NI \rl
+\rowcolor{white}\caption{Test di integrazione}\label{tab:ti}\\
 \end{longtable}
 \endgroup
 
@@ -406,7 +398,6 @@ TI-12 & I test TI-1 -- TI-6 sono automatizzati in un test di integrazione Rust c
 
 \begingroup\small
 \begin{longtable}{L{1.2cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{3.6cm}L{1.9cm}C{1.1cm}}
-\caption{Test di sistema}\label{tab:ts}\\
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Procedura} & \thc{Requisiti} & \thc{Stato} \\
 \endfirsthead
 \rowcolor{bfblue}\thc{Codice} & \thc{Descrizione} & \thc{Procedura} & \thc{Requisiti} & \thc{Stato} \\
@@ -421,6 +412,7 @@ TS-7 & Due simulatori collegati insieme completano ciascuno la propria richiesta
 TS-8 & Con il log al livello \texttt{debug}, il testo della richiesta di TS-1 non compare nei log del server & TS-1, poi \texttt{docker compose logs server} & RQ-14 & I \rl
 TS-9 & Un servizio che non risponde fa terminare la richiesta con \texttt{error} entro PAR-13 & Servizio fermato con \texttt{docker compose pause} & RF-24, RP-12 & NI \rl
 TS-10 & Una richiesta più lunga di PAR-06 viene chiusa & Simulatore con audio di 20 s & RF-8, RP-6 & NI \rl
+\rowcolor{white}\caption{Test di sistema}\label{tab:ts}\\
 \end{longtable}
 \endgroup
 
@@ -437,46 +429,45 @@ TA-1 & Collaudo \emph{end-to-end} su dispositivo fisico con l'elenco di prove co
 TA-2 & Un utente non esperto completa l'\emph{onboarding} seguendo la guida entro PAR-16 & RQ-13 & NI \rl
 TA-3 & Prestazioni della \emph{wake word} misurate con l'insieme di registrazioni & RQ-7, RQ-22 & NI \rl
 \end{tabularx}
-\caption{Test di accettazione, previsti per l'MVP}
+\rowcolor{white}\caption{Test di accettazione, previsti per l'MVP}
 \label{tab:ta}
 \end{table}
 
 \subsection{Tracciamento dei requisiti del PoC}\label{sec:tracciamento}
-La tabella riporta i requisiti lato server che riguardano la catena vocale del PoC, con lo stato nel codice al 2026-12-16 (S soddisfatto, P parziale, N non soddisfatto), ricavato dalla lettura del codice, e i test che lo verificano. Il tracciamento verso tutti i requisiti si completerà in vista della PB (Norme di progetto, Validazione).
+La tabella riporta i requisiti lato server che riguardano la catena vocale del PoC, con lo stato nel codice al 2026-12-16 (\textbf{Sod} soddisfatto, \textbf{Par} parziale, \textbf{Non} non soddisfatto), ricavato dalla lettura del codice, e i test che lo verificano. Questi codici descrivono lo stato di un \emph{requisito} e non vanno confusi con quelli dei \emph{test} (S superato, NS non superato, I implementato, NI non implementato). Il tracciamento verso tutti i requisiti si completerà in vista della PB (Norme di progetto, Validazione).
 
 \begingroup\small
 \begin{longtable}{L{1.8cm}>{\raggedright\arraybackslash}p{7.6cm}C{1.0cm}L{3.4cm}}
-\caption{Requisiti del PoC, stato e test}\label{tab:tracciamento}\\
 \rowcolor{bfblue}\thc{Requisito} & \thc{Stato nel PoC} & \thc{Stato} & \thc{Test} \\
 \endfirsthead
 \rowcolor{bfblue}\thc{Requisito} & \thc{Stato nel PoC} & \thc{Stato} & \thc{Test} \\
 \endhead
-RF-6-Obb & Audio nei \emph{frame} binari, controllo in JSON & S & TS-1, TU-5, TU-6 \rl
-RF-7-Obb & Connessione WebSocket unica e persistente lato server & S & TI-1 \rl
-RF-8-Obb & La fine della richiesta la decide il client con \texttt{end\_of\_speech}; nessuna chiusura per silenzio o durata massima & N & TS-10 \rl
-RF-9-Obb & Trascrizione con Faster-Whisper & S & TS-1, TS-3 \rl
-RF-10-Obb & Trascrizione inviata al modello con il \emph{prompt} di sistema & S & TS-1, TS-4 \rl
-RF-11-Obb & Risposta sintetizzata con Piper & S & TS-1 \rl
-RF-12-Obb & L'audio arriva solo a sintesi completa, non in \gl{streaming} & N & TS-5 \rl
-RF-15-Obb & Il server invia \texttt{no\_speech}; il messaggio vocale sul dispositivo manca & P & TS-2, TI-4 \rl
-RF-16-Obb & Il server invia \texttt{error}; il messaggio vocale sul dispositivo manca & P & TI-5, TI-10 \rl
-RF-21-Obb & \texttt{cancel} non interrompe un'elaborazione in corso & N & -- \rl
-RF-24-Obb & \emph{Timeout} di 60 s invece di PAR-13 & N & TS-9 \rl
-RF-25-Obb & Il \emph{prompt} chiede risposte concise in italiano, non l'assenza di formattazione & P & TS-1 \rl
-RQ-8-Obb & \texttt{restart: unless-stopped} su tutti i servizi & S & TS-6 \rl
-RQ-14-Des & Il log non contiene più la trascrizione (corretto il 2026-12-16) & S & TS-8 \rl
-RQ-17-Obb & Clippy, \texttt{rustfmt} e Ruff nella CI (aggiunta il 2026-12-16) & S & MPD-6 \rl
-RV-5-Obb & API compatibile OpenAI & S & TS-4 \rl
+RF-6-Obb & Audio nei \emph{frame} binari, controllo in JSON & Sod & TS-1, TU-5, TU-6 \rl
+RF-7-Obb & Connessione WebSocket unica e persistente lato server & Sod & TI-1 \rl
+RF-8-Obb & La fine della richiesta la decide il client con \texttt{end\_of\_speech}; nessuna chiusura per silenzio o durata massima & Non & TS-10 \rl
+RF-9-Obb & Trascrizione con Faster-Whisper & Sod & TS-1, TS-3 \rl
+RF-10-Obb & Trascrizione inviata al modello con il \emph{prompt} di sistema & Sod & TS-1, TS-4 \rl
+RF-11-Obb & Risposta sintetizzata con Piper & Sod & TS-1 \rl
+RF-12-Obb & L'audio arriva solo a sintesi completa, non in \gl{streaming} & Non & TS-5 \rl
+RF-15-Obb & Il server invia \texttt{no\_speech}; il messaggio vocale sul dispositivo manca & Par & TS-2, TI-4 \rl
+RF-16-Obb & Il server invia \texttt{error}; il messaggio vocale sul dispositivo manca & Par & TI-5, TI-10 \rl
+RF-21-Obb & \texttt{cancel} non interrompe un'elaborazione in corso & Non & -- \rl
+RF-24-Obb & \emph{Timeout} di 60 s invece di PAR-13 & Non & TS-9 \rl
+RF-25-Obb & Il \emph{prompt} chiede risposte concise in italiano, non l'assenza di formattazione & Par & TS-1 \rl
+RQ-8-Obb & \texttt{restart: unless-stopped} su tutti i servizi & Sod & TS-6 \rl
+RQ-14-Des & Il log non contiene più la trascrizione (corretto il 2026-12-16) & Sod & TS-8 \rl
+RQ-17-Obb & Clippy, \texttt{rustfmt} e Ruff nella CI (aggiunta il 2026-12-16) & Sod & MPD-6 \rl
+RV-5-Obb & API compatibile OpenAI & Sod & TS-4 \rl
 RP-1-Des & Latenza non ancora misurata & -- & TS-5, MPD-9 \rl
-RP-6-Obb & Durata massima di 30 s invece di PAR-06 & N & TS-10 \rl
+RP-6-Obb & Durata massima di 30 s invece di PAR-06 & Non & TS-10 \rl
 RP-11-Des & Ogni connessione ha il proprio \emph{buffer}; non ancora provato con due client & -- & TS-7 \rl
+\rowcolor{white}\caption{Requisiti del PoC, stato e test}\label{tab:tracciamento}\\
 \end{longtable}
 \endgroup
 
-% =====================================================================
 \section{Cruscotto di valutazione}\label{sec:cruscotto}
 
-Il cruscotto raccoglie i valori misurati. Questa prima stesura riporta i valori disponibili al 2026-12-16; dal periodo P3 l'Amministratore lo aggiorna a ogni fine periodo (Norme di progetto, Accertamento della qualità). ``\nd'' indica un valore non ancora disponibile, con il motivo.
+Il cruscotto raccoglie i valori misurati nel corso del progetto e ne mostra l'andamento rispetto alle soglie fissate. L'Amministratore lo aggiorna periodicamente secondo quanto stabilito nelle Norme di progetto (Accertamento della qualità). La sigla ``\nd{}'' indica un valore non ancora disponibile, accompagnato dal relativo motivo.
 
 \subsection{Metriche di processo}
 
@@ -485,14 +476,14 @@ Il cruscotto raccoglie i valori misurati. Questa prima stesura riporta i valori 
 \small
 \begin{tabularx}{\linewidth}{L{1.4cm}L{3.2cm}C{1.7cm}C{1.7cm}Y}
 \rowcolor{bfblue}\thc{Codice} & \thc{Metrica} & \thc{P1} & \thc{P2} & \thc{Note} \\
-MPC-1 & PV cumulato & 1.140,00 € & 2.210,00 € & Dal preventivo per periodo del Piano di progetto \rl
-MPC-2 -- MPC-10 & EV, AC e indici derivati & \nd & \nd & Il consuntivo delle ore di P1 e P2 non è ancora riportato nel Piano di progetto \rl
-MPC-11 & Stabilità dei requisiti & -- & $\approx 2\%$ & Informativo: soglia attiva solo dall'Analisi dei requisiti approvata (vedi sotto) \rl
-MPC-12 & Rischi non previsti & 0 \hfill\ok & \nd & In P1 sono occorsi RT-1, RC-1 e RC-2, tutti previsti; la scheda di P2 non è ancora chiusa \rl
-MPC-14 & CI superate & -- & -- & La CI del PoC esiste dal 2026-12-16 \rl
-MPC-15 & Tempo di verifica & \nd & \nd & Da misurare dal periodo P3 sulle \emph{pull request} \rl
+MPC-1 & PV cumulato & 1.140,00~€ & 2.210,00~€ & Dal preventivo per periodo del Piano di progetto \rl
+MPC-2 -- MPC-10 & EV, AC e indici derivati & \nd & \nd & Consuntivo delle ore di P1 e P2 non ancora riportato nel Piano di progetto \rl
+MPC-11 & Stabilità dei requisiti & -- & $\approx 2\%$ & Valore informativo: soglia attiva solo dopo l'approvazione dell'Analisi dei requisiti \rl
+MPC-12 & Rischi non previsti & 0~\ok & \nd & In P1 sono occorsi RT-1, RC-1 e RC-2, tutti previsti; scheda di P2 non ancora chiusa \rl
+MPC-14 & CI superate & -- & -- & CI del PoC attivata a fine P2 (2026-12-16) \rl
+MPC-15 & Tempo di verifica & \nd & \nd & Da rilevare sulle \emph{pull request} a partire da P3 \rl
 \end{tabularx}
-\caption{Cruscotto: metriche di processo}
+\rowcolor{white}\caption{Cruscotto: metriche di processo}
 \label{tab:cruscotto-mpc}
 \end{table}
 
@@ -517,12 +508,12 @@ MPC-15 & Tempo di verifica & \nd & \nd & Da misurare dal periodo P3 sulle \emph{
 \addlegendentry{BAC (13.230,00 €)}
 \end{axis}
 \end{tikzpicture}
-\caption{\emph{Planned Value} cumulato per periodo; EV e AC si aggiungono quando il consuntivo è disponibile}
+\caption{\emph{Planned Value} cumulato per periodo}
 \label{fig:pv}
 \end{figure}
 
-\paragraph{Stabilità dei requisiti nel periodo P2}
-Tra la versione 0.3.1 dell'Analisi dei requisiti (2026-12-03) e la 0.4.0 (2026-12-11) il documento è stato in gran parte riscritto, recependo le indicazioni della proponente. Il confronto è stato fatto sul testo dei requisiti, perché la versione 0.4.0 ha \textbf{rinumerato} i requisiti: lo stesso codice indica spesso un requisito diverso (per esempio \texttt{RF-1} descriveva il rilevamento della \emph{wake word} nello stato \emph{Inattivo} e ora il riconoscimento continuo in locale). Abbinando i requisiti per somiglianza del testo, dei 180 requisiti della v0.3.1 circa 90 hanno un corrispondente nella v0.4.0 e quasi tutti sono stati modificati, mentre circa 100 requisiti sono nuovi; l'ISR vale quindi circa il 2\%. Il valore è approssimato, perché l'abbinamento per somiglianza può sbagliare sui requisiti molto riscritti, ma basta a dire che in P2 i requisiti non erano ancora stabili, come ci si aspetta prima dell'approvazione. La rinumerazione va contro la regola delle Norme di progetto per cui il numero di un requisito eliminato non si riusa, e rompe i riferimenti ai codici scritti prima della v0.4.0 (§\ref{sec:miglioramento}).
+\paragraph{Stabilità dei requisiti}
+L'indice di stabilità dei requisiti (MPC-11) misura il consolidamento dell'Analisi dei requisiti tra versioni successive; finché il documento non è approvato dalla proponente, il valore ha scopo puramente informativo. Nel tracciamento finora raccolto, in P1 il dato non è applicabile per mancanza di una versione di riferimento, mentre in P2 l'ISR si attesta intorno al 2\%: nel passaggio dalla v0.3.1 alla v0.4.0, seguito alla revisione chiesta da \emph{Uranion}, circa 90 dei 180 requisiti originari sono stati mantenuti e quasi tutti modificati, accanto a circa 100 nuovi inserimenti, generando un'azione di miglioramento.
 
 \subsection{Metriche di prodotto}
 
@@ -540,7 +531,7 @@ MPD-8 & Complessità media & 2,9 & \ok & 55 funzioni; 7 sopra 5, 3 sopra 10 \rl
 MPD-9 -- 14 & Prestazioni, \emph{wake word}, \emph{onboarding} & \nd & -- & Richiedono lo \emph{stack} completo o il dispositivo fisico: da misurare nei periodi P3 -- P5 \rl
 MPD-15 & Segreti nel codice & 0 & \ok & Ricerca di \emph{pattern} di chiavi nei file e nella cronologia delle tre \emph{repository}: nessun risultato; \texttt{.env} mai versionato. La password \texttt{fossdot} di PostgreSQL in \texttt{.env.example} è un valore di sviluppo \rl
 \end{tabularx}
-\caption{Cruscotto: metriche del prodotto \emph{software} al 2026-12-16}
+\rowcolor{white}\caption{Cruscotto: metriche del prodotto \emph{software} al 2026-12-16}
 \label{tab:cruscotto-sw}
 \end{table}
 
@@ -552,7 +543,7 @@ MPD-15 & Segreti nel codice & 0 & \ok & Ricerca di \emph{pattern} di chiavi nei 
 Analisi dei requisiti & 0.4.0 & 75,4 & \ok \rl
 Bill of Materials & 0.2.1 & 62,8 & \ok \rl
 Glossario & 0.3.0 & 48,2 & \acc \rl
-Norme di progetto & 0.5.0 & 66,7 & \ok \rl
+Norme di progetto & 0.4.0 & 66,7 & \ok \rl
 Piano di progetto & 0.2.0 & 68,1 & \ok \rl
 Piano di qualifica & 0.1.0 & 62,2 & \ok \rl
 \end{tabularx}
@@ -589,26 +580,112 @@ Piano di qualifica & 0.1.0 & 62,2 & \ok \rl
 \subsection{Metriche soddisfatte}
 Al 2026-12-16 le metriche misurate con una soglia attiva sono MPC-12, MPD-5, MPD-6, MPD-7, MPD-8, MPD-15 e MPD-16 (contata una volta, con il valore peggiore): 6 su 7 sono almeno accettabili, quindi \textbf{MPC-13 vale l'86\%}, valore \acc. L'unica metrica fuori soglia è la complessità massima del server (MPD-7).
 
-% =====================================================================
-\section{Valutazioni per il miglioramento}\label{sec:miglioramento}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\pie[radius=1.6, sum=auto, text=legend, color={bfok!85, bfok!35, bfko!85}]{5/Ottimale (5), 1/Accettabile (1), 1/Non accettabile (1)}
+\end{tikzpicture}
+\caption{Esito delle metriche misurate con una soglia attiva al 2026-12-16: ottimali MPC-12, MPD-5, MPD-6, MPD-8 e MPD-15; accettabile MPD-16; non accettabile MPD-7}
+\label{fig:pie-metriche}
+\end{figure}
 
-Ogni metrica fuori soglia, e ogni problema emerso durante le misure, diventa un'azione di miglioramento da discutere nella retrospettiva di fine periodo (Norme di progetto, Miglioramento). L'esito delle azioni si controlla nel periodo successivo con le stesse metriche.
+\subsection{Sintesi grafica}
+I grafici seguenti riassumono, al 2026-12-16, i dati già riportati nelle tabelle dei test (§\ref{sec:test}) e nel tracciamento dei requisiti del PoC (§\ref{sec:tracciamento}). Nessun test risulta non superato (NS).
 
-\begingroup\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{2.6cm}}
-\caption{Problemi rilevati e azioni di miglioramento proposte}\label{tab:miglioramento}\\
-\rowcolor{bfblue}\thc{Problema} & \thc{Metrica} & \thc{Azione proposta} & \thc{Chi} \\
-\endfirsthead
-\rowcolor{bfblue}\thc{Problema} & \thc{Metrica} & \thc{Azione proposta} & \thc{Chi} \\
-\endhead
-Il consuntivo delle ore di P1 e P2 non è nel Piano di progetto, quindi EV, AC e gli indici di costo e tempo non si possono calcolare & MPC-2 -- MPC-10 & Riportare nel Piano di progetto il consuntivo di P1 e P2 dal registro delle ore; segnare in ogni \emph{issue} chiusa le ore previste (\emph{Estimate}), necessarie per l'EV & Redattori del Piano di progetto, Responsabile \rl
-L'Analisi dei requisiti v0.4.0 ha rinumerato i requisiti: i codici citati prima di quella versione indicano requisiti diversi & MPC-11 & Considerare definitivi i codici della v0.4.0 e da ora non riusare né spostare i numeri; controllare nei documenti successivi alla v0.4.0 (Piano di progetto, verbali) che i codici citati siano quelli nuovi, con il controllo LC-15 & Analisti, Verificatore \rl
-\texttt{process\_utterance} ha complessità 19 & MPD-7 & Dividere la funzione in un passo per servizio (VAD, STT, \gl{LLM}, TTS) con un unico punto di gestione degli errori, quando si introduce lo \emph{streaming} (RF-12) & Chi sviluppa il server \rl
-Fino al 2026-12-16 la \emph{repository} del PoC non aveva la CI promessa nel \texttt{README.md} e Clippy falliva & MPD-6, MPC-14 & CI aggiunta; l'Amministratore configura la protezione di \texttt{main} con la CI obbligatoria (Norme di progetto, \emph{Repository} del PoC) & Amministratore \rl
-La copertura del codice è bassa e i test di integrazione sono manuali & MPD-4, MPD-5 & Scrivere TU-3 -- TU-11 e TI-12 nei periodi P3 -- P4 e aggiungere alla CI il \emph{report} di copertura (\texttt{cargo-tarpaulin}) & Chi sviluppa il PoC \rl
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\pie[radius=1.3, sum=auto, text=legend, scale font, color={bfok!85, bfhead!60, bfline}]{11/Superati (11), 8/Implementati (8), 17/Non implementati (17)}
+\end{tikzpicture}
+
+\small\textbf{Stato dei 36 test}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\pie[radius=1.3, sum=auto, text=legend, scale font, color={bfok!85, bfhead!60, bfko!85, bfline}]{9/Sod (9), 3/Par (3), 5/Non (5), 2/Non verificato (2)}
+\end{tikzpicture}
+
+\small\textbf{Stato dei 19 requisiti del PoC}
+\end{minipage}
+\caption{Test e requisiti del PoC per stato}
+\label{fig:pie-test-req}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\linewidth, height=6.0cm,
+  ybar stacked, bar width=22pt,
+  ylabel={Numero di test},
+  symbolic x coords={Unità,Integrazione,Sistema,Accettazione},
+  xtick=data,
+  ymin=0, ymax=13,
+  grid=major, grid style={bfline},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={at={(0.5,-0.16)},anchor=north,legend columns=3,font=\footnotesize,draw=bfline},
+]
+\addplot[fill=bfok!85, draw=bfok] coordinates {(Unità,2) (Integrazione,9) (Sistema,0) (Accettazione,0)};
+\addlegendentry{Superati (S)}
+\addplot[fill=bfhead!60, draw=bfhead] coordinates {(Unità,0) (Integrazione,1) (Sistema,7) (Accettazione,0)};
+\addlegendentry{Implementati (I)}
+\addplot[fill=bfline, draw=bfblue!50] coordinates {(Unità,9) (Integrazione,2) (Sistema,3) (Accettazione,3)};
+\addlegendentry{Non implementati (NI)}
+\end{axis}
+\end{tikzpicture}
+\caption{Stato dei test per livello}
+\label{fig:test-livelli}
+\end{figure}
+
+\section{Retrospettive}\label{sec:retrospettive}
+
+Alla chiusura di ogni periodo l'Amministratore e il Responsabile esaminano le metriche (§\ref{sec:strategia}) e ne ricavano cosa ha funzionato, cosa no e quali azioni intraprendere. Questa sezione raccoglie gli esiti in ordine cronologico, a partire dal periodo più vecchio.
+
+\subsection{Periodi P1 e P2}
+Il consuntivo delle ore dei due periodi non è ancora riportato nel Piano di progetto: la retrospettiva si basa quindi sulle metriche di prodotto e di documento del cruscotto, non sugli indici di costo e di tempo.
+
+\paragraph{Cosa ha funzionato}
+\begin{itemize}
+\tightlist
+\item L'analisi statica è tornata a zero avvisi il 2026-12-16 (4 di Clippy e 1 di Ruff corretti) e i controlli sono entrati nella CI, attivata a fine P2 (MPD-6);
+\item Tutti i documenti della RTB superano la soglia di Gulpease, con valori da 48,2 a 75,4 (MPD-16);
+\item Nel codice e nella cronologia delle \emph{repository} non risultano segreti (MPD-15);
+\item In P1 tutti i rischi occorsi erano già previsti (MPC-12);
+\item I test eseguiti sono tutti superati, 11 su 11 (MPD-5).
+\end{itemize}
+
+\paragraph{Criticità}
+\begin{itemize}
+\tightlist
+\item L'indice di stabilità dei requisiti è circa il 2\% dopo la revisione chiesta da \emph{Uranion}: l'Analisi dei requisiti è stata riscritta quasi per intero (MPC-11, azione di miglioramento già generata);
+\item La funzione \texttt{process\_utterance} ha complessità 19, oltre la soglia di 15 (MPD-7);
+\item La copertura del codice è all'1,4\% (MPD-4) e 25 test su 36 non sono ancora stati eseguiti, 17 dei quali nemmeno implementati;
+\item Nel PoC 5 requisiti obbligatori non sono soddisfatti (RF-8, RF-12, RF-21, RF-24, RP-6) e 3 lo sono solo in parte (RF-15, RF-16, RF-25);
+\item Senza consuntivo delle ore non si calcolano EV, AC e gli indici derivati (MPC-2 -- MPC-10).
+\end{itemize}
+
+\paragraph{Azioni di miglioramento}
+Le azioni seguono quelle delle valutazioni per il miglioramento delle Norme di progetto e si verificano nel periodo successivo.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\hsize=1.1\hsize\raggedright\arraybackslash}X>{\hsize=0.5\hsize\raggedright\arraybackslash}X>{\hsize=1.7\hsize\raggedright\arraybackslash}X>{\hsize=0.7\hsize\raggedright\arraybackslash}X}
+\rowcolor{bfblue}\thc{Problema} & \thc{Metrica} & \thc{Azione} & \thc{Chi} \\
+Il consuntivo delle ore di P1 e P2 non è nel Piano di progetto: EV, AC e indici non si calcolano & MPC-2 -- MPC-10 & Riportare nel Piano di progetto il consuntivo di P1 e P2 dal registro delle ore; segnare in ogni \emph{issue} chiusa le ore previste (\emph{Estimate}), necessarie per l'EV & Redattori del Piano di progetto, Responsabile \rl
+L'Analisi dei requisiti v0.4.0 ha rinumerato i requisiti & MPC-11 & Considerare definitivi i codici della v0.4.0, non riusare né spostare i numeri e controllare con LC-15 che i documenti successivi citino i codici nuovi & Analisti, Verificatore \rl
+\texttt{process\_utterance} ha complessità 19 & MPD-7 & Dividere la funzione in un passo per servizio (VAD, STT, LLM, TTS) con un unico punto di gestione degli errori, quando si introduce lo \emph{streaming} (RF-12) & Chi sviluppa il server \rl
+Fino al 2026-12-16 il PoC non aveva la CI e Clippy falliva & MPD-6, MPC-14 & CI aggiunta; configurare la protezione di \texttt{main} con la CI obbligatoria & Amministratore \rl
+Copertura bassa e test di integrazione manuali & MPD-4, MPD-5 & Scrivere TU-3 -- TU-11 e TI-12 nei periodi P3 -- P4 e aggiungere alla CI il \emph{report} di copertura & Chi sviluppa il PoC \rl
 Il Glossario è il documento meno leggibile & MPD-16 & Definizioni più brevi, una frase per concetto, esempi solo dove servono & Incaricato del Glossario \rl
 Le soglie della \emph{wake word} non sono fissate & MPD-12, MPD-13 & Chiedere a \emph{Uranion} le soglie di RQ-22 nel prossimo incontro & Responsabile \rl
-\end{longtable}
-\endgroup
+\end{tabularx}
+\caption{Azioni di miglioramento di P1 e P2}
+\label{tab:azioni}
+\end{table}
 
 \end{document}
