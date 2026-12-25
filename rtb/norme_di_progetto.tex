@@ -189,10 +189,10 @@ Per evitare ambiguità, i termini tecnici o specifici del dominio sono raccolti 
 \item Analisi dei requisiti v0.4.0;
 \item Bill of Materials (\gl{BOM}) v0.2.1;
 \item Piano di progetto v0.2.0;
-\item Piano di qualifica v0.1.0;
+\item Piano di qualifica v0.2.1;
 \item Glossario v0.3.0;
-\item Verbali interni: 2026-11-04 (VI-6) v0.1.1, 2026-11-12 (VI-7) v0.1.1, 2026-11-13 (VI-8) v0.1.1, 2026-11-19 (VI-9) v0.1.1, 2026-11-23 (VI-10) v0.1.0, 2026-11-27 (VI-11) v0.1.1 e 2026-12-10 (VI-13) v0.1.0;
-\item Verbali esterni con Uranion: 2026-11-13 (VE-4) v0.1.0 e 2026-11-20 (VE-5) v0.1.0.
+\item Verbali interni: 2026-11-04 (VI-6) v0.1.1, 2026-11-12 (VI-7) v0.1.1, 2026-11-13 (VI-8) v0.1.1, 2026-11-19 (VI-9) v0.1.1, 2026-11-23 (VI-10) v0.1.0, 2026-11-27 (VI-11) v0.1.1, 2026-12-03 (VI-12) v0.1.0,  2026-12-10 (VI-13) v0.1.0 e 2026-12-14 (VI-14) v0.1.0;
+\item Verbali esterni con Uranion: 2026-11-13 (VE-4) v0.1.0, 2026-11-20 (VE-5) v0.1.0 e 2026-12-11 (VE-6) v0.1.0.
 \end{itemize}
 
 % =====================================================================
@@ -370,7 +370,7 @@ Le norme di codifica valgono per tutto il codice del PoC: il server di \emph{bri
 \item \textbf{Errori}: le funzioni che possono fallire restituiscono \texttt{Result} e propagano l'errore con \texttt{?}; \texttt{unwrap()} ed \texttt{expect()} si usano solo all'avvio del programma, quando un errore lo deve fermare (es.\ indirizzo non valido), e nei test;
 \item \textbf{Codice asincrono}: dentro una funzione \texttt{async} non si usano operazioni bloccanti (\texttt{std::thread::sleep}, lettura sincrona di file o \emph{socket}); si usano le alternative di Tokio;
 \item \textbf{Log} con la libreria \texttt{tracing}, mai con \texttt{println!}. I log non contengono audio, trascrizioni delle richieste, chiavi o password (RQ-14), nemmeno al livello \texttt{debug};
-\item \textbf{Test di unità} nello stesso file del codice, in un modulo \texttt{\#[cfg(test)] mod tests}; i test di integrazione nella cartella \path{tests/} del \emph{crate}.
+\item \textbf{Test}: nel PoC non si richiedono test di unità né soglie di copertura, che si definiscono per l'MVP; il codice viene comunque provato prima di essere integrato (VI-14-13). I test di unità, se scritti, stanno nello stesso file del codice, in un modulo \texttt{\#[cfg(test)] mod tests}; i test di integrazione nella cartella \path{tests/} del \emph{crate}.
 \end{itemize}
 
 \paragraph{Python}
@@ -981,24 +981,7 @@ Il gruppo migliora il proprio modo di lavorare con il ciclo \gl{PDCA} (\emph{Pla
 \subsubsection{Valutazioni per il miglioramento}
 Ogni metrica fuori soglia nel Piano di qualifica, e ogni problema organizzativo o tecnico emerso durante le rilevazioni, genera un'azione di miglioramento da discutere nella retrospettiva di fine periodo e da verificare nel periodo successivo.
 
-\begin{center}
-\small
-\begin{tabularx}{\linewidth}{
-  >{\hsize=1.05\hsize\raggedright\arraybackslash}X
-  >{\hsize=0.45\hsize\raggedright\arraybackslash}X
-  >{\hsize=1.75\hsize\raggedright\arraybackslash}X
-  >{\hsize=0.75\hsize\raggedright\arraybackslash}X
-}
-\rowcolor{bfblue}\thc{Problema} & \thc{Metrica} & \thc{Azione proposta} & \thc{Chi} \\
-Il consuntivo delle ore di P1 e P2 non è nel Piano di progetto, quindi EV, AC e gli indici di costo e tempo non si possono calcolare & MPC-2 -- MPC-10 & Riportare nel Piano di progetto il consuntivo di P1 e P2 dal registro delle ore; segnare in ogni \emph{issue} chiusa le ore previste (\emph{Estimate}), necessarie per l'EV & Redattori del Piano di progetto, Responsabile \\ \rl
-L'Analisi dei requisiti v0.4.0 ha rinumerato i requisiti: i codici citati prima di quella versione indicano requisiti diversi & MPC-11 & Considerare definitivi i codici della v0.4.0 e da ora non riusare né spostare i numeri; controllare nei documenti successivi alla v0.4.0 (Piano di progetto, verbali) che i codici citati siano quelli nuovi, con il controllo LC-15 & Analisti, Verificatore \\ \rl
-\texttt{process\_utterance} ha complessità 19 & MPD-7 & Dividere la funzione in un passo per servizio (VAD, STT, LLM, TTS) con un unico punto di gestione degli errori, quando si introduce lo \emph{streaming} (RF-12) & Chi sviluppa il server \\ \rl
-Fino al 2026-12-16 la \emph{repository} del PoC non aveva la CI promessa nel \texttt{README.md} e Clippy falliva & MPD-6, MPC-14 & CI aggiunta; l'Amministratore configura la protezione di \texttt{main} con la CI obbligatoria (§\ref{sec:repopoc}) & Amministratore \\ \rl
-La copertura del codice è bassa e i test di integrazione sono manuali & MPD-4, MPD-5 & Scrivere TU-3 -- TU-11 e TI-12 nei periodi P3 -- P4 e aggiungere alla CI il \emph{report} di copertura (\texttt{cargo-tarpaulin}) & Chi sviluppa il PoC \\ \rl
-Il Glossario è il documento meno leggibile & MPD-16 & Definizioni più brevi, una frase per concetto, esempi solo dove servono & Incaricato del Glossario \\ \rl
-Le soglie della \emph{wake word} non sono fissate & MPD-12, MPD-13 & Chiedere a \emph{Uranion} le soglie di RQ-22 nel prossimo incontro & Responsabile \\ \rl
-\end{tabularx}
-\end{center}
+Le azioni in corso si riportano nella sezione Retrospettive del Piano di qualifica.
 
 \subsection{Formazione}
 Ogni componente studia in autonomia gli strumenti e le tecnologie adottate; tutti studiano il linguaggio Rust (VI-11-09). Quando il gruppo adotta una tecnologia nuova, chi la conosce meglio la presenta agli altri in una breve sessione su Discord. Chi assume un ruolo per la prima volta si confronta con chi lo ha ricoperto in precedenza. Lo sviluppo del PoC è il momento principale di formazione sulle tecnologie scelte.
