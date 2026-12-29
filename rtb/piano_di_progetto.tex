@@ -119,7 +119,7 @@ Mitigazione & #7 \rl
 
 \vfill
 \begin{tabular}[t]{r|l}
-\textbf{Versione} & 0.2.0 \\
+\textbf{Versione} & 0.3.0 \\
 \textbf{Tipo} & Documento esterno \\
 \textbf{Destinatari} & \emph{Uranion EMEA LTD} \\
  & \emph{Prof. Tullio Vardanega} \\
@@ -158,6 +158,7 @@ Mitigazione & #7 \rl
   >{\hsize=2.00\hsize\raggedright\arraybackslash}X
 }
 \rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
+0.3.0 & 2026-12-14 & Luca Stangherlin & Matteo Wu & Revisione della prima stesura del documento e completamento dei periodi P1 e P2 \rl
 0.2.0 & 2026-12-02 & Marco Beltrame, Lorenzo Milanese & Matteo Wu & Ridotta l'introduzione a scopo e riferimenti, completati i riferimenti, rimosso il rischio sui costi dei servizi AI, fissate le riunioni interne del lunedì e del giovedì e rimosse le note in sospeso \rl
 0.1.0 & 2026-12-01 & Marco Beltrame, Lorenzo Milanese & Matteo Wu & Prima stesura: rischi, modello di sviluppo, pianificazione generale, preventivo complessivo, schede dei periodi P1 e P2 e preventivo a finire \rl
 \end{tabularx}
@@ -188,10 +189,10 @@ Il Piano di progetto è un documento \textbf{incrementale}: cresce a ogni period
 \begin{itemize}
 \tightlist
 \item Preventivo costi e assunzione impegni v1.4;
-\item Analisi dei requisiti v0.3.0;
+\item Analisi dei requisiti v0.4.0;
 \item Glossario v0.3.0;
-\item Verbali interni del 12 novembre (VI-7), del 13 novembre (VI-8), del 19 novembre (VI-9), del 23 novembre (VI-10) e del 27 novembre 2026 (VI-11);
-\item Verbali esterni con \emph{Uranion} del 13 novembre (VE-4) e del 20 novembre 2026 (VE-5);
+\item Verbali interni del 12 novembre (VI-7), del 13 novembre (VI-8), del 19 novembre (VI-9), del 23 novembre (VI-10), del 27 novembre (VI-11), del 3 dicembre (VI-12) e del 10 dicembre 2026 (VI-13);
+\item Verbali esterni con \emph{Uranion} del 13 novembre (VE-4), del 20 novembre (VE-5) e dell'11 dicembre 2026 (VE-6);
 \item Dispense del corso di Ingegneria del Software (consultate il 2026-12-02):
 \begin{itemize}
 \tightlist
@@ -222,7 +223,7 @@ I rischi sono identificati dal codice \texttt{R[Tipo]-[Numero]}, dove il tipo è
 \small
 \begin{tabularx}{\linewidth}{L{1.25cm}YC{1.9cm}C{2.1cm}C{1.9cm}}
 \rowcolor{bfblue}\thc{Codice} & \thc{Rischio} & \thc{Probabilità} & \thc{Pericolosità} & \thc{Occorso in} \\
-RT-1 & Ritardo nella consegna dell'\emph{hardware} & Media & Alta & P1 \rl
+RT-1 & Ritardo nella consegna dell'\emph{hardware} & Media & Alta & P1, P2 \rl
 RT-2 & Inesperienza con le tecnologie & Alta & Media & -- \rl
 RT-3 & \gl{Wake word} e qualità audio inaffidabili & Media & Alta & -- \rl
 RT-4 & Latenza complessiva troppo alta & Media & Media & -- \rl
@@ -231,8 +232,9 @@ RO-2 & Festività natalizie & Alta & Bassa & -- \rl
 RO-3 & Indisponibilità improvvisa di un componente & Media & Media & -- \rl
 RO-4 & Perdita di conoscenza nella rotazione dei ruoli & Media & Bassa & -- \rl
 RO-5 & Stima errata di ore e costi & Media & Alta & -- \rl
+RO-6 & Uso non corretto di GitHub & Media & Bassa & P2 \rl
 RC-1 & Comunicazione interna inefficace & Media & Media & P1 \rl
-RC-2 & Requisiti instabili o risposte lente della proponente & Media & Alta & P1 \rl
+RC-2 & Requisiti instabili o risposte lente della proponente & Media & Alta & P1, P2 \rl
 RC-3 & Conflitti interni al gruppo & Bassa & Media & -- \rl
 \end{tabularx}
 \caption{Riepilogo dei rischi individuati}
@@ -297,6 +299,12 @@ RC-3 & Conflitti interni al gruppo & Bassa & Media & -- \rl
 {Media}{Alta}
 {Confronto tra preventivo e consuntivo a fine periodo; preventivo a finire per componente (§\ref{sec:afinire}); indici di costo e di tempo del Piano di qualifica.}
 {Registro delle ore aggiornato da tutti; ripianificazione nel preventivo a finire. Se un ruolo supera di oltre il 10\% le ore previste, il gruppo sposta ore tra ruoli o tra componenti senza cambiare le 93 ore a testa e senza superare il costo complessivo di 13.230,00 €.}
+
+\rischio{RO-6}{Uso non corretto di GitHub}
+{\emph{Issue}, rami e \emph{pull request} gestiti in modo diverso da quanto previsto rendono difficile seguire lo stato del lavoro e controllare cosa arriva sul \texttt{main}.}
+{Media}{Bassa}
+{\emph{Issue} senza \emph{label}, \emph{pull request} unite senza rispettare le regole, modifiche dirette su \texttt{main} non ammesse.}
+{Regole di lavoro su GitHub nelle Norme di progetto (\emph{label}, \emph{push} diretti, \emph{squash and merge}); il Verificatore le controlla in ogni \emph{pull request}.}
 
 \Needspace*{18\baselineskip}
 \subsection{Rischi di comunicazione}
@@ -544,19 +552,19 @@ La tabella riporta il ruolo di ogni componente nei periodi già assegnati e i ru
 {\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{Y*{9}{C{0.78cm}}L{3.0cm}}
 \rowcolor{bfblue}\thc{Componente} & \thc{P1} & \thc{P2} & \thc{P3} & \thc{P4} & \thc{P5} & \thc{P6} & \thc{P7} & \thc{P8} & \thc{P9} & \thc{Da ricoprire} \\
-Marco Beltrame & Pj & An & & & & & & & & Re, Am, Pr, Ve \rl
-Lorenzo Milanese & Am & An & & & & & & & & Re, Pj, Pr, Ve \rl
-Filippo Rampazzo & Re & Pj & & & & & & & & Am, An, Pr, Ve \rl
-Nicholas Salmaso & Ve & Pj & & & & & & & & Re, Am, An, Pr \rl
-Luca Stangherlin & An & Re & & & & & & & & Am, Pj, Pr, Ve \rl
-Aldo Toffoli & Pj & Am & & & & & & & & Re, An, Pr, Ve \rl
-Matteo Wu & An & Ve & & & & & & & & Re, Am, Pj, Pr \rl
+Marco Beltrame & Pj & An & Re & & & & & & & Am, Pr, Ve \rl
+Lorenzo Milanese & Am & An & Pr & & & & & & & Re, Pj, Ve \rl
+Filippo Rampazzo & Re & Pj & Pr & & & & & & & Am, An, Ve \rl
+Nicholas Salmaso & Ve & Pj & Pj & & & & & & & Re, Am, An, Pr \rl
+Luca Stangherlin & An & Re & Ve & & & & & & & Am, Pj, Pr \rl
+Aldo Toffoli & Pj & Am & Pr & & & & & & & Re, An, Ve \rl
+Matteo Wu & An & Ve & Am & & & & & & & Re, Pj, Pr \rl
 \end{tabularx}}
-\caption{Rotazione dei ruoli: P1 da VI-8-02, P2 da VI-11-12}
+\caption{Rotazione dei ruoli: P1 da VI-8-02, P2 da VI-11-12, P3 da VI-14-05}
 \label{tab:rotazione}
 \end{table}
 
-Restano sette periodi e ognuno ha quattro ruoli da ricoprire, quindi la rotazione completa è possibile anche con un ruolo solo per periodo. Tutti devono ancora ricoprire il ruolo di Programmatore, che si concentra nelle fasi 2 e 4.
+Restano sei periodi: Nicholas Salmaso ha ancora quattro ruoli da ricoprire e gli altri componenti tre, quindi la rotazione completa è possibile anche con un ruolo solo per periodo. Lorenzo Milanese, Filippo Rampazzo e Aldo Toffoli ricoprono il ruolo di Programmatore nel periodo P3; Marco Beltrame, Nicholas Salmaso, Luca Stangherlin e Matteo Wu devono ancora ricoprirlo.
 
 \subsection{Preventivo per periodo}
 
@@ -660,7 +668,7 @@ Matteo Wu & -- & -- & 8 & -- & -- & -- & 8 \rl
 \caption{Periodo P1: ore preventivate per componente e ruolo}
 \end{table}
 
-\subsubsection{Compiti svolti}
+\subsubsection{Compiti svolti, rischi occorsi, consuntivo e retrospettiva}
 \begin{itemize}
 \tightlist
 \item \emph{Bill of Materials} verificata e unita nella \gl{repository}; nell'incontro del 20 novembre \emph{Uranion} ha confermato la scheda basata su \gl{ESP32-S3} e ha avviato l'ordine dei componenti;
@@ -688,21 +696,21 @@ Matteo Wu & -- & -- & 8 & -- & -- & -- & 8 \rl
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\linewidth}{Q}
+{\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{Y*{6}{C{1.55cm}}C{1.75cm}}
 \prhead
-Marco Beltrame & -- & -- & -- & \cq & -- & -- & \cq \rl
-Lorenzo Milanese & -- & \cq & -- & -- & -- & -- & \cq \rl
-Filippo Rampazzo & \cq & -- & -- & -- & -- & -- & \cq \rl
-Nicholas Salmaso & -- & -- & -- & -- & -- & \cq & \cq \rl
-Luca Stangherlin & -- & -- & \cq & -- & -- & -- & \cq \rl
-Aldo Toffoli & -- & -- & -- & \cq & -- & -- & \cq \rl
-Matteo Wu & -- & -- & \cq & -- & -- & -- & \cq \rl
-\textbf{Totale ore} & \cq & \cq & \cq & \cq & -- & \cq & \cq \rl
-\textbf{Costo (€)} & \cq & \cq & \cq & \cq & -- & \cq & \cq \rl
-\end{tabularx}
+Marco Beltrame & -- & -- & -- & 12 (+6) & -- & -- & 12 (+6) \rl
+Lorenzo Milanese & -- & 12 (+5) & -- & -- & -- & -- & 12 (+5) \rl
+Filippo Rampazzo & 5 (0) & -- & -- & -- & -- & -- & 5 (0) \rl
+Nicholas Salmaso & -- & -- & -- & -- & -- & 12 (+2) & 12 (+2) \rl
+Luca Stangherlin & -- & -- & 10 (+2) & -- & -- & -- & 10 (+2) \rl
+Aldo Toffoli & -- & -- & -- & 12 (+6) & -- & -- & 12 (+6) \rl
+Matteo Wu & -- & -- & 12 (+4) & -- & -- & -- & 12 (+4) \rl
+\textbf{Totale ore} & \textbf{5 (0)} & \textbf{12 (+5)} & \textbf{22 (+6)} & \textbf{24 (+12)} & \textbf{--} & \textbf{12 (+2)} & \textbf{75 (+25)} \rl
+\textbf{Costo (€)} & 150,00\newline (0,00) & 240,00\newline (+100,00) & 550,00\newline (+150,00) & 600,00\newline (+300,00) & -- & 180,00\newline (+30,00) & \textbf{1.720,00}\newline \textbf{(+580,00)} \rl
+\end{tabularx}}
 \caption{Periodo P1: ore svolte per componente e ruolo}
 \end{table}
-\ph{Da compilare con le ore del registro.}
 
 \subsubsection{Retrospettiva}
 Nelle riunioni del periodo il gruppo ha già adottato alcune azioni di miglioramento:
@@ -756,30 +764,81 @@ Matteo Wu & -- & -- & -- & -- & -- & 10 & 10 \rl
 \end{table}
 
 \subsubsection{Compiti svolti, rischi occorsi, consuntivo e retrospettiva}
-\ph{Da compilare alla chiusura del periodo, il 14 dicembre 2026.}
+\begin{itemize}
+\tightlist
+\item Analisi dei requisiti v0.4.0: casi d'uso ripresi dalla versione 0.2.0 e rivisti secondo il parere del tutor di \emph{Uranion} del 2026-12-07, diagrammi dei casi d'uso in \gl{UML} e nuovi requisiti;
+\item Norme di progetto v0.4.0: recepite le decisioni dei verbali interni VI-6 -- VI-11, dei verbali esterni VE-4 e VE-5 e quelle prese in riunione; aggiunte le norme su verbali esterni, Glossario, aggiornamento del Piano di progetto;
+\item \emph{Template} del verbale esterno, per i verbali degli incontri con la proponente;
+\item Piano di progetto v0.1.0 e v0.2.0: rischi, modello di sviluppo, pianificazione generale, preventivo complessivo, schede dei periodi P1 e P2 e preventivo a finire;
+\item Verbali interni del 2026-12-03 e del 2026-12-10 e verbale esterno dell'incontro con \emph{Uranion} del 2026-12-11;
+\item Diario di bordo del 2026-12-14;
+\item Studio delle tecnologie lato server.
+\end{itemize}
+ 
+\subsubsection{Rischi occorsi}
+ 
+\begin{itemize}
+\tightlist
+\item \textbf{RC-2}: il parere del tutor di \emph{Uranion} sull'Analisi dei requisiti, arrivato su Mattermost il 2026-12-07, ha portato a rivedere i casi d'uso, ripresi dalla versione 0.2.0, e ad aggiungere nuovi requisiti. Il gruppo ha recepito le indicazioni (VI-13-06) e la versione 0.4.0 è stata completata in vista dell'incontro dell'11 dicembre;
+\item \textbf{RO-6}: gestione parzialmente incorretta dello strumento GitHub. Il gruppo ha fissato le regole su \emph{label}, \emph{push} diretti e \emph{squash and merge} e le ha riportate nelle Norme di progetto v0.4.0; l'efficacia va controllata nei prossimi periodi;
+\item \textbf{RT-1}: arrivo dei componenti posticipato causa problematiche di trasporto. Nel frattempo il lavoro è proseguito sulla simulazione del dispositivo e sul codice lato server; al 14 dicembre alcuni componenti erano arrivati e uno risultava ancora in ritardo.
+\end{itemize}
+ 
+\subsubsection{Consuntivo}
+\begin{table}[H]
+\centering
+\small
+{\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{Y*{6}{C{1.55cm}}C{1.75cm}}
+\prhead
+Marco Beltrame & -- & -- & 9 (+1) & -- & -- & -- & 9 (+1) \rl
+Lorenzo Milanese & -- & -- & 9 (+1) & -- & -- & -- & 9 (+1) \rl
+Filippo Rampazzo & -- & -- & -- & \ph{?} & -- & -- & \ph{?} \rl
+Nicholas Salmaso & -- & -- & -- & 9 (+3) & -- & -- & 9 (+3) \rl
+Luca Stangherlin & 4 (0) & -- & -- & -- & -- & -- & 4 (0) \rl
+Aldo Toffoli & -- & 6 (+1) & -- & -- & -- & -- & 6 (+1) \rl
+Matteo Wu & -- & -- & -- & -- & -- & 12 (+2) & 12 (+2) \rl
+\textbf{Totale ore} & \textbf{4 (0)} & \textbf{6 (+1)} & \textbf{18 (+2)} & \textbf{9} (\ph{?}) & \textbf{--} & \textbf{12 (+2)} & \textbf{49} (\ph{?}) \rl
+\textbf{Costo (€)} & 120,00\newline (0,00) & 120,00\newline (+20,00) & 450,00\newline (+50,00) & 225,00\newline (\ph{?}) & -- & 180,00\newline (+30,00) & \textbf{1.095,00}\newline (\ph{?}) \rl
+\end{tabularx}}
+\caption{Periodo P2: ore svolte per componente e ruolo}
+\end{table}
+\ph{Mancano le ore di Filippo Rampazzo: i totali non le comprendono.}
 
+\subsubsection{Retrospettiva}
+ 
+Nelle riunioni del periodo il gruppo ha adottato alcune azioni di miglioramento, riportate nelle Norme di progetto v0.4.0:
+ 
+\begin{itemize}
+\tightlist
+\item Ogni \emph{issue} ha la \emph{label} del periodo del Piano di progetto a cui è assegnata, da P1 a P9;
+\item Le \emph{pull request} si uniscono solo con \emph{squash and merge}, a opera del Verificatore e mai dell'autore;
+\item Solo le modifiche decise in riunione, i diari di bordo, i PDF dei verbali firmati e gli spostamenti di file vanno direttamente sul \texttt{main}, senza il controllo del Verificatore in carica;
+\item Il Piano di progetto si aggiorna a ogni cambio di periodo e i rischi si gestiscono con passi fissi.
+\end{itemize}
+ 
 % =====================================================================
 \section{Preventivo a finire}\label{sec:afinire}
 
 Il preventivo a finire riporta, alla fine di ogni periodo, le ore e il budget ancora disponibili, per ruolo e per componente, così da ricalcolare la distribuzione dei periodi successivi.
 
-\ph{Il registro delle ore non è ancora compilato: le tabelle seguenti sono calcolate sulle ore preventivate di P1 e vanno ricalcolate con le ore svolte.}
+\ph{Le tabelle seguenti sono calcolate sulle ore effettuate in P1 e P2; mancano le ore di Filippo Rampazzo per il periodo P2.}
 
 \subsection{Per ruolo}
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\linewidth}{Y C{1.6cm}C{1.8cm}C{1.6cm}R{2.0cm}R{2.0cm}}
-\rowcolor{bfblue}\thc{Ruolo} & \thc{Ore totali} & \thc{Ore P1} & \thc{Ore residue} & \thc{Budget (€)} & \thc{Residuo (€)} \\
-Responsabile & 63 & 5 & 58 & 1.890,00 & 1.740,00 \rl
-Amministratore & 56 & 7 & 49 & 1.120,00 & 980,00 \rl
-Analista & 84 & 16 & 68 & 2.100,00 & 1.700,00 \rl
-Progettista & 140 & 12 & 128 & 3.500,00 & 3.200,00 \rl
-Programmatore & 154 & 0 & 154 & 2.310,00 & 2.310,00 \rl
-Verificatore & 154 & 10 & 144 & 2.310,00 & 2.160,00 \rl
-\textbf{Totale} & \textbf{651} & \textbf{50} & \textbf{601} & \textbf{13.230,00} & \textbf{12.090,00} \rl
+\begin{tabularx}{\linewidth}{Y C{1.5cm}C{1.3cm}C{1.3cm}C{1.5cm}R{1.9cm}R{1.9cm}}
+\rowcolor{bfblue}\thc{Ruolo} & \thc{Ore totali} & \thc{Ore P1} & \thc{Ore P2} & \thc{Ore residue} & \thc{Budget (€)} & \thc{Residuo (€)} \\
+Responsabile & 63 & 5 & 4 & 54 & 1.890,00 & 1.620,00 \rl
+Amministratore & 56 & 12 & 6 & 38 & 1.120,00 & 760,00 \rl
+Analista & 84 & 22 & 18 & 44 & 2.100,00 & 1.100,00 \rl
+Progettista & 140 & 24 & 9 & 107 & 3.500,00 & 2.675,00 \rl
+Programmatore & 154 & 0 & 0 & 154 & 2.310,00 & 2.310,00 \rl
+Verificatore & 154 & 12 & 12 & 130 & 2.310,00 & 1.950,00 \rl
+\textbf{Totale} & \textbf{651} & \textbf{75} & \textbf{49} & \textbf{527} & \textbf{13.230,00} & \textbf{10.415,00} \rl
 \end{tabularx}
-\caption{Ore e budget residui per ruolo dopo il periodo P1}
+\caption{Ore e budget residui per ruolo dopo il periodo P2}
 \label{tab:afinire-ruolo}
 \end{table}
 
@@ -791,19 +850,18 @@ La tabella sottrae alla quota indicativa di ciascuno (tabella~\ref{tab:quota}) l
 \small
 \begin{tabularx}{\linewidth}{Q}
 \prhead
-Marco Beltrame & 9 & 8 & 12 & 14 & 22 & 22 & 87 \rl
-Lorenzo Milanese & 9 & 1 & 12 & 20 & 22 & 22 & 86 \rl
+Marco Beltrame & 9 & 8 & 3 & 8 & 22 & 22 & 72 \rl
+Lorenzo Milanese & 9 & $-4$ & 3 & 20 & 22 & 22 & 72 \rl
 Filippo Rampazzo & 4 & 8 & 12 & 20 & 22 & 22 & 88 \rl
-Nicholas Salmaso & 9 & 8 & 12 & 20 & 22 & 12 & 83 \rl
-Luca Stangherlin & 9 & 8 & 4 & 20 & 22 & 22 & 85 \rl
-Aldo Toffoli & 9 & 8 & 12 & 14 & 22 & 22 & 87 \rl
-Matteo Wu & 9 & 8 & 4 & 20 & 22 & 22 & 85 \rl
-\textbf{Totale} & \textbf{58} & \textbf{49} & \textbf{68} & \textbf{128} & \textbf{154} & \textbf{144} & \textbf{601} \rl
+Nicholas Salmaso & 9 & 8 & 12 & 11 & 22 & 10 & 72 \rl
+Luca Stangherlin & 5 & 8 & 2 & 20 & 22 & 22 & 79 \rl
+Aldo Toffoli & 9 & 2 & 12 & 8 & 22 & 22 & 75 \rl
+Matteo Wu & 9 & 8 & 0 & 20 & 22 & 10 & 69 \rl
+\textbf{Totale} & \textbf{54} & \textbf{38} & \textbf{44} & \textbf{107} & \textbf{154} & \textbf{130} & \textbf{527} \rl
 \end{tabularx}
-\caption{Ore residue per componente e ruolo dopo il periodo P1}
+\caption{Ore residue per componente e ruolo dopo il periodo P2}
 \label{tab:afinire-componente}
 \end{table}
-
-Nessun componente ha ancora superato la quota indicativa di un ruolo.
+Lorenzo Milanese ha superato di 4 ore la quota da Amministratore: nel periodo P1 ne ha svolte 12 contro le 8 indicate.
 
 \end{document}
