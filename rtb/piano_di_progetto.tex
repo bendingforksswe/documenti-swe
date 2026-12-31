@@ -119,7 +119,7 @@ Mitigazione & #7 \rl
 
 \vfill
 \begin{tabular}[t]{r|l}
-\textbf{Versione} & 0.3.0 \\
+\textbf{Versione} & 0.4.0 \\
 \textbf{Tipo} & Documento esterno \\
 \textbf{Destinatari} & \emph{Uranion EMEA LTD} \\
  & \emph{Prof. Tullio Vardanega} \\
@@ -158,6 +158,7 @@ Mitigazione & #7 \rl
   >{\hsize=2.00\hsize\raggedright\arraybackslash}X
 }
 \rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
+0.4.0 & 2026-12-29 & Matteo Wu & -- & Uniti i periodi P3 e P4, periodi numerati da P1 a P8, aggiunta la scheda di P3 e aggiornate le scadenze \rl
 0.3.0 & 2026-12-14 & Luca Stangherlin & Matteo Wu & Revisione della prima stesura del documento e completamento dei periodi P1 e P2 \rl
 0.2.0 & 2026-12-02 & Marco Beltrame, Lorenzo Milanese & Matteo Wu & Ridotta l'introduzione a scopo e riferimenti, completati i riferimenti, rimosso il rischio sui costi dei servizi AI, fissate le riunioni interne del lunedì e del giovedì e rimosse le note in sospeso \rl
 0.1.0 & 2026-12-01 & Marco Beltrame, Lorenzo Milanese & Matteo Wu & Prima stesura: rischi, modello di sviluppo, pianificazione generale, preventivo complessivo, schede dei periodi P1 e P2 e preventivo a finire \rl
@@ -259,7 +260,7 @@ RC-3 & Conflitti interni al gruppo & Bassa & Media & -- \rl
 {La \emph{wake word} ``Ehi FossDot'', che serve sia ad attivare l'ascolto sia a interrompere la risposta in corso, potrebbe non essere riconosciuta in modo affidabile, soprattutto mentre il dispositivo parla. Anche la cancellazione dell'eco potrebbe non bastare sull'\emph{hardware} scelto.}
 {Media}{Alta}
 {Prove sul dispositivo con le misure del Piano di qualifica: attivazioni mancate e attivazioni spurie.}
-{Prove precoci con più modelli di \emph{wake word}; uso dell'elaborazione audio a bordo della scheda \gl{XMOS}. Se la \emph{wake word} non è affidabile entro il periodo P4, nel PoC l'ascolto si attiva con il tasto azione (UC1.2), come alternativa da concordare con la proponente.}
+{Prove precoci con più modelli di \emph{wake word}; uso dell'elaborazione audio a bordo della scheda \gl{XMOS}. Se la \emph{wake word} non è affidabile entro il periodo P3, nel PoC l'ascolto si attiva con il tasto azione (UC1.2), come alternativa da concordare con la proponente.}
 
 \rischio{RT-4}{Latenza complessiva troppo alta}
 {La somma dei tempi di trascrizione, modello linguistico e sintesi vocale potrebbe superare i limiti dei \gl{requisiti prestazionali}, i cui valori vanno ancora concordati con la proponente (VI-9-14).}
@@ -274,13 +275,13 @@ RC-3 & Conflitti interni al gruppo & Bassa & Media & -- \rl
 {Le prove parziali, la sessione d'esami invernale, che inizia tra fine gennaio e inizio febbraio 2027, e le consegne di altri corsi riducono il tempo disponibile per il progetto.}
 {Alta}{Media}
 {Nella riunione di inizio periodo ognuno indica le ore che prevede di dedicare al progetto.}
-{Carico ridotto già previsto nei periodi P6 e P7; consegna del PoC e candidatura alla \gl{RTB} prima della sessione, come concordato con la proponente (VE-5). Se un componente prevede meno della metà delle ore medie del periodo, riceve attività non bloccanti e recupera le ore nei periodi successivi.}
+{Carico ridotto già previsto nei periodi P5 e P6; consegna del PoC e candidatura alla \gl{RTB} prima della sessione, come concordato con la proponente (VE-5). Se un componente prevede meno della metà delle ore medie del periodo, riceve attività non bloccanti e recupera le ore nei periodi successivi.}
 
 \rischio{RO-2}{Festività natalizie}
 {Durante le festività la disponibilità dei componenti del gruppo cala.}
 {Alta}{Bassa}
 {Ognuno indica la propria disponibilità prima dell'inizio del periodo P3.}
-{Attività asincrone (studio, documentazione, codice sulla simulazione) nei periodi P3 e P4; la proponente resta raggiungibile via \emph{email} e Mattermost.}
+{Attività asincrone (studio, documentazione, codice sulla simulazione) nel periodo P3; la proponente resta raggiungibile via \emph{email} e Mattermost.}
 
 \rischio{RO-3}{Indisponibilità improvvisa di un componente}
 {Malattia, impegni lavorativi o personali possono rendere un componente indisponibile per giorni o settimane.}
@@ -340,7 +341,7 @@ Il gruppo adotta un modello di sviluppo \textbf{incrementale}: il prodotto cresc
 
 \subsection{Periodi}
 
-Il tempo di progetto è diviso in \textbf{periodi} (\emph{sprint}) di due settimane, che coincidono con la durata dei ruoli. Ogni periodo inizia il martedì e termina il lunedì di due settimane dopo alle 23:59, ad eccezione dell'ultimo, che termina con la consegna dell'MVP. Il primo periodo considerato inizia il 17 novembre 2026: il lavoro di avvio svolto dal 4 al 16 novembre non rientra nei periodi. Le riunioni interne si tengono su Discord ogni lunedì e ogni giovedì alle 15:00; quelle del lunedì cadono a metà e alla fine di ogni periodo. Ogni periodo segue lo stesso ciclo:
+Il tempo di progetto è diviso in \textbf{periodi} (\emph{sprint}) di due settimane, che coincidono con la durata dei ruoli; fa eccezione P3, che comprende le festività e dura quattro settimane. Ogni periodo inizia il martedì e termina il lunedì di due settimane dopo alle 23:59, ad eccezione dell'ultimo, che termina con la consegna dell'MVP. Il primo periodo considerato inizia il 17 novembre 2026: il lavoro di avvio svolto dal 4 al 16 novembre non rientra nei periodi. Le riunioni interne si tengono su Discord ogni lunedì e ogni giovedì alle 15:00; quelle del lunedì cadono a metà e alla fine di ogni periodo. Ogni periodo segue lo stesso ciclo:
 \begin{enumerate}
 \tightlist
 \item \textbf{Pianificazione}: nella riunione del lunedì che chiude il periodo precedente il gruppo assegna i ruoli, sceglie le attività e le apre come \emph{issue} con assegnatario, ore previste e scadenza;
@@ -352,7 +353,7 @@ Ogni settimana il Responsabile presenta a lezione il diario di bordo con l'avanz
 
 \subsection{Ruoli}
 
-Ogni componente ricopre \textbf{un solo ruolo per periodo} (VI-11-10), assegnato nella riunione di pianificazione. In nove periodi ognuno ha quindi nove turni per ricoprire tutti e sei i ruoli, come previsto dal Preventivo costi e assunzione impegni. Le ore di un ruolo dipendono dal lavoro del periodo: chi è Responsabile o Amministratore lavora di solito meno ore di chi è Programmatore o Verificatore e recupera nei periodi successivi, così che a fine progetto ognuno arrivi a 93 ore. La rotazione è riportata nella §\ref{sec:rotazione}.
+Ogni componente ricopre \textbf{un solo ruolo per periodo} (VI-11-10), assegnato nella riunione di pianificazione. In otto periodi ognuno ha quindi otto turni per ricoprire tutti e sei i ruoli, come previsto dal Preventivo costi e assunzione impegni. Le ore di un ruolo dipendono dal lavoro del periodo: chi è Responsabile o Amministratore lavora di solito meno ore di chi è Programmatore o Verificatore e recupera nei periodi successivi, così che a fine progetto ognuno arrivi a 93 ore. La rotazione è riportata nella §\ref{sec:rotazione}.
 
 \subsection{Fasi}
 
@@ -360,9 +361,9 @@ I periodi sono raggruppati nelle quattro fasi del Preventivo costi e assunzione 
 \begin{enumerate}
 \tightlist
 \item \textbf{\gl{Analisi dei requisiti}} (P1--P2): studio del capitolato, incontri con la proponente, Analisi dei requisiti approvata dalla proponente, Norme di progetto, Glossario, scelta dell'\emph{hardware} e studio delle tecnologie;
-\item \textbf{\emph{Proof of Concept}} (P3--P5): realizzazione del PoC, che verifica le tecnologie scelte sul flusso audio dal dispositivo al server e ritorno, e preparazione della RTB, con un parere informale del Prof. Cardin prima della candidatura (VI-10-03);
-\item \textbf{Verifica e consolidamento} (P6--P7): revisione RTB, correzioni richieste dai committenti, progettazione dell'architettura del prodotto;
-\item \textbf{Sviluppo MVP e collaudo} (P8--P9): realizzazione e collaudo dell'MVP, Specifica tecnica e Manuale utente, preparazione della \gl{PB}.
+\item \textbf{\emph{Proof of Concept}} (P3--P4): realizzazione del PoC, che verifica le tecnologie scelte sul flusso audio dal dispositivo al server e ritorno, e preparazione della RTB, con un parere informale del Prof. Cardin prima della candidatura (VI-10-03);
+\item \textbf{Verifica e consolidamento} (P5--P6): revisione RTB, correzioni richieste dai committenti, progettazione dell'architettura del prodotto;
+\item \textbf{Sviluppo MVP e collaudo} (P7--P8): realizzazione e collaudo dell'MVP, Specifica tecnica e Manuale utente, preparazione della \gl{PB}.
 \end{enumerate}
 
 \subsection{Incrementi del PoC}\label{sec:incrementi}
@@ -375,8 +376,8 @@ Il PoC serve a verificare che le tecnologie scelte facciano ciò che serve (VI-1
 \begin{tabularx}{\linewidth}{L{1.0cm}L{1.5cm}YL{4.2cm}}
 \rowcolor{bfblue}\thc{Incr.} & \thc{Periodi} & \thc{Contenuto} & \thc{Casi d'uso} \\
 I1 & P2--P3 & Connessione WebSocket sempre aperta tra dispositivo, o sua simulazione, e server; invio dell'audio in \emph{streaming} nelle due direzioni; configurazione del Wi-Fi & UC2.1, UC2.2, UC16, UC16.1 \rl
-I2 & P3--P4 & Catena vocale sul server: fine della richiesta, trascrizione, modello linguistico con un solo \gl{provider}, sintesi vocale e gestione degli errori & UC2, UC3, UC4, UC7, UC31, UC31.3 \rl
-I3 & P4--P5 & \emph{Wake word} e interruzione sul dispositivo, LED, \emph{mute}, volume e ripristino; \gl{web app} minima con account e verifica del \emph{provider} & UC1, UC1.1, UC1.2, UC5, UC6, UC8, UC9.1, UC19, UC21 e UC22 con i sotto-casi, UC24, UC31.6, UC31.7 \rl
+I2 & P3 & Catena vocale sul server: fine della richiesta, trascrizione, modello linguistico con un solo \gl{provider}, sintesi vocale e gestione degli errori & UC2, UC3, UC4, UC7, UC31, UC31.3 \rl
+I3 & P3--P4 & \emph{Wake word} e interruzione sul dispositivo, LED, \emph{mute}, volume e ripristino; \gl{web app} minima con account e verifica del \emph{provider} & UC1, UC1.1, UC1.2, UC5, UC6, UC8, UC9.1, UC19, UC21 e UC22 con i sotto-casi, UC24, UC31.6, UC31.7 \rl
 \end{tabularx}
 \caption{Incrementi previsti per il PoC}
 \label{tab:incrementi}
@@ -398,14 +399,14 @@ Il progetto è iniziato il 4 novembre 2026; i periodi si contano dal 17 novembre
 \rowcolor{bfblue}\thc{Data} & \thc{\emph{Milestone}} & \thc{Per.} & \thc{Stato} \\
 2026-11-13 & Primo incontro con \emph{Uranion} dopo l'aggiudicazione e prima bozza dell'Analisi dei requisiti & -- & Raggiunta \rl
 2026-11-20 & Incontro con \emph{Uranion}: \emph{Bill of Materials}, date delle \emph{milestone}, ordine dei componenti & P1 & Raggiunta \rl
-2026-12-04 & Incontro con \emph{Uranion} & P2 & Prevista \rl
-\ph{entro il 2026-12-05} & Arrivo dei componenti & P2 & Prevista \rl
-2026-12-11 & Analisi dei requisiti approvata dalla proponente (VE-5-02, VI-11-05) & P2 & Prevista \rl
-2027-01-22 & Consegna del PoC a \emph{Uranion} & P5 & Prevista \rl
-\ph{da fissare} & Parere informale del Prof. Cardin (VI-10-03) & P5 & Prevista \rl
-2027-01-25 & Candidatura alla RTB, documenti approvati in versione 1.0.0 & P5 & Prevista \rl
-\ph{inizio febbraio 2027} & Revisione RTB & P6 & Prevista \rl
-2027-03-26 & MVP completato e collaudato (impegno del preventivo); candidatura alla PB & P9 & Prevista \rl
+2026-12-04 & Incontro con \emph{Uranion}, tenuto l'11 dicembre (VE-6) & P2 & Spostata \rl
+\ph{entro il 2026-12-05} & Arrivo dei componenti & P2 & In ritardo \rl
+2026-12-11 & Analisi dei requisiti approvata dalla proponente (VE-5-02, VI-11-05) & P2 & Parziale \rl
+2027-01-22 & Consegna del PoC a \emph{Uranion} & P4 & Prevista \rl
+\ph{da fissare} & Parere informale del Prof. Cardin (VI-10-03) & P4 & Prevista \rl
+2027-01-25 & Candidatura alla RTB, documenti approvati in versione 1.0.0 & P4 & Prevista \rl
+\ph{inizio febbraio 2027} & Revisione RTB & P5 & Prevista \rl
+2027-03-26 & MVP completato e collaudato (impegno del preventivo); candidatura alla PB & P8 & Prevista \rl
 \ph{da concordare} & Revisione PB e presentazione finale a \emph{Uranion} & -- & Prevista \rl
 \end{tabularx}
 \caption{Scadenze e \emph{milestone} del progetto}
@@ -438,13 +439,12 @@ Il progetto è iniziato il 4 novembre 2026; i periodi si contano dal 17 novembre
 \ganttgroup{Fase 4: MVP}{2027-02-23}{2027-03-26} \\
 \ganttbar[bar/.append style={fill=bfblue!35}]{P1}{2026-11-17}{2026-11-30} \\
 \ganttbar[bar/.append style={fill=bfblue!35}]{P2}{2026-12-01}{2026-12-14} \\
-\ganttbar[bar/.append style={fill=bfblue!55}]{P3}{2026-12-15}{2026-12-28} \\
-\ganttbar[bar/.append style={fill=bfblue!55}]{P4}{2026-12-29}{2027-01-11} \\
-\ganttbar[bar/.append style={fill=bfblue!55}]{P5}{2027-01-12}{2027-01-25} \\
-\ganttbar[bar/.append style={fill=bfblue!75}]{P6}{2027-01-26}{2027-02-08} \\
-\ganttbar[bar/.append style={fill=bfblue!75}]{P7}{2027-02-09}{2027-02-22} \\
-\ganttbar[bar/.append style={fill=bfblue!95}]{P8}{2027-02-23}{2027-03-08} \\
-\ganttbar[bar/.append style={fill=bfblue!95}]{P9}{2027-03-09}{2027-03-26} \\
+\ganttbar[bar/.append style={fill=bfblue!55}]{P3}{2026-12-15}{2027-01-11} \\
+\ganttbar[bar/.append style={fill=bfblue!55}]{P4}{2027-01-12}{2027-01-25} \\
+\ganttbar[bar/.append style={fill=bfblue!75}]{P5}{2027-01-26}{2027-02-08} \\
+\ganttbar[bar/.append style={fill=bfblue!75}]{P6}{2027-02-09}{2027-02-22} \\
+\ganttbar[bar/.append style={fill=bfblue!95}]{P7}{2027-02-23}{2027-03-08} \\
+\ganttbar[bar/.append style={fill=bfblue!95}]{P8}{2027-03-09}{2027-03-26} \\
 \ganttmilestone{Incontro Uranion e ordine}{2026-11-20} \\
 \ganttmilestone{AdR approvata}{2026-12-11} \\
 \ganttmilestone{Consegna PoC}{2027-01-22} \\
@@ -462,13 +462,12 @@ Il progetto è iniziato il 4 novembre 2026; i periodi si contano dal 17 novembre
 \rowcolor{bfblue}\thc{Per.} & \thc{Inizio} & \thc{Fine} & \thc{Fase} & \thc{Note} \\
 P1 & 2026-11-17 & 2026-11-30 & 1 & Incontro con \emph{Uranion} e ordine dei componenti \rl
 P2 & 2026-12-01 & 2026-12-14 & 1 & Approvazione dell'Analisi dei requisiti entro l'11 dicembre; arrivo previsto dei componenti \rl
-P3 & 2026-12-15 & 2026-12-28 & 2 & Festività natalizie, carico ridotto \rl
-P4 & 2026-12-29 & 2027-01-11 & 2 & Festività fino al 6 gennaio \rl
-P5 & 2027-01-12 & 2027-01-25 & 2 & Consegna del PoC e candidatura alla RTB \rl
-P6 & 2027-01-26 & 2027-02-08 & 3 & Sessione d'esami, carico ridotto; revisione RTB \rl
-P7 & 2027-02-09 & 2027-02-22 & 3 & Sessione d'esami, carico ridotto \rl
-P8 & 2027-02-23 & 2027-03-08 & 4 & Sviluppo dell'MVP \rl
-P9 & 2027-03-09 & 2027-03-26 & 4 & Due settimane e mezza, fino alla consegna dell'MVP \rl
+P3 & 2026-12-15 & 2027-01-11 & 2 & Quattro settimane; festività fino al 6 gennaio, carico ridotto \rl
+P4 & 2027-01-12 & 2027-01-25 & 2 & Consegna del PoC e candidatura alla RTB \rl
+P5 & 2027-01-26 & 2027-02-08 & 3 & Sessione d'esami, carico ridotto; revisione RTB \rl
+P6 & 2027-02-09 & 2027-02-22 & 3 & Sessione d'esami, carico ridotto \rl
+P7 & 2027-02-23 & 2027-03-08 & 4 & Sviluppo dell'MVP \rl
+P8 & 2027-03-09 & 2027-03-26 & 4 & Due settimane e mezza, fino alla consegna dell'MVP \rl
 \end{tabularx}
 \caption{Calendario dei periodi}
 \label{tab:calendario}
@@ -483,15 +482,14 @@ Per i periodi non ancora iniziati sono riportati l'obiettivo e le attività prin
 \small
 \begin{tabularx}{\linewidth}{L{1.0cm}L{3.9cm}Y}
 \rowcolor{bfblue}\thc{Per.} & \thc{Obiettivo} & \thc{Attività principali} \\
-P3 & Avviare il PoC con carico ridotto & Incremento I1 sul dispositivo; inizio dell'incremento I2 con trascrizione e modello linguistico; prime prove sull'\emph{hardware} \rl
-P4 & Completare la catena vocale & Incremento I2 completo; inizio dell'incremento I3 con \emph{wake word}, interruzione e \emph{web app} minima; primi test di unità \rl
-P5 & Chiudere il PoC e candidarsi alla RTB & Incremento I3; consegna del PoC il 22 gennaio; parere informale del Prof. Cardin; documenti della RTB verificati e approvati in versione 1.0.0; lettera di candidatura \rl
-P6 & Sostenere la RTB, con carico ridotto & Revisione RTB; correzioni richieste dai committenti; inizio della progettazione architetturale e della Specifica tecnica \rl
-P7 & Progettare l'MVP, con carico ridotto & Architettura del server e interfacce tra dispositivo, server e \emph{web app}; incrementi dell'MVP; norme di codifica e piano dei test di unità e di integrazione \rl
-P8 & Sviluppare l'MVP & Server, \emph{firmware} e \emph{web app} per i requisiti obbligatori; test di unità e di integrazione con copertura misurata nella CI \rl
-P9 & Collaudare l'MVP e candidarsi alla PB & Collaudo sul dispositivo fisico; test di sistema e di accettazione con la proponente; Specifica tecnica e Manuale utente; candidatura alla PB \rl
+P3 & Avviare il PoC e completare la catena vocale, con carico ridotto & Incrementi I1 e I2; inizio dell'incremento I3 con \emph{wake word}, interruzione e \emph{web app} minima; prime prove sull'\emph{hardware} \rl
+P4 & Chiudere il PoC e candidarsi alla RTB & Incremento I3; consegna del PoC il 22 gennaio; parere informale del Prof. Cardin; documenti della RTB verificati e approvati in versione 1.0.0; lettera di candidatura \rl
+P5 & Sostenere la RTB, con carico ridotto & Revisione RTB; correzioni richieste dai committenti; inizio della progettazione architetturale e della Specifica tecnica \rl
+P6 & Progettare l'MVP, con carico ridotto & Architettura del server e interfacce tra dispositivo, server e \emph{web app}; incrementi dell'MVP; norme di codifica e piano dei test di unità e di integrazione \rl
+P7 & Sviluppare l'MVP & Server, \emph{firmware} e \emph{web app} per i requisiti obbligatori; test di unità e di integrazione con copertura misurata nella CI \rl
+P8 & Collaudare l'MVP e candidarsi alla PB & Collaudo sul dispositivo fisico; test di sistema e di accettazione con la proponente; Specifica tecnica e Manuale utente; candidatura alla PB \rl
 \end{tabularx}
-\caption{Obiettivi e attività dei periodi P3--P9}
+\caption{Obiettivi e attività dei periodi P3--P8}
 \label{tab:futuri}
 \end{table}
 
@@ -550,25 +548,25 @@ La tabella riporta il ruolo di ogni componente nei periodi già assegnati e i ru
 \centering
 \small
 {\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\linewidth}{Y*{9}{C{0.78cm}}L{3.0cm}}
-\rowcolor{bfblue}\thc{Componente} & \thc{P1} & \thc{P2} & \thc{P3} & \thc{P4} & \thc{P5} & \thc{P6} & \thc{P7} & \thc{P8} & \thc{P9} & \thc{Da ricoprire} \\
-Marco Beltrame & Pj & An & Re & & & & & & & Am, Pr, Ve \rl
-Lorenzo Milanese & Am & An & Pr & & & & & & & Re, Pj, Ve \rl
-Filippo Rampazzo & Re & Pj & Pr & & & & & & & Am, An, Ve \rl
-Nicholas Salmaso & Ve & Pj & Pj & & & & & & & Re, Am, An, Pr \rl
-Luca Stangherlin & An & Re & Ve & & & & & & & Am, Pj, Pr \rl
-Aldo Toffoli & Pj & Am & Pr & & & & & & & Re, An, Ve \rl
-Matteo Wu & An & Ve & Am & & & & & & & Re, Pj, Pr \rl
+\begin{tabularx}{\linewidth}{Y*{8}{C{0.78cm}}L{3.0cm}}
+\rowcolor{bfblue}\thc{Componente} & \thc{P1} & \thc{P2} & \thc{P3} & \thc{P4} & \thc{P5} & \thc{P6} & \thc{P7} & \thc{P8} & \thc{Da ricoprire} \\
+Marco Beltrame & Pj & An & Re & & & & & & Am, Pr, Ve \rl
+Lorenzo Milanese & Am & An & Pr & & & & & & Re, Pj, Ve \rl
+Filippo Rampazzo & Re & Pj & Pr & & & & & & Am, An, Ve \rl
+Nicholas Salmaso & Ve & Pj & Pj & & & & & & Re, Am, An, Pr \rl
+Luca Stangherlin & An & Re & Ve & & & & & & Am, Pj, Pr \rl
+Aldo Toffoli & Pj & Am & Pr & & & & & & Re, An, Ve \rl
+Matteo Wu & An & Ve & Am & & & & & & Re, Pj, Pr \rl
 \end{tabularx}}
 \caption{Rotazione dei ruoli: P1 da VI-8-02, P2 da VI-11-12, P3 da VI-14-05}
 \label{tab:rotazione}
 \end{table}
 
-Restano sei periodi: Nicholas Salmaso ha ancora quattro ruoli da ricoprire e gli altri componenti tre, quindi la rotazione completa è possibile anche con un ruolo solo per periodo. Lorenzo Milanese, Filippo Rampazzo e Aldo Toffoli ricoprono il ruolo di Programmatore nel periodo P3; Marco Beltrame, Nicholas Salmaso, Luca Stangherlin e Matteo Wu devono ancora ricoprirlo.
+Restano cinque periodi: Nicholas Salmaso ha ancora quattro ruoli da ricoprire e gli altri componenti tre, quindi la rotazione completa è possibile anche con un ruolo solo per periodo. Lorenzo Milanese, Filippo Rampazzo e Aldo Toffoli ricoprono il ruolo di Programmatore nel periodo P3; Marco Beltrame, Nicholas Salmaso, Luca Stangherlin e Matteo Wu devono ancora ricoprirlo.
 
 \subsection{Preventivo per periodo}
 
-Le ore di ogni fase sono distribuite sui periodi tenendo conto dei periodi a carico ridotto (festività ed esami). Rispetto al Preventivo v1.4 il gruppo ha anticipato alla fase di analisi \textbf{24 ore da Progettista} della fase del PoC: 12 nel periodo P1, per la \emph{Bill of Materials} e la scelta delle tecnologie, e 12 nel periodo P2, per la simulazione del dispositivo e lo studio delle tecnologie lato server (VI-10-12). Le ore di P2 seguono i ruoli assegnati in VI-11-12; le differenze rispetto alla prima stesura sono compensate nei periodi P3--P5. Il totale per ruolo e il costo complessivo non cambiano.
+Le ore di ogni fase sono distribuite sui periodi tenendo conto dei periodi a carico ridotto (festività ed esami). Rispetto al Preventivo v1.4 il gruppo ha anticipato alla fase di analisi \textbf{24 ore da Progettista} della fase del PoC: 12 nel periodo P1, per la \emph{Bill of Materials} e la scelta delle tecnologie, e 12 nel periodo P2, per la simulazione del dispositivo e lo studio delle tecnologie lato server (VI-10-12). Le ore di P2 seguono i ruoli assegnati in VI-11-12; le differenze rispetto alla prima stesura sono compensate nei periodi P3--P4. Il totale per ruolo e il costo complessivo non cambiano.
 
 \begin{table}[H]
 \centering
@@ -578,13 +576,12 @@ Le ore di ogni fase sono distribuite sui periodi tenendo conto dei periodi a car
 \rowcolor{bfblue}\thc{Per.} & \thc{Date} & \thc{Fase} & \thc{Re} & \thc{Am} & \thc{An} & \thc{Pj} & \thc{Pr} & \thc{Ve} & \thc{Ore} & \thc{Costo (€)} \\
 P1 & dal 2026-11-17 al 2026-11-30 & 1 & 5 & 7 & 16 & 12 & -- & 10 & 50 & 1.140,00 \rl
 P2 & dal 2026-12-01 al 2026-12-14 & 1 & 4 & 5 & 16 & 12 & -- & 10 & 47 & 1.070,00 \rl
-P3 & dal 2026-12-15 al 2026-12-28 & 2 & 4 & 6 & 8 & 4 & 12 & 10 & 44 & 870,00 \rl
-P4 & dal 2026-12-29 al 2027-01-11 & 2 & 4 & 6 & 9 & 4 & 24 & 12 & 59 & 1.105,00 \rl
-P5 & dal 2027-01-12 al 2027-01-25 & 2 & 5 & 6 & 10 & 3 & 24 & 14 & 62 & 1.165,00 \rl
-P6 & dal 2027-01-26 al 2027-02-08 & 3 & 6 & 7 & 13 & 20 & 7 & 26 & 79 & 1.640,00 \rl
-P7 & dal 2027-02-09 al 2027-02-22 & 3 & 5 & 7 & 12 & 20 & 8 & 26 & 78 & 1.600,00 \rl
-P8 & dal 2027-02-23 al 2027-03-08 & 4 & 12 & 6 & -- & 32 & 40 & 23 & 113 & 2.225,00 \rl
-P9 & dal 2027-03-09 al 2027-03-26 & 4 & 18 & 6 & -- & 33 & 39 & 23 & 119 & 2.415,00 \rl
+P3 & dal 2026-12-15 al 2027-01-11 & 2 & 8 & 12 & 17 & 8 & 36 & 22 & 103 & 1.975,00 \rl
+P4 & dal 2027-01-12 al 2027-01-25 & 2 & 5 & 6 & 10 & 3 & 24 & 14 & 62 & 1.165,00 \rl
+P5 & dal 2027-01-26 al 2027-02-08 & 3 & 6 & 7 & 13 & 20 & 7 & 26 & 79 & 1.640,00 \rl
+P6 & dal 2027-02-09 al 2027-02-22 & 3 & 5 & 7 & 12 & 20 & 8 & 26 & 78 & 1.600,00 \rl
+P7 & dal 2027-02-23 al 2027-03-08 & 4 & 12 & 6 & -- & 32 & 40 & 23 & 113 & 2.225,00 \rl
+P8 & dal 2027-03-09 al 2027-03-26 & 4 & 18 & 6 & -- & 33 & 39 & 23 & 119 & 2.415,00 \rl
 \textbf{Totale} & & & \textbf{63} & \textbf{56} & \textbf{84} & \textbf{140} & \textbf{154} & \textbf{154} & \textbf{651} & \textbf{13.230,00} \rl
 \end{tabularx}}
 \caption{Ripartizione preventivata delle ore e dei costi per periodo}
@@ -724,7 +721,7 @@ Nelle riunioni del periodo il gruppo ha già adottato alcune azioni di miglioram
 % ---------------------------------------------------------------------
 \subsection{Periodo P2 (dal 2026-12-01 al 2026-12-14)}
 
-\textbf{Fase}: 1, Analisi dei requisiti, con l'avvio dello studio per il PoC. \textbf{Stato}: in corso.
+\textbf{Fase}: 1, Analisi dei requisiti, con l'avvio dello studio per il PoC. \textbf{Stato}: concluso.
 
 \subsubsection{Ruoli}
 Assegnati nella riunione interna del 27 novembre 2026 (VI-11-12): Responsabile Luca Stangherlin; Amministratore Aldo Toffoli; Analisti Marco Beltrame e Lorenzo Milanese; Progettisti Filippo Rampazzo e Nicholas Salmaso; Verificatore Matteo Wu.
@@ -817,6 +814,45 @@ Nelle riunioni del periodo il gruppo ha adottato alcune azioni di miglioramento,
 \item Il Piano di progetto si aggiorna a ogni cambio di periodo e i rischi si gestiscono con passi fissi.
 \end{itemize}
  
+\subsection{Periodo P3 (dal 2026-12-15 al 2027-01-11)}
+
+\textbf{Fase}: 2, \emph{Proof of Concept}. \textbf{Stato}: in corso.
+
+\subsubsection{Ruoli}
+Assegnati nella riunione interna del 14 dicembre 2026 (VI-14-05): Responsabile Marco Beltrame; Amministratore Matteo Wu; Progettista Nicholas Salmaso; Programmatori Lorenzo Milanese, Filippo Rampazzo e Aldo Toffoli; Verificatore Luca Stangherlin. Nel periodo non c'è un Analista.
+
+\subsubsection{Compiti da svolgere}
+\begin{itemize}
+\tightlist
+\item Programmatori: integrazione dei servizi del PoC;
+\item Progettista: schema del server e del database, aggiornamenti \gl{OTA} del \gl{firmware} e sicurezza dei dati salvati sul dispositivo (VE-6-01);
+\item Amministratore: norme di codifica e compilazione automatica del server;
+\item Verificatore: avvio del Piano di qualifica.
+\end{itemize}
+
+\subsubsection{Rischi attesi}
+RO-2 (festività natalizie), RT-1 (arrivo dei componenti), RT-2 (tecnologie del PoC). \ph{Da confermare.}
+
+\Needspace*{18\baselineskip}
+\subsubsection{Preventivo}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{Q}
+\prhead
+Marco Beltrame & \ph{?} & -- & -- & -- & -- & -- & \ph{?} \rl
+Lorenzo Milanese & -- & -- & -- & -- & \ph{?} & -- & \ph{?} \rl
+Filippo Rampazzo & -- & -- & -- & -- & \ph{?} & -- & \ph{?} \rl
+Nicholas Salmaso & -- & -- & -- & \ph{?} & -- & -- & \ph{?} \rl
+Luca Stangherlin & -- & -- & -- & -- & -- & \ph{?} & \ph{?} \rl
+Aldo Toffoli & -- & -- & -- & -- & \ph{?} & -- & \ph{?} \rl
+Matteo Wu & -- & \ph{?} & -- & -- & -- & -- & \ph{?} \rl
+\textbf{Totale ore} & \ph{?} & \ph{?} & \ph{?} & \ph{?} & \ph{?} & \ph{?} & \ph{?} \rl
+\textbf{Costo (€)} & \ph{?} & \ph{?} & \ph{?} & \ph{?} & \ph{?} & \ph{?} & \ph{?} \rl
+\end{tabularx}
+\caption{Periodo P3: ore preventivate per componente e ruolo}
+\end{table}
+
 % =====================================================================
 \section{Preventivo a finire}\label{sec:afinire}
 

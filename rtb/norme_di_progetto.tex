@@ -87,7 +87,7 @@
 
 \vfill
 \begin{tabular}[t]{r|l}
-\textbf{Versione} & 0.5.0 \\
+\textbf{Versione} & 0.5.1 \\
 \textbf{Tipo} & Documento interno \\
 \textbf{Destinatari} & \emph{Gruppo Bending Forks} \\
  & \emph{Prof.\ Tullio Vardanega} \\
@@ -120,7 +120,8 @@
   >{\hsize=1.95\hsize\raggedright\arraybackslash}X
 }
 \rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
-0.5.0 & 2026-12-16 & Matteo Wu & -- & Aggiunte le norme di codifica del PoC (lingua, Rust, Python, Docker, SQL, configurazione, controlli automatici, \emph{checklist} del codice), la gestione della \emph{repository} \texttt{poc-dot} (struttura, CI, protezione di \texttt{main}, ambiti dei \emph{commit} per il codice) e il calcolo dell'indice di Gulpease; aggiornati \emph{Proof of Concept}, analisi dinamica, infrastruttura e riferimenti \\ \rl
+0.5.1 & 2026-12-25 & Matteo Wu & -- & Periodi numerati da P1 a P8 dopo l'unione di P3 e P4 \\ \rl
+0.5.0 & 2026-12-16 & Matteo Wu & Luca Stangherlin & Aggiunte le norme di codifica del PoC (lingua, Rust, Python, Docker, SQL, configurazione, controlli automatici, \emph{checklist} del codice), la gestione della \emph{repository} \texttt{poc-dot} (struttura, CI, protezione di \texttt{main}, ambiti dei \emph{commit} per il codice) e il calcolo dell'indice di Gulpease; aggiornati \emph{Proof of Concept}, analisi dinamica, infrastruttura e riferimenti \\ \rl
 0.4.0 & 2026-12-06 & Lorenzo Milanese, Marco Beltrame & Matteo Wu & Recepite le decisioni dei verbali VI-6 -- VI-11, VE-4 e VE-5 e quelle prese in riunione fino al 2026-12-06; aggiunte le norme su verbali esterni, Glossario, aggiornamento del Piano di progetto, gestione dei rischi, \emph{label}, \emph{push} diretti e unione con \emph{squash}. La verifica copre anche le versioni 0.1.0, 0.2.0 e 0.3.1 \\ \rl
 0.3.1 & 2026-11-26 & Marco Beltrame & -- & Aggiunte la sigla DdB e la regola sulle \emph{issue} nel Project \\ \rl
 0.3.0 & 2026-11-16 & Marco Beltrame & Lorenzo Milanese & Definite le sigle delle \emph{issue}, i codici delle decisioni e il titolo delle \emph{pull request} \\ \rl
@@ -618,7 +619,7 @@ Le sigle dei documenti da usare nel titolo sono: \texttt{NdP} (Norme di progetto
 \paragraph{\emph{Label} e \emph{milestone}}
 \begin{itemize}
 \tightlist
-\item Ogni \emph{issue} ha la \emph{label} del periodo del Piano di progetto a cui è assegnata, da \texttt{P1} a \texttt{P9};
+\item Ogni \emph{issue} ha la \emph{label} del periodo del Piano di progetto a cui è assegnata, da \texttt{P1} a \texttt{P8};
 \item Per ora l'unica \emph{milestone} è \texttt{RTB}, a cui si assegnano tutte le \emph{issue}; la \emph{milestone} \texttt{PB} si crea dopo la RTB;
 \item La \emph{milestone} si indica solo nelle \emph{issue}, non nelle \emph{pull request} (VI-10-15).
 \end{itemize}
@@ -874,7 +875,7 @@ Verificatore & Verifica documenti e codice secondo queste norme & Tutto il proge
 \subsubsection{Rotazione dei ruoli}
 \begin{itemize}
 \tightlist
-\item Dal 17 novembre 2026 i ruoli ruotano ogni \textbf{due settimane} (VI-6, VI-8-02). Il Piano di progetto divide il progetto in periodi, numerati da P1 a P9, che vanno dal martedì al secondo lunedì successivo alle 23:59;
+\item Dal 17 novembre 2026 i ruoli ruotano ogni \textbf{due settimane} (VI-6, VI-8-02). Il Piano di progetto divide il progetto in periodi, numerati da P1 a P8, che vanno dal martedì al secondo lunedì successivo alle 23:59. Fa eccezione P3, che comprende le festività e dura quattro settimane (dal 2026-12-15 al 2027-01-11);
 \item I ruoli di un periodo si assegnano nella riunione che chiude il periodo precedente, tenendo conto delle ore già svolte da ciascuno in ogni ruolo, così che a fine progetto la ripartizione rispetti il preventivo;
 \item Ogni componente ricopre \textbf{un solo ruolo per periodo} (VI-11-10) e non può verificare un prodotto di cui è redattore;
 \item Chi ha tempo libero può svolgere un'attività del \emph{backlog} che richiede un altro ruolo; le ore di queste attività si registrano nel proprio ruolo del periodo (VI-11-13);
