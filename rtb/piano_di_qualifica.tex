@@ -111,7 +111,7 @@
 
 \vfill
 \begin{tabular}[t]{r|l}
-\textbf{Versione} & 0.2.1 \\
+\textbf{Versione} & 0.2.2 \\
 \textbf{Tipo} & Documento esterno \\
 \textbf{Destinatari} & \emph{Uranion EMEA LTD} \\
  & \emph{Prof.\ Tullio Vardanega} \\
@@ -151,6 +151,7 @@
   >{\hsize=2.00\hsize\raggedright\arraybackslash}X
 }
 \rowcolor{bfblue}\thc{Versione} & \thc{Data} & \thc{Autore} & \thc{Verificatore} & \thc{Descrizione} \\
+0.2.2 & 2026-12-25 & Matteo Wu & -- & Aggiornati i periodi dopo l'unione di P3 e P4 \rl
 0.2.1 & 2026-12-25 & Matteo Wu & Luca Stangherlin & Aggiornato il riferimento alle azioni di miglioramento nelle retrospettive \rl
 0.2.0 & 2026-12-18 & Matteo Wu & Luca Stangherlin & Correzioni della verifica: versione delle Norme di progetto nei riferimenti; soglie di MPC-4, MPC-6 e MPC-8 coerenti con il preventivo, che non si può sforare; colonna del tipo di processo nelle metriche MPC, con riferimento a ISO/IEC 12207:1995; distinzione tra i codici di stato dei requisiti e dei test; grafici a torta e a barre nel cruscotto; sezione Retrospettive con le azioni di miglioramento \rl
 0.1.0 & 2026-12-16 & Matteo Wu & Luca Stangherlin & Prima stesura: introduzione, metriche di processo e di prodotto con le soglie, strategia di verifica, specifica dei test del PoC, cruscotto con i valori misurati \rl
@@ -494,7 +495,7 @@ MPC-15 & Tempo di verifica & \nd & \nd & Da rilevare sulle \emph{pull request} a
 \begin{axis}[
   width=0.92\linewidth, height=6.2cm,
   xlabel={Periodo}, ylabel={Euro},
-  symbolic x coords={P1,P2,P3,P4,P5,P6,P7,P8,P9},
+  symbolic x coords={P1,P2,P3,P4,P5,P6,P7,P8},
   xtick=data,
   ymin=0, ymax=14500,
   yticklabel style={/pgf/number format/.cd,1000 sep={.}},
@@ -503,9 +504,9 @@ MPC-15 & Tempo di verifica & \nd & \nd & Da rilevare sulle \emph{pull request} a
   grid=major, grid style={bfline},
   tick label style={font=\footnotesize}, label style={font=\footnotesize},
 ]
-\addplot[color=bfblue, mark=*, thick] coordinates {(P1,1140) (P2,2210) (P3,3080) (P4,4185) (P5,5350) (P6,6990) (P7,8590) (P8,10815) (P9,13230)};
+\addplot[color=bfblue, mark=*, thick] coordinates {(P1,1140) (P2,2210) (P3,4185) (P4,5350) (P5,6990) (P6,8590) (P7,10815) (P8,13230)};
 \addlegendentry{PV cumulato (preventivo)}
-\addplot[color=bfko, dashed, thick, domain=0:1] coordinates {(P1,13230) (P9,13230)};
+\addplot[color=bfko, dashed, thick, domain=0:1] coordinates {(P1,13230) (P8,13230)};
 \addlegendentry{BAC (13.230,00 €)}
 \end{axis}
 \end{tikzpicture}
@@ -529,7 +530,7 @@ MPD-5 & Test superati & 11 su 11 (100\%) & \ok & TU-1, TU-2 e TI-1 -- TI-9; altr
 MPD-6 & Avvisi dell'analisi statica & 0 & \ok & Il 2026-12-15 (\gl{commit} \texttt{91fc884}) erano 4 avvisi di Clippy e 1 errore di Ruff, corretti il 2026-12-16 \rl
 MPD-7 & Complessità massima & 19 & \ko & \texttt{process\_utterance} in \path{server/src/ws.rs}; seguono \texttt{handle\_socket} (14) e \texttt{run\_session} del simulatore (11) \rl
 MPD-8 & Complessità media & 2,9 & \ok & 55 funzioni; 7 sopra 5, 3 sopra 10 \rl
-MPD-9 -- 14 & Prestazioni, \emph{wake word}, \emph{onboarding} & \nd & -- & Richiedono lo \emph{stack} completo o il dispositivo fisico: da misurare nei periodi P3 -- P5 \rl
+MPD-9 -- 14 & Prestazioni, \emph{wake word}, \emph{onboarding} & \nd & -- & Richiedono lo \emph{stack} completo o il dispositivo fisico: da misurare nei periodi P3 -- P4 \rl
 MPD-15 & Segreti nel codice & 0 & \ok & Ricerca di \emph{pattern} di chiavi nei file e nella cronologia delle tre \emph{repository}: nessun risultato; \texttt{.env} mai versionato. La password \texttt{fossdot} di PostgreSQL in \texttt{.env.example} è un valore di sviluppo \rl
 \end{tabularx}
 \rowcolor{white}\caption{Cruscotto: metriche del prodotto \emph{software} al 2026-12-16}
@@ -681,7 +682,7 @@ Il consuntivo delle ore di P1 e P2 non è nel Piano di progetto: EV, AC e indici
 L'Analisi dei requisiti v0.4.0 ha rinumerato i requisiti & MPC-11 & Considerare definitivi i codici della v0.4.0, non riusare né spostare i numeri e controllare con LC-15 che i documenti successivi citino i codici nuovi & Analisti, Verificatore \rl
 \texttt{process\_utterance} ha complessità 19 & MPD-7 & Dividere la funzione in un passo per servizio (VAD, STT, LLM, TTS) con un unico punto di gestione degli errori, quando si introduce lo \emph{streaming} (RF-12) & Chi sviluppa il server \rl
 Fino al 2026-12-16 il PoC non aveva la CI e Clippy falliva & MPD-6, MPC-14 & CI aggiunta; configurare la protezione di \texttt{main} con la CI obbligatoria & Amministratore \rl
-Copertura bassa e test di integrazione manuali & MPD-4, MPD-5 & Scrivere TU-3 -- TU-11 e TI-12 nei periodi P3 -- P4 e aggiungere alla CI il \emph{report} di copertura & Chi sviluppa il PoC \rl
+Copertura bassa e test di integrazione manuali & MPD-4, MPD-5 & Scrivere TU-3 -- TU-11 e TI-12 nel periodo P3 e aggiungere alla CI il \emph{report} di copertura & Chi sviluppa il PoC \rl
 Il Glossario è il documento meno leggibile & MPD-16 & Definizioni più brevi, una frase per concetto, esempi solo dove servono & Incaricato del Glossario \rl
 Le soglie della \emph{wake word} non sono fissate & MPD-12, MPD-13 & Chiedere a \emph{Uranion} le soglie di RQ-22 nel prossimo incontro & Responsabile \rl
 \end{tabularx}
